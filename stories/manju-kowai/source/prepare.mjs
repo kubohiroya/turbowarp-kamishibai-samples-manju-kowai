@@ -112,12 +112,65 @@ const conditional = (condition, then, otherwise) => ({
 const condition = (mode, then, otherwise) => conditional(captionModeIs(mode), then, otherwise);
 const ref = (scope, field) => ({ref: `${scope}.${field}`});
 const each = (as, items, actions) => ({forEach: {as, items, do: actions}});
+const param = name => ({param: name});
+const call = (macro, args) => ({include: {macro, ...(args ? {args} : {})}});
 const overlayActor = 'TransitionOverlay';
 const transparency = value => ({[`${overlayActor}.setTransparency`]: value});
-const showOverlay = (skin, initialTransparency) => [
-  transparency(initialTransparency), show(overlayActor, skin, 0, 0), bringToFront(overlayActor),
-];
+const showOverlay = (skin, initialTransparency) => [call('showTransitionOverlay', {skin, initialTransparency})];
 const fadeOverlay = (from, to, seconds) => transparency({from, to, seconds});
+
+const commonEffects = {
+  showBottomCaption: {
+    params: {text: 'string', style: 'string'},
+    actions: [show('Caption', 'CaptionBlank', 0, -146), setText(param('text'), param('style'))],
+  },
+  showNarration: {
+    params: {text: 'string'},
+    actions: [show('Caption', 'CaptionBlank', 0, 130), bringToFront('Caption'), setText(param('text'), 'narration')],
+  },
+  finishCaption: {
+    params: {seconds: 'number'},
+    actions: [wait(param('seconds')), hide('Caption')],
+  },
+  showIntertitle: {
+    params: {text: 'string', seconds: 'number'},
+    actions: [
+      stage('Intertitle'), show('Caption', 'CaptionBlank', 0, 0), setText(param('text'), 'intertitle'),
+      call('finishCaption', {seconds: param('seconds')}),
+    ],
+  },
+  speak: {
+    params: {x: 'number', y: 'number', text: 'string', seconds: 'number', style: 'string'},
+    actions: [
+      show('Voice', 'VoiceBlank', param('x'), param('y')),
+      call('finishSpeech', {text: param('text'), seconds: param('seconds'), style: param('style')}),
+    ],
+  },
+  finishSpeech: {
+    params: {text: 'string', seconds: 'number', style: 'string'},
+    actions: [
+      {'Voice.say': {text: param('text'), seconds: param('seconds'), styles: [param('style')], waitFor: 'advance'}},
+      hide('Voice'),
+    ],
+  },
+  swayWallShadow: {
+    params: {x: 'number', y: 'number'},
+    actions: [
+      {[`${wallShadowActor}.setTransparency`]: 0},
+      {[`${wallShadowActor}.animate`]: {
+        to: {x: param('x'), y: param('y'), transparency: 22},
+        seconds: 3.2, easing: 'easeInOut', repeat: 20, alternate: true, background: true,
+      }},
+    ],
+  },
+  showTransitionOverlay: {
+    params: {skin: 'string', initialTransparency: 'number'},
+    actions: [
+      transparency(param('initialTransparency')), show(overlayActor, param('skin'), 0, 0),
+      bringToFront(overlayActor),
+    ],
+  },
+};
 
 const styles = {
   narration: {background: '#251B17', color: '#FFF1D8', font: 'sans-serif', size: 115, align: 'center'},
@@ -147,8 +200,7 @@ const bubbleStyles = {
 };
 
 function narrationActions(text, seconds, motion = []) {
-  return [show('Caption','CaptionBlank',0,130),bringToFront('Caption'),setText(text,'narration'),
-    ...motion,wait(seconds),hide('Caption')];
+  return [call('showNarration', {text}), ...motion, call('finishCaption', {seconds})];
 }
 
 function dialogueLines(scene, cue) {
@@ -168,8 +220,9 @@ function dialogueLines(scene, cue) {
 }
 
 function sayLine({x, y, text, seconds, style}, motion = []) {
-  return [show('Voice','VoiceBlank',x,y), ...motion,
-    {'Voice.say': {text, seconds, styles: [style], waitFor: 'advance'}}, hide('Voice')];
+  return motion.length
+    ? [show('Voice', 'VoiceBlank', x, y), ...motion, call('finishSpeech', {text, seconds, style})]
+    : [call('speak', {x, y, text, seconds, style})];
 }
 
 function speechActions(scene, cue, motion) {
@@ -263,12 +316,7 @@ function artworkPose(layer, mode) {
 function showLayer(actor, {skin, x, y, scale, shadowX, shadowY}) {
   const actions = [show(actor, skin, x, y, scale), bringToFront(actor)];
   if (actor === wallShadowActor) {
-    actions.push({[`${actor}.setTransparency`]: 0}, {
-      [`${actor}.animate`]: {
-        to: {x: shadowX, y: shadowY, transparency: 22},
-        seconds: 3.2, easing: 'easeInOut', repeat: 20, alternate: true, background: true,
-      },
-    });
+    actions.push(call('swayWallShadow', {x: shadowX, y: shadowY}));
   }
   return actions;
 }
@@ -380,12 +428,11 @@ function reactionActions(cue, layers, mode) {
 function captionActions(cue, cardArtwork, speech, motions = {}) {
   const {text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds} = cue;
   const {bottom = [], left = [], full = []} = motions;
-  const bottomCue = [show('Caption','CaptionBlank',0,-146), setText(text,kind), ...bottom];
+  const bottomCue = [call('showBottomCaption', {text, style: kind}), ...bottom];
   const leftCue = [show('Caption',verticalSkin,-192,0), ...left];
   const intertitleCue = [
-    ...cardArtwork.hide, stage('Intertitle'), show('Caption','CaptionBlank',0,0),
-    setText(text,'intertitle'), wait(cardSeconds), hide('Caption'),
-    ...cardArtwork.restore, ...full, wait(remainingSeconds),
+    ...cardArtwork.hide, call('showIntertitle', {text, seconds: cardSeconds}),
+    cardArtwork.restore, ...full, wait(remainingSeconds),
   ];
   return condition('Bubble', speech, [
     condition('Intertitle', intertitleCue, [
@@ -450,6 +497,7 @@ function fitCaptionArtwork(input, {width, height, gravity}, filename) {
 }
 
 let outgoingPictures;
+const sceneMacros = {};
 for (const [index, scene] of scenes.entries()) {
   const original = scene.asset;
   const bottom = original + 'Bottom';
@@ -492,10 +540,21 @@ for (const [index, scene] of scenes.entries()) {
     sceneActions.unshift(...showClosingPicture(scenes[index - 1], outgoingPictures));
     sceneActions.push(bringToFront(overlayActor), fadeOverlay(0, 100, scene.entryCrossfadeSeconds), hide(overlayActor));
   }
-  const cardArtwork = () => ({
-    hide: layered ? visibleLayers().map(({actor}) => hide(actor)) : [],
-    restore: defaultArtwork(),
-  });
+  const cardMacros = sceneMacros[scene.id] = {};
+  const cardVariants = new Map();
+  function cardArtwork() {
+    const visible = visibleLayers();
+    const state = visible.map(({skin}) => skin).join('/');
+    if (cardVariants.has(state)) return cardVariants.get(state);
+    const name = scene.asset + (cardVariants.size ? 'AfterReveal' : '');
+    const hideName = 'hide' + name + 'Artwork';
+    const restoreName = 'restore' + name + 'Artwork';
+    if (layered) cardMacros[hideName] = {params: {}, actions: visible.map(({actor}) => hide(actor))};
+    cardMacros[restoreName] = {params: {}, actions: defaultArtwork()};
+    const variant = {hide: layered ? [call(hideName)] : [], restore: call(restoreName)};
+    cardVariants.set(state, variant);
+    return variant;
+  }
   let captionRun = [];
   function emitCaptionRun() {
     if (captionRun.length === 1) {
@@ -592,7 +651,7 @@ const story = {
   },
   textStyles:styles,
   bubbleStyles,
-  include: Object.keys(sections).map(id => `scene-${id}.k4.yml`),
+  include: ['common-effects.k4.yml', ...Object.keys(sections).map(id => `scene-${id}.k4.yml`)],
 };
 const generatedHeader = '# Generated from story-text.json by prepare.mjs.\n';
 const yamlOptions = {lineWidth:0,aliasDuplicateObjects:false};
@@ -600,7 +659,8 @@ function writeYaml(file, content) {
   const document = new Document(content, yamlOptions);
   visit(document, {
     Map(_, map) {
-      if (map.items.length === 1 && map.has('ref')) map.flow = true;
+      if (map.items.length === 1 && (map.has('ref') || map.has('param'))) map.flow = true;
+      if (map.items.length === 1 && map.has('macro')) map.flow = true;
       const compare = map.get('compare');
       if (map.items.length === 1 && isMap(compare)) map.flow = true;
     },
@@ -608,6 +668,10 @@ function writeYaml(file, content) {
   writeFileSync(path.join(root, file), generatedHeader + document.toString(yamlOptions));
 }
 for (const [id, actions] of Object.entries(sections)) {
-  writeYaml('scene-'+id+'.k4.yml', {scenes:{[id]:actions}});
+  writeYaml('scene-'+id+'.k4.yml', {
+    ...(sceneMacros[id] ? {macros: sceneMacros[id]} : {}),
+    scenes:{[id]:actions},
+  });
 }
+writeYaml('common-effects.k4.yml', {macros: commonEffects});
 writeYaml('manju-kowai.k4.yml', story);

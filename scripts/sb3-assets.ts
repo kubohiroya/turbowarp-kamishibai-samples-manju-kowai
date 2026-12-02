@@ -26,7 +26,7 @@ import {readStoryArtifactRecords} from './story-artifact-records.ts';
  */
 
 export const manifestFilename = 'sb3-assets.json';
-export const repository = 'kubohiroya/turbowarp-kamishibai-samples';
+export const repository = 'kubohiroya/turbowarp-kamishibai-samples-manju-kowai';
 const storiesDirectory = 'stories';
 const tekonaAppDirectory = 'packages/turbowarp-kamishibai-samples-tekona/stories/tekona';
 

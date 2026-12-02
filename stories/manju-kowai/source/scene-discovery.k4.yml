@@ -1,35 +1,112 @@
 # Generated from story-text.json by prepare.mjs.
+macros:
+  hideDiscoveryArtwork:
+    params: {}
+    actions:
+      - WallShadows.hide: {}
+      - Andon.hide: {}
+      - FoldedQuilt.hide: {}
+      - Hachi.hide: {}
+      - Kuma.hide: {}
+      - Kichi.hide: {}
+      - Door.hide: {}
+      - Matsu.hide: {}
+      - BittenBun.hide: {}
+      - EmptyTray.hide: {}
+  restoreDiscoveryArtwork:
+    params: {}
+    actions:
+      - stage: DiscoveryLayered
+      - WallShadows.show:
+          skin: WallShadowsDiscovery
+          x: 0
+          y: 0
+          scale: 100
+      - WallShadows.setLayer: front
+      - include:
+          macro: swayWallShadow
+          args:
+            x: 1.4
+            y: 0.6
+      - Andon.show:
+          skin: AndonDiscovery
+          x: 207.5
+          y: -54.394250513347025
+          scale: 20.944558521560573
+      - Andon.setLayer: front
+      - FoldedQuilt.show:
+          skin: FoldedQuiltDiscovery
+          x: 195.5
+          y: -99.03823529411764
+          scale: 30.294117647058822
+      - FoldedQuilt.setLayer: front
+      - Hachi.show:
+          skin: HachiDiscovery
+          x: -134
+          y: -11.090225563909776
+          scale: 37.59398496240601
+      - Hachi.setLayer: front
+      - Kuma.show:
+          skin: KumaDiscovery
+          x: -84
+          y: -51.28865979381443
+          scale: 44.53608247422681
+      - Kuma.setLayer: front
+      - Kichi.show:
+          skin: KichiDiscovery
+          x: -145
+          y: -58.7471264367816
+          scale: 43.67816091954023
+      - Kichi.setLayer: front
+      - Door.show:
+          skin: DoorDiscovery
+          x: -229
+          y: -2.854368932038824
+          scale: 91.2621359223301
+      - Door.setLayer: front
+      - Matsu.show:
+          skin: MatsuDiscovery
+          x: 87
+          y: -31.73684210526315
+          scale: 61.91950464396285
+      - Matsu.setLayer: front
+      - BittenBun.show:
+          skin: BittenBunDiscovery
+          x: 59
+          y: 8.011764705882353
+          scale: 8.235294117647058
+      - BittenBun.setLayer: front
+      - EmptyTray.show:
+          skin: EmptyTrayDiscovery
+          x: 0.5
+          y: -145
+          scale: 52.63157894736842
+      - EmptyTray.setLayer: front
 scenes:
   discovery:
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
         then:
-          - TransitionOverlay.setTransparency: 0
-          - TransitionOverlay.show:
-              skin: PrankOutgoingBottom
-              x: 0
-              y: 0
-              scale: 100
-          - TransitionOverlay.setLayer: front
+          - include:
+              macro: showTransitionOverlay
+              args:
+                skin: PrankOutgoingBottom
+                initialTransparency: 0
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
               then:
-                - TransitionOverlay.setTransparency: 0
-                - TransitionOverlay.show:
-                    skin: PrankOutgoingLeft
-                    x: 0
-                    y: 0
-                    scale: 100
-                - TransitionOverlay.setLayer: front
+                - include:
+                    macro: showTransitionOverlay
+                    args:
+                      skin: PrankOutgoingLeft
+                      initialTransparency: 0
               else:
-                - TransitionOverlay.setTransparency: 0
-                - TransitionOverlay.show:
-                    skin: PrankOutgoingFull
-                    x: 0
-                    y: 0
-                    scale: 100
-                - TransitionOverlay.setLayer: front
+                - include:
+                    macro: showTransitionOverlay
+                    args:
+                      skin: PrankOutgoingFull
+                      initialTransparency: 0
     - forEach:
         as: layout
         items:
@@ -137,17 +214,11 @@ scenes:
                     y: { ref: layout.WallShadows_y }
                     scale: { ref: layout.WallShadows_scale }
                 - WallShadows.setLayer: front
-                - WallShadows.setTransparency: 0
-                - WallShadows.animate:
-                    to:
+                - include:
+                    macro: swayWallShadow
+                    args:
                       x: { ref: layout.WallShadows_shadowX }
                       y: { ref: layout.WallShadows_shadowY }
-                      transparency: 22
-                    seconds: 3.2
-                    easing: easeInOut
-                    repeat: 20
-                    alternate: true
-                    background: true
                 - Andon.show:
                     skin: AndonDiscovery
                     x: { ref: layout.Andon_x }
@@ -343,155 +414,55 @@ scenes:
                 - if:
                     condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
                     then:
-                      - Caption.show:
-                          skin: CaptionBlank
-                          x: 0
-                          y: 130
-                          scale: 100
-                      - Caption.setLayer: front
-                      - Caption.setText:
-                          text: { ref: cue.text }
-                          style: narration
-                      - wait: { ref: cue.seconds }
-                      - Caption.hide: {}
+                      - include:
+                          macro: showNarration
+                          args:
+                            text: { ref: cue.text }
+                      - include:
+                          macro: finishCaption
+                          args:
+                            seconds: { ref: cue.seconds }
                     else:
-                      - Voice.show:
-                          skin: VoiceBlank
-                          x: { ref: cue.line1_x }
-                          y: { ref: cue.line1_y }
-                          scale: 100
-                      - Voice.say:
-                          text: { ref: cue.line1_text }
-                          seconds: { ref: cue.line1_seconds }
-                          styles:
-                            - { ref: cue.line1_style }
-                          waitFor: advance
-                      - Voice.hide: {}
+                      - include:
+                          macro: speak
+                          args:
+                            x: { ref: cue.line1_x }
+                            y: { ref: cue.line1_y }
+                            text: { ref: cue.line1_text }
+                            seconds: { ref: cue.line1_seconds }
+                            style: { ref: cue.line1_style }
                       - if:
                           condition: { ref: cue.line2_visible }
                           then:
-                            - Voice.show:
-                                skin: VoiceBlank
-                                x: { ref: cue.line2_x }
-                                y: { ref: cue.line2_y }
-                                scale: 100
-                            - Voice.say:
-                                text: { ref: cue.line2_text }
-                                seconds: { ref: cue.line2_seconds }
-                                styles:
-                                  - { ref: cue.line2_style }
-                                waitFor: advance
-                            - Voice.hide: {}
+                            - include:
+                                macro: speak
+                                args:
+                                  x: { ref: cue.line2_x }
+                                  y: { ref: cue.line2_y }
+                                  text: { ref: cue.line2_text }
+                                  seconds: { ref: cue.line2_seconds }
+                                  style: { ref: cue.line2_style }
               else:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
-                      - WallShadows.hide: {}
-                      - Andon.hide: {}
-                      - FoldedQuilt.hide: {}
-                      - Hachi.hide: {}
-                      - Kuma.hide: {}
-                      - Kichi.hide: {}
-                      - Door.hide: {}
-                      - Matsu.hide: {}
-                      - BittenBun.hide: {}
-                      - EmptyTray.hide: {}
-                      - stage: Intertitle
-                      - Caption.show:
-                          skin: CaptionBlank
-                          x: 0
-                          y: 0
-                          scale: 100
-                      - Caption.setText:
-                          text: { ref: cue.text }
-                          style: intertitle
-                      - wait: { ref: cue.cardSeconds }
-                      - Caption.hide: {}
-                      - stage: DiscoveryLayered
-                      - WallShadows.show:
-                          skin: WallShadowsDiscovery
-                          x: 0
-                          y: 0
-                          scale: 100
-                      - WallShadows.setLayer: front
-                      - WallShadows.setTransparency: 0
-                      - WallShadows.animate:
-                          to:
-                            x: 1.4
-                            y: 0.6
-                            transparency: 22
-                          seconds: 3.2
-                          easing: easeInOut
-                          repeat: 20
-                          alternate: true
-                          background: true
-                      - Andon.show:
-                          skin: AndonDiscovery
-                          x: 207.5
-                          y: -54.394250513347025
-                          scale: 20.944558521560573
-                      - Andon.setLayer: front
-                      - FoldedQuilt.show:
-                          skin: FoldedQuiltDiscovery
-                          x: 195.5
-                          y: -99.03823529411764
-                          scale: 30.294117647058822
-                      - FoldedQuilt.setLayer: front
-                      - Hachi.show:
-                          skin: HachiDiscovery
-                          x: -134
-                          y: -11.090225563909776
-                          scale: 37.59398496240601
-                      - Hachi.setLayer: front
-                      - Kuma.show:
-                          skin: KumaDiscovery
-                          x: -84
-                          y: -51.28865979381443
-                          scale: 44.53608247422681
-                      - Kuma.setLayer: front
-                      - Kichi.show:
-                          skin: KichiDiscovery
-                          x: -145
-                          y: -58.7471264367816
-                          scale: 43.67816091954023
-                      - Kichi.setLayer: front
-                      - Door.show:
-                          skin: DoorDiscovery
-                          x: -229
-                          y: -2.854368932038824
-                          scale: 91.2621359223301
-                      - Door.setLayer: front
-                      - Matsu.show:
-                          skin: MatsuDiscovery
-                          x: 87
-                          y: -31.73684210526315
-                          scale: 61.91950464396285
-                      - Matsu.setLayer: front
-                      - BittenBun.show:
-                          skin: BittenBunDiscovery
-                          x: 59
-                          y: 8.011764705882353
-                          scale: 8.235294117647058
-                      - BittenBun.setLayer: front
-                      - EmptyTray.show:
-                          skin: EmptyTrayDiscovery
-                          x: 0.5
-                          y: -145
-                          scale: 52.63157894736842
-                      - EmptyTray.setLayer: front
+                      - include: { macro: hideDiscoveryArtwork }
+                      - include:
+                          macro: showIntertitle
+                          args:
+                            text: { ref: cue.text }
+                            seconds: { ref: cue.cardSeconds }
+                      - include: { macro: restoreDiscoveryArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
-                            - Caption.show:
-                                skin: CaptionBlank
-                                x: 0
-                                y: -146
-                                scale: 100
-                            - Caption.setText:
-                                text: { ref: cue.text }
-                                style: { ref: cue.kind }
+                            - include:
+                                macro: showBottomCaption
+                                args:
+                                  text: { ref: cue.text }
+                                  style: { ref: cue.kind }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }

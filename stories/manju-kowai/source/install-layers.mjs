@@ -36,11 +36,13 @@ function setCostume(archive, target, name, file, dataFormat, dimensions) {
 
 export function installLayers(archive, project) {
   installPoseSupport(project);
-  installLoopedMusic(archive, project, [{
-    actor: 'ManjuMusic', title: musicCredit.title, file: path.join(root, musicCredit.loop.file),
-    duration: musicCredit.loop.seconds, volume: 26, start: 'manjuMusicStart',
-    stops: [{event: 'manjuMusicFinish', seconds: 0.8, stopAll: true}],
-  }]);
+  if (!project.targets.some(target => target.name === 'ManjuMusic')) {
+    installLoopedMusic(archive, project, [{
+      actor: 'ManjuMusic', title: musicCredit.title, file: path.join(root, musicCredit.loop.file),
+      duration: musicCredit.loop.seconds, volume: 26, start: 'manjuMusicStart',
+      stops: [{event: 'manjuMusicFinish', seconds: 0.8, stopAll: true}],
+    }]);
+  }
   const scenes = JSON.parse(readFileSync(path.join(root, 'story-text.json'), 'utf8'));
   const layout = JSON.parse(readFileSync(path.join(root, 'layer-layout.json'), 'utf8'));
   const stage = project.targets.find(target => target.isStage);
