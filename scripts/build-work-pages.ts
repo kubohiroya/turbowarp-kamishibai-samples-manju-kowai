@@ -32,16 +32,19 @@ assert.equal(new URL(publish.publicUrl).pathname,
 const pages = path.join(projectRoot, 'dist/pages');
 const edition = path.join(pages, publish.edition);
 const story = path.join(edition, 'stories', publish.story);
+const encodedWorkUrl = encodeURIComponent(publish.publicUrl);
 const details = (await readFile(path.join(site, 'details.html'), 'utf8'))
   .replaceAll('{{edition}}', publish.edition)
   .replaceAll('{{storyPath}}', `${publish.edition}/stories/${publish.story}/`)
-  .replaceAll('{{encodedWorkUrl}}', encodeURIComponent(publish.publicUrl))
+  .replaceAll('{{encodedWorkUrl}}', encodedWorkUrl)
   .replaceAll('{{appVersion}}', publish.appVersion);
+const storyHtml = (await readFile(path.join(site, 'story.html'), 'utf8'))
+  .replaceAll('{{encodedWorkUrl}}', encodedWorkUrl);
 await rm(pages, {recursive: true, force: true});
 await buildManjuKowai(story);
 
 await Promise.all([
-  copyFile(path.join(site, 'story.html'), path.join(story, 'index.html')),
+  writeFile(path.join(story, 'index.html'), storyHtml),
   copyFile(path.join(site, 'site-shell.css'), path.join(edition, 'site-shell.css')),
   copyFile(path.join(site, 'favicon.png'), path.join(edition, 'favicon.png')),
   copyFile(path.join(site, 'publication.json'), path.join(edition, 'publication.json')),
@@ -50,7 +53,6 @@ await Promise.all([
   writeFile(path.join(pages, 'index.html'), details),
 ]);
 
-const storyHtml = await readFile(path.join(story, 'index.html'), 'utf8');
 for (const [html, directory] of [[storyHtml, story], [details, pages]] as const) {
   for (const match of html.matchAll(/(?:href|src|srcset)="([a-z0-9./-]+)"/giu)) {
     const relative = match[1]!;
