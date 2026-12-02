@@ -1,8 +1,8 @@
 export const prompts = {
-  Kichi: {title: '蛇をこわがる吉', steps: ['片手を胸から肩の高さに上げる', '手を小さく左右に振る']},
-  Hachi: {title: '蜘蛛をこわがる八', steps: ['片手で首元を押さえる', 'もう片方の手で頭の上を払う']},
-  Kuma: {title: '雷をこわがる熊', steps: ['顔をしかめて首をすくめる', '両手でへそを押さえる']},
-  Matsu: {title: 'まんじゅうをこわがる松', steps: ['片手で袖を口元まで上げる', '顔を隠して身をすくめる']},
+  Kichi: {name: '吉', title: '蛇をこわがる吉'},
+  Hachi: {name: '八', title: '蜘蛛をこわがる八'},
+  Kuma: {name: '熊', title: '雷をこわがる熊'},
+  Matsu: {name: '松つぁん', shortName: '松', title: 'まんじゅうをこわがる松つぁん'},
 };
 
 export const poseKeypointConfidence = 0.30;
