@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="江戸の長屋を舞台にした、古典落語の6場面の紙芝居です。5つの字幕設定を選べ、カメラを使うと登場人物のポーズをまねて参加できます。">
+  <title>まんじゅうこわい | TurboWarp紙芝居 作品ライブラリ</title>
+  <link rel="icon" href="{{edition}}/favicon.png" type="image/png">
+  <link rel="stylesheet" href="{{edition}}/site-shell.css">
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; --ink: #243247; --muted: #526176; --paper: #fff; --canvas: #f5f7fa; --accent: #963f2f; --line: #d8e0e8; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    main { max-width: 1320px; margin: auto; padding: 40px clamp(16px, 4vw, 24px) 72px; line-height: 1.65; }
+    main > section, main > details { margin-block: 28px; }
+    main h2 { margin-block: 0 .5rem; }
+    main a { color: var(--accent); }
+    main li { margin-block: .45rem; }
+    code { overflow-wrap: anywhere; }
+    .local-nav { margin-bottom: 24px; }
+    .work-meta { display: grid; gap: .5rem; margin-block: .75rem; }
+    .work-meta div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .35rem 1rem; }
+    .work-meta dt { color: var(--muted); font-weight: 700; }
+    .work-meta dd { margin: 0; overflow-wrap: anywhere; }
+    .artifact-group { margin-block: 18px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .artifact-group h3 { margin-top: 0; }
+    .artifact-sizes { margin: 16px 0; padding-left: 1.4rem; color: var(--muted); }
+    .artifact-sizes data { color: var(--ink); font-weight: 700; }
+    .button { display: inline-block; padding: 10px 14px; border-radius: 8px; background: var(--accent); color: white; text-decoration: none; }
+    .button.secondary { border: 1px solid var(--accent); background: white; color: var(--accent); }
+    #work-generation { overflow-wrap: anywhere; }
+    #work-generation summary { cursor: pointer; font-weight: 700; }
+    @media (max-width: 480px) { .work-meta div { grid-template-columns: 1fr; gap: 0; } }
+    .work-formats { margin: .75rem 0; }
+    .work-formats h3 { margin: 0 0 .25rem; font-size: .95rem; }
+    .work-formats ul { margin: 0; padding-left: 1.2rem; font-size: .9rem; }
+    .work-formats__note { display: block; opacity: .8; }
+    .work-formats__unavailable { opacity: .8; }
+    .capability-note { margin: .5rem 0; font-size: .9rem; }
+    .capability-gate { width: min(440px, calc(100vw - 48px)); padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper, white); color: var(--ink); box-sizing: border-box; }
+    .capability-gate::backdrop { background: rgb(15 23 42 / 45%); }
+    .capability-gate h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .capability-gate p { margin: 0 0 20px; line-height: 1.7; }
+    .capability-gate__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .capability-gate .button { min-height: 44px; box-sizing: border-box; font: inherit; font-weight: 700; cursor: pointer; }
+
+    .work-media { margin: 32px 0; padding: 22px; border: 1px solid var(--line, #d8e0e8); border-radius: 14px; background: var(--paper, #ffffff); box-shadow: 0 8px 24px rgb(89 61 43 / 8%); }
+    .work-media h2 { margin: 0; }
+    .work-media__intro { margin: .45rem 0 1.25rem; color: var(--muted); line-height: 1.7; }
+    .work-media__grid { display: grid; grid-template-columns: minmax(210px, .58fr) minmax(0, 1.42fr); gap: 20px; align-items: start; }
+    .work-media__animation { min-width: 0; margin: 0; }
+    .work-media__animation-frame { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #111; }
+    .work-media__animation picture, .work-media__animation img { display: block; width: 100%; height: 100%; }
+    .work-media__animation img { object-fit: cover; object-position: center 55%; }
+    .work-media__animation figcaption { padding-top: .65rem; color: var(--muted); font-size: .82rem; line-height: 1.55; }
+    .work-media__animation figcaption a { color: inherit; }
+    .work-carousel { min-width: 0; }
+    .work-carousel__stage { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; overflow: hidden; border-radius: 10px; background: #171311; color: white; }
+    .work-carousel__slide { display: grid; min-width: 0; margin: 0; grid-template-rows: auto minmax(2.8rem, auto); }
+    .work-carousel__image { display: block; width: 100%; aspect-ratio: 16 / 9; background: #050505; object-fit: contain; }
+    .work-carousel__caption { display: flex; justify-content: space-between; gap: 16px; padding: .7rem .8rem .8rem; color: #f4eee8; line-height: 1.45; }
+    .work-carousel__counter { flex: 0 0 auto; color: #c8b8ac; font-variant-numeric: tabular-nums; }
+    .work-carousel__nav { width: 36px; height: 54px; margin: 4px; padding: 0; border: 1px solid rgb(255 255 255 / 35%); border-radius: 9px; background: rgb(255 255 255 / 10%); color: white; cursor: pointer; font-size: 1.8rem; line-height: 1; }
+    .work-carousel__nav:hover { background: rgb(255 255 255 / 20%); }
+    .work-carousel__nav:focus-visible, .work-carousel__tab:focus-visible { outline: 3px solid #f2a33a; outline-offset: 2px; }
+    .work-carousel__tabs { display: flex; gap: 8px; margin-top: 10px; padding: 3px 2px; overflow-x: auto; }
+    .work-carousel__tab { width: 88px; min-width: 64px; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 7px; background: #171311; cursor: pointer; opacity: .62; }
+    .work-carousel__tab[aria-selected="true"] { border-color: var(--accent); opacity: 1; }
+    .work-carousel__tab img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .work-carousel__status { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 720px) {
+      .work-media { padding: 18px; }
+      .work-media__grid { grid-template-columns: 1fr; }
+      .work-carousel__tab { width: 78px; }
+    }
+    @media (max-width: 460px) {
+      .work-media { margin-inline: -8px; padding: 14px; }
+      .work-carousel__stage { grid-template-columns: 38px minmax(0, 1fr) 38px; }
+      .work-carousel__nav { width: 32px; height: 48px; margin: 3px; }
+      .work-carousel__caption { display: block; font-size: .9rem; }
+      .work-carousel__counter { display: block; margin-top: .2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .work-carousel { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">本文へ移動</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="https://kubohiroya.github.io/turbowarp-kamishibai-app/">
+      <img class="site-brand__symbol" src="{{edition}}/favicon.png" width="40" height="40" alt="">
+      <span>TurboWarp紙芝居</span>
+    </a>
+    <nav class="site-nav" aria-label="サイトナビゲーション" data-navigation-contract-version="2.0.0">
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-app/">トップ</a>
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/">ドキュメント</a>
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/workshops/">ワークショップ</a>
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-samples/" aria-current="page">作品</a>
+      <a class="site-nav__link" href="https://kubohiroya.github.io/turbowarp-kamishibai-app/downloads/">ダウンロード</a>
+    </nav>
+    <a class="site-repository" href="https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai" target="_blank" rel="noopener" aria-label="turbowarp-kamishibai-samples-manju-kowaiをGitHubで開く" title="turbowarp-kamishibai-samples-manju-kowaiをGitHubで開く">
+      <svg class="site-repository__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+      </svg>
+    </a>
+  </div>
+</header>
+<main id="main-content">
+  <nav class="local-nav" aria-label="作品内ナビゲーション"><a href="https://kubohiroya.github.io/turbowarp-kamishibai-samples/">作品一覧へ戻る</a></nav>
+  <h1>まんじゅうこわい</h1>
+  <section aria-labelledby="work-overview">
+    <h2 id="work-overview">作品概要</h2>
+    <p>江戸の長屋を舞台にした、古典落語の6場面の紙芝居です。5つの字幕設定を選べ、カメラを使うと登場人物のポーズをまねて参加できます。</p>
+  </section>
+  <section aria-labelledby="work-info">
+    <h2 id="work-info">作品情報</h2>
+    <dl class="work-meta">
+      <div><dt>作者</dt><dd>Hiroya Kubo</dd></div>
+      <div><dt>著作権者</dt><dd>Hiroya Kubo</dd></div>
+      <div><dt>更新日</dt><dd><time datetime="2026-12-01">2026年12月1日</time></dd></div>
+      <div><dt>対応DSL</dt><dd>4.0</dd></div>
+      <div><dt>掲載区分</dt><dd>公式サンプル</dd></div>
+      <div><dt>掲載形態</dt><dd>当サイトで配布</dd></div>
+      <div><dt>ライセンス・利用条件</dt><dd><a href="{{storyPath}}LICENSES.md">MPL-2.0・Apache-2.0ほか</a></dd></div>
+    </dl>
+  </section>
+  <section aria-labelledby="work-distribution">
+    <h2 id="work-distribution">再生・編集・ダウンロード</h2>
+    <section class="work-formats">
+      <h3>提供形式</h3>
+      <ul>
+      <li><a href="{{storyPath}}manju-kowai.k4.yml">DSL4.0 YAML台本</a><span class="work-formats__note">親台本とシーン別YAMLは編集素材ZIPでまとめて取得できます。</span></li>
+      <li><a href="{{storyPath}}manju-kowai-4.0.sb3">台本埋め込みSB3</a><span class="work-formats__note">親台本から場面別YAMLを include します。</span><br><a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url={{encodedWorkUrl}}manju-kowai-4.0.sb3" target="_blank" rel="noopener noreferrer"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a><span class="work-formats__note">文書アイコンから原文YAML・共通YAMLブロック・台本ブロックを表示できます。</span></li>
+      <li><a href="{{storyPath}}manju-kowai-blocks-4.0.sb3">ブロック台本SB3</a><span class="work-formats__note">親台本の include ブロックから場面別のブロック台本を読み込みます。</span><br><a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url={{encodedWorkUrl}}manju-kowai-blocks-4.0.sb3" target="_blank" rel="noopener noreferrer"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a><span class="work-formats__note">「この部分を使う［オン／オフ］」も追加できます。<a href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/block-author-guides/dsl-4.0-block-author-guide/#use-section">図版付きの使い方</a></span></li>
+      <li><a href="{{storyPath}}web-4.0/">Web版</a></li>
+      </ul>
+    </section>
+
+    <p><a href="{{storyPath}}web-blocks-4.0/">ブロック台本版で再生</a> ／ <a href="{{storyPath}}manju-kowai-blocks-4.0.sb3" download>ブロック台本版SB3をダウンロード</a></p>
+    <p><a href="{{storyPath}}web-4.0/">YAML版で再生</a> ／ <a href="{{storyPath}}manju-kowai-source.zip" download>編集素材ZIP</a></p>
+  </section>
+  <section class="work-media" aria-labelledby="manju-kowai-media-heading">
+    <h2 id="manju-kowai-media-heading">作品の場面紹介</h2>
+    <p class="work-media__intro">GIFアニメのサムネイルと、4枚のスクリーンショットで作品の流れを紹介します。</p>
+    <div class="work-media__grid">
+      <figure class="work-media__animation">
+        <div class="work-media__animation-frame">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="{{storyPath}}card-scenes/01.webp">
+            <img src="{{storyPath}}card-scenes.gif" alt="長屋の井戸端、怖いもの比べ、松つぁんの告白、まんじゅうの行方の4場面" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <figcaption>GIFアニメ：Hiroya Kubo（<a href="https://kubohiroya.github.io/turbowarp-kamishibai-samples/CARD_SCENES.md">利用条件</a>）</figcaption>
+      </figure>
+      <div class="work-carousel" data-work-carousel="manju-kowai" role="region" aria-roledescription="カルーセル" aria-label="まんじゅうこわいのスクリーンショット">
+        <div class="work-carousel__stage">
+          <button class="work-carousel__nav" type="button" data-work-carousel-previous aria-label="前の場面">‹</button>
+          <figure class="work-carousel__slide" id="manju-kowai-carousel-slide" role="tabpanel" aria-labelledby="manju-kowai-carousel-tab-1">
+            <img class="work-carousel__image" data-work-carousel-image src="{{storyPath}}card-scenes/01.webp" alt="長屋の井戸端に集まる四人" decoding="async">
+            <figcaption class="work-carousel__caption">
+              <span data-work-carousel-caption>長屋の井戸端</span>
+              <span class="work-carousel__counter" aria-hidden="true" data-work-carousel-counter>1 / 4</span>
+            </figcaption>
+          </figure>
+          <button class="work-carousel__nav" type="button" data-work-carousel-next aria-label="次の場面">›</button>
+        </div>
+        <div class="work-carousel__tabs" role="tablist" aria-label="スクリーンショットを選択">
+        <button class="work-carousel__tab" id="manju-kowai-carousel-tab-1" type="button" role="tab" aria-controls="manju-kowai-carousel-slide" aria-selected="true" tabindex="0" data-work-carousel-index="0" aria-label="1枚目：長屋の井戸端">
+          <img src="{{storyPath}}card-scenes/01.webp" alt="" loading="lazy" decoding="async">
+        </button>
+        <button class="work-carousel__tab" id="manju-kowai-carousel-tab-2" type="button" role="tab" aria-controls="manju-kowai-carousel-slide" aria-selected="false" tabindex="-1" data-work-carousel-index="1" aria-label="2枚目：怖いもの比べ">
+          <img src="{{storyPath}}card-scenes/02.webp" alt="" loading="lazy" decoding="async">
+        </button>
+        <button class="work-carousel__tab" id="manju-kowai-carousel-tab-3" type="button" role="tab" aria-controls="manju-kowai-carousel-slide" aria-selected="false" tabindex="-1" data-work-carousel-index="2" aria-label="3枚目：松つぁんの告白">
+          <img src="{{storyPath}}card-scenes/03.webp" alt="" loading="lazy" decoding="async">
+        </button>
+        <button class="work-carousel__tab" id="manju-kowai-carousel-tab-4" type="button" role="tab" aria-controls="manju-kowai-carousel-slide" aria-selected="false" tabindex="-1" data-work-carousel-index="3" aria-label="4枚目：まんじゅうの行方">
+          <img src="{{storyPath}}card-scenes/04.webp" alt="" loading="lazy" decoding="async">
+        </button>
+        </div>
+        <span class="work-carousel__status" role="status" aria-live="polite" data-work-carousel-status>1 / 4：長屋の井戸端</span>
+        <script type="application/json" data-work-carousel-data>[{"src":"{{storyPath}}card-scenes/01.webp","alt":"長屋の井戸端に集まる四人","caption":"長屋の井戸端"},{"src":"{{storyPath}}card-scenes/02.webp","alt":"四人が長屋で怖いものを語り合う","caption":"怖いもの比べ"},{"src":"{{storyPath}}card-scenes/03.webp","alt":"松つぁんが袖で顔を隠して身をすくめる","caption":"松つぁんの告白"},{"src":"{{storyPath}}card-scenes/04.webp","alt":"戸のすき間から三人が松つぁんをのぞく","caption":"まんじゅうの行方"}]</script>
+      </div>
+    </div>
+  </section>
+  <script>
+    (() => {
+      const root = document.querySelector('[data-work-carousel="manju-kowai"]');
+      const slides = JSON.parse(root.querySelector('[data-work-carousel-data]').textContent);
+      const image = root.querySelector('[data-work-carousel-image]');
+      const caption = root.querySelector('[data-work-carousel-caption]');
+      const counter = root.querySelector('[data-work-carousel-counter]');
+      const status = root.querySelector('[data-work-carousel-status]');
+      const panel = root.querySelector('[role="tabpanel"]');
+      const tabs = [...root.querySelectorAll('[data-work-carousel-index]')];
+      let activeIndex = 0;
+
+      function render(index, focusTab = false) {
+        activeIndex = (index + slides.length) % slides.length;
+        const slide = slides[activeIndex];
+        image.src = slide.src;
+        image.alt = slide.alt;
+        caption.textContent = slide.caption;
+        counter.textContent = String(activeIndex + 1) + ' / ' + String(slides.length);
+        status.textContent = String(activeIndex + 1) + ' / ' + String(slides.length) + '：' + slide.caption;
+        for (const [tabIndex, tab] of tabs.entries()) {
+          const selected = tabIndex === activeIndex;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected) panel.setAttribute('aria-labelledby', tab.id);
+          if (selected && focusTab) tab.focus();
+        }
+      }
+
+      root.querySelector('[data-work-carousel-previous]').addEventListener('click', () => render(activeIndex - 1));
+      root.querySelector('[data-work-carousel-next]').addEventListener('click', () => render(activeIndex + 1));
+      for (const [index, tab] of tabs.entries()) tab.addEventListener('click', () => render(index));
+      root.addEventListener('keydown', (event) => {
+        const destinations = {
+          ArrowLeft: activeIndex - 1,
+          ArrowRight: activeIndex + 1,
+          Home: 0,
+          End: slides.length - 1,
+        };
+        if (!Object.hasOwn(destinations, event.key)) return;
+        event.preventDefault();
+        render(destinations[event.key], true);
+      });
+    })();
+  </script>
+  <section aria-labelledby="work-guide">
+    <h2 id="work-guide">使い方・関連資料</h2>
+<p>上演時間は約3分35秒です。字幕は画面下、吹き出し、左縁、活動写真風、字幕なしから選べます。</p>
+    <p>YAML版は親台本の include で、ブロック台本版は親台本の include ブロックで場面別の台本を読み込みます。親台本とシーン別YAMLは編集素材ZIPに入っています。</p>
+    <p>「カメラでポーズ参加」は任意です。参加を選ぶとモデルを読み込み、ポーズ認識中はカメラ映像を半透明でステージ全体に重ねます。ステージ上部の見本と手順をまねます。対象クラスが最上位で、スコアが60%以上の状態が0.3秒続くと上演が続きます。骨格による動作検出も表示します。認識の待ち時間は準備完了から最大45秒です。</p>
+    <section aria-labelledby="manju-music-heading">
+    <h3 id="manju-music-heading">音楽</h3>
+    <p>「<a href="https://pixabay.com/music/reggae-one-croquette-riddim-127848/">One Croquette Riddim</a>」 by <a href="https://pixabay.com/users/irieweb537-6305891/">irieweb537</a> via Pixabay</p>
+    <p><a href="https://pixabay.com/service/license-summary/">Pixabay Content License</a></p>
+    </section>
+  </section>
+  <details id="work-generation">
+    <summary>生成情報</summary>
+<p>生成元は <a href="https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v{{appVersion}}">App {{appVersion}}</a> です。<a href="{{storyPath}}build-provenance.json">生成記録</a></p>
+    <p><a href="{{storyPath}}">版付き公開ページ</a></p>
+  </details>
+</main>
+
+<footer class="site-footer" data-site-footer-version="1">
+  <div class="site-footer__inner">
+    <a class="site-footer__brand" href="https://kubohiroya.github.io/turbowarp-kamishibai-app/">
+      <img class="site-footer__symbol" src="{{edition}}/favicon.png" width="36" height="36" alt="">
+      <span>TurboWarp紙芝居</span>
+    </a>
+    <div class="site-footer__legal">
+      <p>© 2026 Hiroya Kubo</p>
+      <p class="site-footer__notice">各文書・作品・素材には個別の利用条件が適用されます。</p>
+      <a class="site-footer__rights" href="https://kubohiroya.github.io/turbowarp-kamishibai-samples/licenses/">ライセンス・権利表示</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
