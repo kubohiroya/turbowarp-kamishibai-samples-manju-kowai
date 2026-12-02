@@ -1,5 +1,193 @@
 # Generated from story-text.json by prepare.mjs.
 macros:
+  showDiscoveryArtwork:
+    params: {}
+    actions:
+      - forEach:
+          as: layout
+          items:
+            - mode: Bottom
+              backdrop: DiscoveryBottom
+              WallShadows_x: 0
+              WallShadows_y: 33
+              WallShadows_scale: 81.66666666666667
+              WallShadows_shadowX: 1.4
+              WallShadows_shadowY: 33.6
+              Andon_x: 169.45833333333334
+              Andon_y: -11.421971252566735
+              Andon_scale: 17.104722792607802
+              FoldedQuilt_x: 159.65833333333333
+              FoldedQuilt_y: -47.88122549019607
+              FoldedQuilt_scale: 24.74019607843137
+              Hachi_x: -109.43333333333334
+              Hachi_y: 23.94298245614035
+              Hachi_scale: 30.701754385964907
+              Kuma_x: -68.6
+              Kuma_y: -8.885738831615122
+              Kuma_scale: 36.37113402061856
+              Kichi_x: -118.41666666666667
+              Kichi_y: -14.976819923371636
+              Kichi_scale: 35.67049808429119
+              Door_x: -187.01666666666665
+              Door_y: 30.66893203883496
+              Door_scale: 74.53074433656958
+              Matsu_x: 71.05
+              Matsu_y: 7.081578947368428
+              Matsu_scale: 50.56759545923633
+              BittenBun_x: 48.18333333333333
+              BittenBun_y: 39.54294117647059
+              BittenBun_scale: 6.725490196078431
+            - mode: Left
+              backdrop: DiscoveryLeft
+              WallShadows_x: 48
+              WallShadows_y: 0
+              WallShadows_scale: 80
+              WallShadows_shadowX: 49.4
+              WallShadows_shadowY: 0.6
+              Andon_x: 214
+              Andon_y: -43.51540041067762
+              Andon_scale: 16.755646817248458
+              FoldedQuilt_x: 204.4
+              FoldedQuilt_y: -79.23058823529412
+              FoldedQuilt_scale: 24.235294117647058
+              Hachi_x: -59.2
+              Hachi_y: -8.872180451127821
+              Hachi_scale: 30.075187969924812
+              Kuma_x: -19.200000000000003
+              Kuma_y: -41.03092783505155
+              Kuma_scale: 35.62886597938145
+              Kichi_x: -68
+              Kichi_y: -46.99770114942528
+              Kichi_scale: 34.94252873563219
+              Door_x: -135.20000000000002
+              Door_y: -2.283495145631059
+              Door_scale: 73.00970873786409
+              Matsu_x: 117.60000000000001
+              Matsu_y: -25.38947368421052
+              Matsu_scale: 49.53560371517028
+              BittenBun_x: 95.2
+              BittenBun_y: 6.409411764705883
+              BittenBun_scale: 6.588235294117647
+            - mode: Full
+              backdrop: DiscoveryLayered
+              WallShadows_x: 0
+              WallShadows_y: 0
+              WallShadows_scale: 100
+              WallShadows_shadowX: 1.4
+              WallShadows_shadowY: 0.6
+              Andon_x: 207.5
+              Andon_y: -54.394250513347025
+              Andon_scale: 20.944558521560573
+              FoldedQuilt_x: 195.5
+              FoldedQuilt_y: -99.03823529411764
+              FoldedQuilt_scale: 30.294117647058822
+              Hachi_x: -134
+              Hachi_y: -11.090225563909776
+              Hachi_scale: 37.59398496240601
+              Kuma_x: -84
+              Kuma_y: -51.28865979381443
+              Kuma_scale: 44.53608247422681
+              Kichi_x: -145
+              Kichi_y: -58.7471264367816
+              Kichi_scale: 43.67816091954023
+              Door_x: -229
+              Door_y: -2.854368932038824
+              Door_scale: 91.2621359223301
+              Matsu_x: 87
+              Matsu_y: -31.73684210526315
+              Matsu_scale: 61.91950464396285
+              BittenBun_x: 59
+              BittenBun_y: 8.011764705882353
+              BittenBun_scale: 8.235294117647058
+          do:
+            - if:
+                condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
+                then:
+                  - stage: { ref: layout.backdrop }
+                  - WallShadows.show:
+                      skin: WallShadowsDiscovery
+                      x: { ref: layout.WallShadows_x }
+                      y: { ref: layout.WallShadows_y }
+                      scale: { ref: layout.WallShadows_scale }
+                  - WallShadows.setLayer: front
+                  - include:
+                      macro: swayWallShadow
+                      args:
+                        x: { ref: layout.WallShadows_shadowX }
+                        y: { ref: layout.WallShadows_shadowY }
+                  - Andon.show:
+                      skin: AndonDiscovery
+                      x: { ref: layout.Andon_x }
+                      y: { ref: layout.Andon_y }
+                      scale: { ref: layout.Andon_scale }
+                  - Andon.setLayer: front
+                  - FoldedQuilt.show:
+                      skin: FoldedQuiltDiscovery
+                      x: { ref: layout.FoldedQuilt_x }
+                      y: { ref: layout.FoldedQuilt_y }
+                      scale: { ref: layout.FoldedQuilt_scale }
+                  - FoldedQuilt.setLayer: front
+                  - Hachi.show:
+                      skin: HachiDiscovery
+                      x: { ref: layout.Hachi_x }
+                      y: { ref: layout.Hachi_y }
+                      scale: { ref: layout.Hachi_scale }
+                  - Hachi.setLayer: front
+                  - Kuma.show:
+                      skin: KumaDiscovery
+                      x: { ref: layout.Kuma_x }
+                      y: { ref: layout.Kuma_y }
+                      scale: { ref: layout.Kuma_scale }
+                  - Kuma.setLayer: front
+                  - Kichi.show:
+                      skin: KichiDiscovery
+                      x: { ref: layout.Kichi_x }
+                      y: { ref: layout.Kichi_y }
+                      scale: { ref: layout.Kichi_scale }
+                  - Kichi.setLayer: front
+                  - Door.show:
+                      skin: DoorDiscovery
+                      x: { ref: layout.Door_x }
+                      y: { ref: layout.Door_y }
+                      scale: { ref: layout.Door_scale }
+                  - Door.setLayer: front
+                  - Matsu.show:
+                      skin: MatsuDiscovery
+                      x: { ref: layout.Matsu_x }
+                      y: { ref: layout.Matsu_y }
+                      scale: { ref: layout.Matsu_scale }
+                  - Matsu.setLayer: front
+                  - BittenBun.show:
+                      skin: BittenBunDiscovery
+                      x: { ref: layout.BittenBun_x }
+                      y: { ref: layout.BittenBun_y }
+                      scale: { ref: layout.BittenBun_scale }
+                  - BittenBun.setLayer: front
+      - forEach:
+          as: layout
+          items:
+            - mode: Bottom
+              EmptyTray_x: 0.4083333333333333
+              EmptyTray_y: -85.41666666666667
+              EmptyTray_scale: 42.98245614035088
+            - mode: Left
+              EmptyTray_x: 48.4
+              EmptyTray_y: -116
+              EmptyTray_scale: 42.10526315789474
+            - mode: Full
+              EmptyTray_x: 0.5
+              EmptyTray_y: -145
+              EmptyTray_scale: 52.63157894736842
+          do:
+            - if:
+                condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
+                then:
+                  - EmptyTray.show:
+                      skin: EmptyTrayDiscovery
+                      x: { ref: layout.EmptyTray_x }
+                      y: { ref: layout.EmptyTray_y }
+                      scale: { ref: layout.EmptyTray_scale }
+                  - EmptyTray.setLayer: front
   hideDiscoveryArtwork:
     params: {}
     actions:
@@ -13,75 +201,6 @@ macros:
       - Matsu.hide: {}
       - BittenBun.hide: {}
       - EmptyTray.hide: {}
-  restoreDiscoveryArtwork:
-    params: {}
-    actions:
-      - stage: DiscoveryLayered
-      - WallShadows.show:
-          skin: WallShadowsDiscovery
-          x: 0
-          y: 0
-          scale: 100
-      - WallShadows.setLayer: front
-      - include:
-          macro: swayWallShadow
-          args:
-            x: 1.4
-            y: 0.6
-      - Andon.show:
-          skin: AndonDiscovery
-          x: 207.5
-          y: -54.394250513347025
-          scale: 20.944558521560573
-      - Andon.setLayer: front
-      - FoldedQuilt.show:
-          skin: FoldedQuiltDiscovery
-          x: 195.5
-          y: -99.03823529411764
-          scale: 30.294117647058822
-      - FoldedQuilt.setLayer: front
-      - Hachi.show:
-          skin: HachiDiscovery
-          x: -134
-          y: -11.090225563909776
-          scale: 37.59398496240601
-      - Hachi.setLayer: front
-      - Kuma.show:
-          skin: KumaDiscovery
-          x: -84
-          y: -51.28865979381443
-          scale: 44.53608247422681
-      - Kuma.setLayer: front
-      - Kichi.show:
-          skin: KichiDiscovery
-          x: -145
-          y: -58.7471264367816
-          scale: 43.67816091954023
-      - Kichi.setLayer: front
-      - Door.show:
-          skin: DoorDiscovery
-          x: -229
-          y: -2.854368932038824
-          scale: 91.2621359223301
-      - Door.setLayer: front
-      - Matsu.show:
-          skin: MatsuDiscovery
-          x: 87
-          y: -31.73684210526315
-          scale: 61.91950464396285
-      - Matsu.setLayer: front
-      - BittenBun.show:
-          skin: BittenBunDiscovery
-          x: 59
-          y: 8.011764705882353
-          scale: 8.235294117647058
-      - BittenBun.setLayer: front
-      - EmptyTray.show:
-          skin: EmptyTrayDiscovery
-          x: 0.5
-          y: -145
-          scale: 52.63157894736842
-      - EmptyTray.setLayer: front
 scenes:
   discovery:
     - if:
@@ -107,191 +226,7 @@ scenes:
                     args:
                       skin: PrankOutgoingFull
                       initialTransparency: 0
-    - forEach:
-        as: layout
-        items:
-          - mode: Bottom
-            backdrop: DiscoveryBottom
-            WallShadows_x: 0
-            WallShadows_y: 33
-            WallShadows_scale: 81.66666666666667
-            WallShadows_shadowX: 1.4
-            WallShadows_shadowY: 33.6
-            Andon_x: 169.45833333333334
-            Andon_y: -11.421971252566735
-            Andon_scale: 17.104722792607802
-            FoldedQuilt_x: 159.65833333333333
-            FoldedQuilt_y: -47.88122549019607
-            FoldedQuilt_scale: 24.74019607843137
-            Hachi_x: -109.43333333333334
-            Hachi_y: 23.94298245614035
-            Hachi_scale: 30.701754385964907
-            Kuma_x: -68.6
-            Kuma_y: -8.885738831615122
-            Kuma_scale: 36.37113402061856
-            Kichi_x: -118.41666666666667
-            Kichi_y: -14.976819923371636
-            Kichi_scale: 35.67049808429119
-            Door_x: -187.01666666666665
-            Door_y: 30.66893203883496
-            Door_scale: 74.53074433656958
-            Matsu_x: 71.05
-            Matsu_y: 7.081578947368428
-            Matsu_scale: 50.56759545923633
-            BittenBun_x: 48.18333333333333
-            BittenBun_y: 39.54294117647059
-            BittenBun_scale: 6.725490196078431
-          - mode: Left
-            backdrop: DiscoveryLeft
-            WallShadows_x: 48
-            WallShadows_y: 0
-            WallShadows_scale: 80
-            WallShadows_shadowX: 49.4
-            WallShadows_shadowY: 0.6
-            Andon_x: 214
-            Andon_y: -43.51540041067762
-            Andon_scale: 16.755646817248458
-            FoldedQuilt_x: 204.4
-            FoldedQuilt_y: -79.23058823529412
-            FoldedQuilt_scale: 24.235294117647058
-            Hachi_x: -59.2
-            Hachi_y: -8.872180451127821
-            Hachi_scale: 30.075187969924812
-            Kuma_x: -19.200000000000003
-            Kuma_y: -41.03092783505155
-            Kuma_scale: 35.62886597938145
-            Kichi_x: -68
-            Kichi_y: -46.99770114942528
-            Kichi_scale: 34.94252873563219
-            Door_x: -135.20000000000002
-            Door_y: -2.283495145631059
-            Door_scale: 73.00970873786409
-            Matsu_x: 117.60000000000001
-            Matsu_y: -25.38947368421052
-            Matsu_scale: 49.53560371517028
-            BittenBun_x: 95.2
-            BittenBun_y: 6.409411764705883
-            BittenBun_scale: 6.588235294117647
-          - mode: Full
-            backdrop: DiscoveryLayered
-            WallShadows_x: 0
-            WallShadows_y: 0
-            WallShadows_scale: 100
-            WallShadows_shadowX: 1.4
-            WallShadows_shadowY: 0.6
-            Andon_x: 207.5
-            Andon_y: -54.394250513347025
-            Andon_scale: 20.944558521560573
-            FoldedQuilt_x: 195.5
-            FoldedQuilt_y: -99.03823529411764
-            FoldedQuilt_scale: 30.294117647058822
-            Hachi_x: -134
-            Hachi_y: -11.090225563909776
-            Hachi_scale: 37.59398496240601
-            Kuma_x: -84
-            Kuma_y: -51.28865979381443
-            Kuma_scale: 44.53608247422681
-            Kichi_x: -145
-            Kichi_y: -58.7471264367816
-            Kichi_scale: 43.67816091954023
-            Door_x: -229
-            Door_y: -2.854368932038824
-            Door_scale: 91.2621359223301
-            Matsu_x: 87
-            Matsu_y: -31.73684210526315
-            Matsu_scale: 61.91950464396285
-            BittenBun_x: 59
-            BittenBun_y: 8.011764705882353
-            BittenBun_scale: 8.235294117647058
-        do:
-          - if:
-              condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
-              then:
-                - stage: { ref: layout.backdrop }
-                - WallShadows.show:
-                    skin: WallShadowsDiscovery
-                    x: { ref: layout.WallShadows_x }
-                    y: { ref: layout.WallShadows_y }
-                    scale: { ref: layout.WallShadows_scale }
-                - WallShadows.setLayer: front
-                - include:
-                    macro: swayWallShadow
-                    args:
-                      x: { ref: layout.WallShadows_shadowX }
-                      y: { ref: layout.WallShadows_shadowY }
-                - Andon.show:
-                    skin: AndonDiscovery
-                    x: { ref: layout.Andon_x }
-                    y: { ref: layout.Andon_y }
-                    scale: { ref: layout.Andon_scale }
-                - Andon.setLayer: front
-                - FoldedQuilt.show:
-                    skin: FoldedQuiltDiscovery
-                    x: { ref: layout.FoldedQuilt_x }
-                    y: { ref: layout.FoldedQuilt_y }
-                    scale: { ref: layout.FoldedQuilt_scale }
-                - FoldedQuilt.setLayer: front
-                - Hachi.show:
-                    skin: HachiDiscovery
-                    x: { ref: layout.Hachi_x }
-                    y: { ref: layout.Hachi_y }
-                    scale: { ref: layout.Hachi_scale }
-                - Hachi.setLayer: front
-                - Kuma.show:
-                    skin: KumaDiscovery
-                    x: { ref: layout.Kuma_x }
-                    y: { ref: layout.Kuma_y }
-                    scale: { ref: layout.Kuma_scale }
-                - Kuma.setLayer: front
-                - Kichi.show:
-                    skin: KichiDiscovery
-                    x: { ref: layout.Kichi_x }
-                    y: { ref: layout.Kichi_y }
-                    scale: { ref: layout.Kichi_scale }
-                - Kichi.setLayer: front
-                - Door.show:
-                    skin: DoorDiscovery
-                    x: { ref: layout.Door_x }
-                    y: { ref: layout.Door_y }
-                    scale: { ref: layout.Door_scale }
-                - Door.setLayer: front
-                - Matsu.show:
-                    skin: MatsuDiscovery
-                    x: { ref: layout.Matsu_x }
-                    y: { ref: layout.Matsu_y }
-                    scale: { ref: layout.Matsu_scale }
-                - Matsu.setLayer: front
-                - BittenBun.show:
-                    skin: BittenBunDiscovery
-                    x: { ref: layout.BittenBun_x }
-                    y: { ref: layout.BittenBun_y }
-                    scale: { ref: layout.BittenBun_scale }
-                - BittenBun.setLayer: front
-    - forEach:
-        as: layout
-        items:
-          - mode: Bottom
-            EmptyTray_x: 0.4083333333333333
-            EmptyTray_y: -85.41666666666667
-            EmptyTray_scale: 42.98245614035088
-          - mode: Left
-            EmptyTray_x: 48.4
-            EmptyTray_y: -116
-            EmptyTray_scale: 42.10526315789474
-          - mode: Full
-            EmptyTray_x: 0.5
-            EmptyTray_y: -145
-            EmptyTray_scale: 52.63157894736842
-        do:
-          - if:
-              condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
-              then:
-                - EmptyTray.show:
-                    skin: EmptyTrayDiscovery
-                    x: { ref: layout.EmptyTray_x }
-                    y: { ref: layout.EmptyTray_y }
-                    scale: { ref: layout.EmptyTray_scale }
-                - EmptyTray.setLayer: front
+    - include: { macro: showDiscoveryArtwork }
     - TransitionOverlay.setLayer: front
     - TransitionOverlay.setTransparency:
         from: 0
@@ -452,32 +387,13 @@ scenes:
                           args:
                             text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
-                      - include: { macro: restoreDiscoveryArtwork }
+                      - include: { macro: showDiscoveryArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
-                      - if:
-                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                          then:
-                            - include:
-                                macro: showBottomCaption
-                                args:
-                                  text: { ref: cue.text }
-                                  style: { ref: cue.kind }
-                          else:
-                            - if:
-                                condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                                then:
-                                  - Caption.show:
-                                      skin: { ref: cue.verticalSkin }
-                                      x: -192
-                                      y: 0
-                                      scale: 100
-                                else: []
-                      - wait: { ref: cue.seconds }
-                      - if:
-                          condition:
-                            any:
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                          then:
-                            - Caption.hide: {}
+                      - include:
+                          macro: showTimedSubtitles
+                          args:
+                            text: { ref: cue.text }
+                            kind: { ref: cue.kind }
+                            seconds: { ref: cue.seconds }
+                            verticalSkin: { ref: cue.verticalSkin }

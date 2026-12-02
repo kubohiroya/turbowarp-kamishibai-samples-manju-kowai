@@ -1,5 +1,123 @@
 # Generated from story-text.json by prepare.mjs.
 macros:
+  showFrightsArtwork:
+    params: {}
+    actions:
+      - forEach:
+          as: layout
+          items:
+            - mode: Bottom
+              backdrop: FrightsBottom
+              WallShadows_x: 0
+              WallShadows_y: 33
+              WallShadows_scale: 81.66666666666667
+              WallShadows_shadowX: 1.4
+              WallShadows_shadowY: 33.6
+              Hachi_x: -43.28333333333333
+              Hachi_y: 1.0190423162583535
+              Hachi_scale: 42.197475872308836
+              Kuma_x: 37.56666666666666
+              Kuma_y: -13.354000000000006
+              Kuma_scale: 38.54666666666666
+              Kichi_x: -127.80833333333334
+              Kichi_y: -15.490548204158785
+              Kichi_scale: 43.534971644612476
+              Matsu_x: 129.85
+              Matsu_y: -10.309677419354827
+              Matsu_scale: 46.102150537634415
+              Andon_x: 9.8
+              Andon_y: -61.82388774811773
+              Andon_scale: 20.123203285420942
+            - mode: Left
+              backdrop: FrightsLeft
+              WallShadows_x: 48
+              WallShadows_y: 0
+              WallShadows_scale: 80
+              WallShadows_shadowX: 49.4
+              WallShadows_shadowY: 0.6
+              Hachi_x: 5.599999999999994
+              Hachi_y: -31.328285077951
+              Hachi_scale: 41.336302895322945
+              Kuma_x: 84.80000000000001
+              Kuma_y: -45.40800000000001
+              Kuma_scale: 37.76
+              Kichi_x: -77.2
+              Kichi_y: -47.50094517958412
+              Kichi_scale: 42.646502835538755
+              Matsu_x: 175.2
+              Matsu_y: -42.42580645161289
+              Matsu_scale: 45.161290322580655
+              Andon_x: 57.6
+              Andon_y: -92.88870636550308
+              Andon_scale: 19.71252566735113
+            - mode: Full
+              backdrop: FrightsLayered
+              WallShadows_x: 0
+              WallShadows_y: 0
+              WallShadows_scale: 100
+              WallShadows_shadowX: 1.4
+              WallShadows_shadowY: 0.6
+              Hachi_x: -53
+              Hachi_y: -39.16035634743875
+              Hachi_scale: 51.67037861915368
+              Kuma_x: 46
+              Kuma_y: -56.760000000000005
+              Kuma_scale: 47.199999999999996
+              Kichi_x: -156.5
+              Kichi_y: -59.37618147448015
+              Kichi_scale: 53.30812854442344
+              Matsu_x: 159
+              Matsu_y: -53.032258064516114
+              Matsu_scale: 56.451612903225815
+              Andon_x: 12
+              Andon_y: -116.11088295687885
+              Andon_scale: 24.64065708418891
+          do:
+            - if:
+                condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
+                then:
+                  - stage: { ref: layout.backdrop }
+                  - WallShadows.show:
+                      skin: WallShadowsFrights
+                      x: { ref: layout.WallShadows_x }
+                      y: { ref: layout.WallShadows_y }
+                      scale: { ref: layout.WallShadows_scale }
+                  - WallShadows.setLayer: front
+                  - include:
+                      macro: swayWallShadow
+                      args:
+                        x: { ref: layout.WallShadows_shadowX }
+                        y: { ref: layout.WallShadows_shadowY }
+                  - Hachi.show:
+                      skin: HachiFrights
+                      x: { ref: layout.Hachi_x }
+                      y: { ref: layout.Hachi_y }
+                      scale: { ref: layout.Hachi_scale }
+                  - Hachi.setLayer: front
+                  - Kuma.show:
+                      skin: KumaFrights
+                      x: { ref: layout.Kuma_x }
+                      y: { ref: layout.Kuma_y }
+                      scale: { ref: layout.Kuma_scale }
+                  - Kuma.setLayer: front
+                  - Kichi.show:
+                      skin: KichiFrights
+                      x: { ref: layout.Kichi_x }
+                      y: { ref: layout.Kichi_y }
+                      scale: { ref: layout.Kichi_scale }
+                  - Kichi.setLayer: front
+                  - Matsu.show:
+                      skin: MatsuFrights
+                      x: { ref: layout.Matsu_x }
+                      y: { ref: layout.Matsu_y }
+                      scale: { ref: layout.Matsu_scale }
+                  - Matsu.setLayer: front
+                  - Andon.show:
+                      skin: AndonFrights
+                      x: { ref: layout.Andon_x }
+                      y: { ref: layout.Andon_y }
+                      scale: { ref: layout.Andon_scale }
+                  - Andon.setLayer: front
   hideFrightsArtwork:
     params: {}
     actions:
@@ -9,168 +127,9 @@ macros:
       - Kichi.hide: {}
       - Matsu.hide: {}
       - Andon.hide: {}
-  restoreFrightsArtwork:
-    params: {}
-    actions:
-      - stage: FrightsLayered
-      - WallShadows.show:
-          skin: WallShadowsFrights
-          x: 0
-          y: 0
-          scale: 100
-      - WallShadows.setLayer: front
-      - include:
-          macro: swayWallShadow
-          args:
-            x: 1.4
-            y: 0.6
-      - Hachi.show:
-          skin: HachiFrights
-          x: -53
-          y: -39.16035634743875
-          scale: 51.67037861915368
-      - Hachi.setLayer: front
-      - Kuma.show:
-          skin: KumaFrights
-          x: 46
-          y: -56.760000000000005
-          scale: 47.199999999999996
-      - Kuma.setLayer: front
-      - Kichi.show:
-          skin: KichiFrights
-          x: -156.5
-          y: -59.37618147448015
-          scale: 53.30812854442344
-      - Kichi.setLayer: front
-      - Matsu.show:
-          skin: MatsuFrights
-          x: 159
-          y: -53.032258064516114
-          scale: 56.451612903225815
-      - Matsu.setLayer: front
-      - Andon.show:
-          skin: AndonFrights
-          x: 12
-          y: -116.11088295687885
-          scale: 24.64065708418891
-      - Andon.setLayer: front
 scenes:
   frights:
-    - forEach:
-        as: layout
-        items:
-          - mode: Bottom
-            backdrop: FrightsBottom
-            WallShadows_x: 0
-            WallShadows_y: 33
-            WallShadows_scale: 81.66666666666667
-            WallShadows_shadowX: 1.4
-            WallShadows_shadowY: 33.6
-            Hachi_x: -43.28333333333333
-            Hachi_y: 1.0190423162583535
-            Hachi_scale: 42.197475872308836
-            Kuma_x: 37.56666666666666
-            Kuma_y: -13.354000000000006
-            Kuma_scale: 38.54666666666666
-            Kichi_x: -127.80833333333334
-            Kichi_y: -15.490548204158785
-            Kichi_scale: 43.534971644612476
-            Matsu_x: 129.85
-            Matsu_y: -10.309677419354827
-            Matsu_scale: 46.102150537634415
-            Andon_x: 9.8
-            Andon_y: -61.82388774811773
-            Andon_scale: 20.123203285420942
-          - mode: Left
-            backdrop: FrightsLeft
-            WallShadows_x: 48
-            WallShadows_y: 0
-            WallShadows_scale: 80
-            WallShadows_shadowX: 49.4
-            WallShadows_shadowY: 0.6
-            Hachi_x: 5.599999999999994
-            Hachi_y: -31.328285077951
-            Hachi_scale: 41.336302895322945
-            Kuma_x: 84.80000000000001
-            Kuma_y: -45.40800000000001
-            Kuma_scale: 37.76
-            Kichi_x: -77.2
-            Kichi_y: -47.50094517958412
-            Kichi_scale: 42.646502835538755
-            Matsu_x: 175.2
-            Matsu_y: -42.42580645161289
-            Matsu_scale: 45.161290322580655
-            Andon_x: 57.6
-            Andon_y: -92.88870636550308
-            Andon_scale: 19.71252566735113
-          - mode: Full
-            backdrop: FrightsLayered
-            WallShadows_x: 0
-            WallShadows_y: 0
-            WallShadows_scale: 100
-            WallShadows_shadowX: 1.4
-            WallShadows_shadowY: 0.6
-            Hachi_x: -53
-            Hachi_y: -39.16035634743875
-            Hachi_scale: 51.67037861915368
-            Kuma_x: 46
-            Kuma_y: -56.760000000000005
-            Kuma_scale: 47.199999999999996
-            Kichi_x: -156.5
-            Kichi_y: -59.37618147448015
-            Kichi_scale: 53.30812854442344
-            Matsu_x: 159
-            Matsu_y: -53.032258064516114
-            Matsu_scale: 56.451612903225815
-            Andon_x: 12
-            Andon_y: -116.11088295687885
-            Andon_scale: 24.64065708418891
-        do:
-          - if:
-              condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
-              then:
-                - stage: { ref: layout.backdrop }
-                - WallShadows.show:
-                    skin: WallShadowsFrights
-                    x: { ref: layout.WallShadows_x }
-                    y: { ref: layout.WallShadows_y }
-                    scale: { ref: layout.WallShadows_scale }
-                - WallShadows.setLayer: front
-                - include:
-                    macro: swayWallShadow
-                    args:
-                      x: { ref: layout.WallShadows_shadowX }
-                      y: { ref: layout.WallShadows_shadowY }
-                - Hachi.show:
-                    skin: HachiFrights
-                    x: { ref: layout.Hachi_x }
-                    y: { ref: layout.Hachi_y }
-                    scale: { ref: layout.Hachi_scale }
-                - Hachi.setLayer: front
-                - Kuma.show:
-                    skin: KumaFrights
-                    x: { ref: layout.Kuma_x }
-                    y: { ref: layout.Kuma_y }
-                    scale: { ref: layout.Kuma_scale }
-                - Kuma.setLayer: front
-                - Kichi.show:
-                    skin: KichiFrights
-                    x: { ref: layout.Kichi_x }
-                    y: { ref: layout.Kichi_y }
-                    scale: { ref: layout.Kichi_scale }
-                - Kichi.setLayer: front
-                - Matsu.show:
-                    skin: MatsuFrights
-                    x: { ref: layout.Matsu_x }
-                    y: { ref: layout.Matsu_y }
-                    scale: { ref: layout.Matsu_scale }
-                - Matsu.setLayer: front
-                - Andon.show:
-                    skin: AndonFrights
-                    x: { ref: layout.Andon_x }
-                    y: { ref: layout.Andon_y }
-                    scale: { ref: layout.Andon_scale }
-                - Andon.setLayer: front
+    - include: { macro: showFrightsArtwork }
     - wait: 1
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
@@ -208,7 +167,7 @@ scenes:
                         吉「よせよせ、蛇はごめんだ！
                         ほら、こうやって曲がるだろ？」
                       seconds: 3.4
-                - include: { macro: restoreFrightsArtwork }
+                - include: { macro: showFrightsArtwork }
                 - Kichi.animate:
                     to:
                       x: -149.5
@@ -286,31 +245,24 @@ scenes:
         y: 0
         scale: 100
     - ImagineBackdrop.setLayer: front
-    - ImagineFigure.show:
-        skin: ImagineSnake1
-        x: 0
-        y: 0
-        scale: 100
-    - ImagineFigure.setLayer: front
-    - wait: 0.32
-    - ImagineFigure.show:
-        skin: ImagineSnake2
-        x: 0
-        y: 0
-        scale: 100
-    - wait: 0.32
-    - ImagineFigure.show:
-        skin: ImagineSnake3
-        x: 0
-        y: 0
-        scale: 100
-    - wait: 0.32
-    - ImagineFigure.show:
-        skin: ImagineSnake2
-        x: 0
-        y: 0
-        scale: 100
-    - wait: 0.46
+    - forEach:
+        as: frame
+        items:
+          - { skin: ImagineSnake1, seconds: 0.32, first: true }
+          - { skin: ImagineSnake2, seconds: 0.32, first: false }
+          - { skin: ImagineSnake3, seconds: 0.32, first: false }
+          - { skin: ImagineSnake2, seconds: 0.46, first: false }
+        do:
+          - ImagineFigure.show:
+              skin: { ref: frame.skin }
+              x: 0
+              y: 0
+              scale: 100
+          - if:
+              condition: { ref: frame.first }
+              then:
+                - ImagineFigure.setLayer: front
+          - wait: { ref: frame.seconds }
     - ImagineFigure.hide: {}
     - ImagineBackdrop.hide: {}
     - wait: 0.24
@@ -349,7 +301,7 @@ scenes:
                         八「おれは蜘蛛だ。糸が一本、
                         首にさわっただけでも、ひゃあっ！」
                       seconds: 3.4
-                - include: { macro: restoreFrightsArtwork }
+                - include: { macro: showFrightsArtwork }
                 - Hachi.animate:
                     to:
                       y: -32.16035634743875
@@ -423,31 +375,24 @@ scenes:
         y: 0
         scale: 100
     - ImagineBackdrop.setLayer: front
-    - ImagineFigure.show:
-        skin: ImagineSpider2
-        x: 0
-        y: 0
-        scale: 100
-    - ImagineFigure.setLayer: front
-    - wait: 0.34
-    - ImagineFigure.show:
-        skin: ImagineSpider1
-        x: 0
-        y: 0
-        scale: 100
-    - wait: 0.28
-    - ImagineFigure.show:
-        skin: ImagineSpider3
-        x: 0
-        y: 0
-        scale: 100
-    - wait: 0.3
-    - ImagineFigure.show:
-        skin: ImagineSpider1
-        x: 0
-        y: 0
-        scale: 100
-    - wait: 0.44
+    - forEach:
+        as: frame
+        items:
+          - { skin: ImagineSpider2, seconds: 0.34, first: true }
+          - { skin: ImagineSpider1, seconds: 0.28, first: false }
+          - { skin: ImagineSpider3, seconds: 0.3, first: false }
+          - { skin: ImagineSpider1, seconds: 0.44, first: false }
+        do:
+          - ImagineFigure.show:
+              skin: { ref: frame.skin }
+              x: 0
+              y: 0
+              scale: 100
+          - if:
+              condition: { ref: frame.first }
+              then:
+                - ImagineFigure.setLayer: front
+          - wait: { ref: frame.seconds }
     - ImagineFigure.hide: {}
     - ImagineBackdrop.hide: {}
     - wait: 0.24
@@ -495,7 +440,7 @@ scenes:
                         熊「お、おれは雷。鳴る前から、
                         もうへそを押さえちまう」
                       seconds: 3.4
-                - include: { macro: restoreFrightsArtwork }
+                - include: { macro: showFrightsArtwork }
                 - Kuma.animate:
                     to:
                       x: 53
@@ -605,31 +550,24 @@ scenes:
         y: 0
         scale: 100
     - ImagineBackdrop.setLayer: front
-    - ImagineFigure.show:
-        skin: ImagineRaijin1
-        x: 0
-        y: 0
-        scale: 100
-    - ImagineFigure.setLayer: front
-    - wait: 0.42
-    - ImagineFigure.show:
-        skin: ImagineRaijin2
-        x: 0
-        y: 0
-        scale: 100
-    - wait: 0.17
-    - ImagineFigure.show:
-        skin: ImagineRaijin3
-        x: 0
-        y: 0
-        scale: 100
-    - wait: 0.34
-    - ImagineFigure.show:
-        skin: ImagineRaijin1
-        x: 0
-        y: 0
-        scale: 100
-    - wait: 0.52
+    - forEach:
+        as: frame
+        items:
+          - { skin: ImagineRaijin1, seconds: 0.42, first: true }
+          - { skin: ImagineRaijin2, seconds: 0.17, first: false }
+          - { skin: ImagineRaijin3, seconds: 0.34, first: false }
+          - { skin: ImagineRaijin1, seconds: 0.52, first: false }
+        do:
+          - ImagineFigure.show:
+              skin: { ref: frame.skin }
+              x: 0
+              y: 0
+              scale: 100
+          - if:
+              condition: { ref: frame.first }
+              then:
+                - ImagineFigure.setLayer: front
+          - wait: { ref: frame.seconds }
     - ImagineFigure.hide: {}
     - ImagineBackdrop.hide: {}
     - wait: 0.24
@@ -698,32 +636,13 @@ scenes:
                           args:
                             text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
-                      - include: { macro: restoreFrightsArtwork }
+                      - include: { macro: showFrightsArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
-                      - if:
-                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                          then:
-                            - include:
-                                macro: showBottomCaption
-                                args:
-                                  text: { ref: cue.text }
-                                  style: { ref: cue.kind }
-                          else:
-                            - if:
-                                condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                                then:
-                                  - Caption.show:
-                                      skin: { ref: cue.verticalSkin }
-                                      x: -192
-                                      y: 0
-                                      scale: 100
-                                else: []
-                      - wait: { ref: cue.seconds }
-                      - if:
-                          condition:
-                            any:
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                          then:
-                            - Caption.hide: {}
+                      - include:
+                          macro: showTimedSubtitles
+                          args:
+                            text: { ref: cue.text }
+                            kind: { ref: cue.kind }
+                            seconds: { ref: cue.seconds }
+                            verticalSkin: { ref: cue.verticalSkin }

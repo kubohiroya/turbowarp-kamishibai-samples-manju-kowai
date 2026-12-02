@@ -26,6 +26,39 @@ macros:
       - Caption.setText:
           text: { param: text }
           style: narration
+  showTimedSubtitles:
+    params:
+      text: string
+      kind: string
+      seconds: number
+      verticalSkin: string
+    actions:
+      - if:
+          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+          then:
+            - include:
+                macro: showBottomCaption
+                args:
+                  text: { param: text }
+                  style: { param: kind }
+          else:
+            - if:
+                condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+                then:
+                  - Caption.show:
+                      skin: { param: verticalSkin }
+                      x: -192
+                      y: 0
+                      scale: 100
+                else: []
+      - wait: { param: seconds }
+      - if:
+          condition:
+            any:
+              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
+          then:
+            - Caption.hide: {}
   finishCaption:
     params:
       seconds: number

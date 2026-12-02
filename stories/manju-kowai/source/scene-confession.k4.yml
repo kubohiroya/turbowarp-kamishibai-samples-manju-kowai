@@ -1,5 +1,125 @@
 # Generated from story-text.json by prepare.mjs.
 macros:
+  showConfessionArtwork:
+    params:
+      WallShadowsSkin: string
+      MatsuSkin: string
+    actions:
+      - forEach:
+          as: layout
+          items:
+            - mode: Bottom
+              backdrop: ConfessionBottom
+              WallShadows_x: 0
+              WallShadows_y: 33
+              WallShadows_scale: 81.66666666666667
+              WallShadows_shadowX: 1.4
+              WallShadows_shadowY: 33.6
+              Andon_x: 65.33333333333333
+              Andon_y: -22.947535934291587
+              Andon_scale: 19.45242984257358
+              Hachi_x: -77.58333333333333
+              Hachi_y: -4.1127914303717645
+              Hachi_scale: 35.81600504095778
+              Kuma_x: -16.333333333333332
+              Kuma_y: -31.632290114257316
+              Kuma_scale: 31.15747640337804
+              Kichi_x: -122.09166666666667
+              Kichi_y: -26.727172717271728
+              Kichi_scale: 36.92519251925192
+              Matsu_x: 122.90833333333333
+              Matsu_y: -3.75
+              Matsu_scale: 52.843137254901954
+            - mode: Left
+              backdrop: ConfessionLeft
+              WallShadows_x: 48
+              WallShadows_y: 0
+              WallShadows_scale: 80
+              WallShadows_shadowX: 49.4
+              WallShadows_shadowY: 0.6
+              Andon_x: 112
+              Andon_y: -54.805749486652985
+              Andon_scale: 19.055441478439427
+              Hachi_x: -28
+              Hachi_y: -36.35538752362949
+              Hachi_scale: 35.08506616257089
+              Kuma_x: 32
+              Kuma_y: -63.31326378539493
+              Kuma_scale: 30.52160953800298
+              Kichi_x: -71.60000000000001
+              Kichi_y: -58.50825082508251
+              Kichi_scale: 36.17161716171617
+              Matsu_x: 168.4
+              Matsu_y: -36
+              Matsu_scale: 51.76470588235294
+            - mode: Full
+              backdrop: ConfessionLayered
+              WallShadows_x: 0
+              WallShadows_y: 0
+              WallShadows_scale: 100
+              WallShadows_shadowX: 1.4
+              WallShadows_shadowY: 0.6
+              Andon_x: 80
+              Andon_y: -68.50718685831623
+              Andon_scale: 23.81930184804928
+              Hachi_x: -95
+              Hachi_y: -45.44423440453686
+              Hachi_scale: 43.85633270321361
+              Kuma_x: -20
+              Kuma_y: -79.14157973174366
+              Kuma_scale: 38.152011922503725
+              Kichi_x: -149.5
+              Kichi_y: -73.13531353135313
+              Kichi_scale: 45.21452145214521
+              Matsu_x: 150.5
+              Matsu_y: -45
+              Matsu_scale: 64.70588235294117
+          do:
+            - if:
+                condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
+                then:
+                  - stage: { ref: layout.backdrop }
+                  - WallShadows.show:
+                      skin: { param: WallShadowsSkin }
+                      x: { ref: layout.WallShadows_x }
+                      y: { ref: layout.WallShadows_y }
+                      scale: { ref: layout.WallShadows_scale }
+                  - WallShadows.setLayer: front
+                  - include:
+                      macro: swayWallShadow
+                      args:
+                        x: { ref: layout.WallShadows_shadowX }
+                        y: { ref: layout.WallShadows_shadowY }
+                  - Andon.show:
+                      skin: AndonConfession
+                      x: { ref: layout.Andon_x }
+                      y: { ref: layout.Andon_y }
+                      scale: { ref: layout.Andon_scale }
+                  - Andon.setLayer: front
+                  - Hachi.show:
+                      skin: HachiConfession
+                      x: { ref: layout.Hachi_x }
+                      y: { ref: layout.Hachi_y }
+                      scale: { ref: layout.Hachi_scale }
+                  - Hachi.setLayer: front
+                  - Kuma.show:
+                      skin: KumaConfession
+                      x: { ref: layout.Kuma_x }
+                      y: { ref: layout.Kuma_y }
+                      scale: { ref: layout.Kuma_scale }
+                  - Kuma.setLayer: front
+                  - Kichi.show:
+                      skin: KichiConfession
+                      x: { ref: layout.Kichi_x }
+                      y: { ref: layout.Kichi_y }
+                      scale: { ref: layout.Kichi_scale }
+                  - Kichi.setLayer: front
+                  - Matsu.show:
+                      skin: { param: MatsuSkin }
+                      x: { ref: layout.Matsu_x }
+                      y: { ref: layout.Matsu_y }
+                      scale: { ref: layout.Matsu_scale }
+                  - Matsu.setLayer: front
   hideConfessionArtwork:
     params: {}
     actions:
@@ -9,222 +129,13 @@ macros:
       - Kuma.hide: {}
       - Kichi.hide: {}
       - Matsu.hide: {}
-  restoreConfessionArtwork:
-    params: {}
-    actions:
-      - stage: ConfessionLayered
-      - WallShadows.show:
-          skin: WallShadowsConfessionInitial
-          x: 0
-          y: 0
-          scale: 100
-      - WallShadows.setLayer: front
-      - include:
-          macro: swayWallShadow
-          args:
-            x: 1.4
-            y: 0.6
-      - Andon.show:
-          skin: AndonConfession
-          x: 80
-          y: -68.50718685831623
-          scale: 23.81930184804928
-      - Andon.setLayer: front
-      - Hachi.show:
-          skin: HachiConfession
-          x: -95
-          y: -45.44423440453686
-          scale: 43.85633270321361
-      - Hachi.setLayer: front
-      - Kuma.show:
-          skin: KumaConfession
-          x: -20
-          y: -79.14157973174366
-          scale: 38.152011922503725
-      - Kuma.setLayer: front
-      - Kichi.show:
-          skin: KichiConfession
-          x: -149.5
-          y: -73.13531353135313
-          scale: 45.21452145214521
-      - Kichi.setLayer: front
-      - Matsu.show:
-          skin: MatsuConfessionInitial
-          x: 150.5
-          y: -45
-          scale: 64.70588235294117
-      - Matsu.setLayer: front
-  hideConfessionAfterRevealArtwork:
-    params: {}
-    actions:
-      - WallShadows.hide: {}
-      - Andon.hide: {}
-      - Hachi.hide: {}
-      - Kuma.hide: {}
-      - Kichi.hide: {}
-      - Matsu.hide: {}
-  restoreConfessionAfterRevealArtwork:
-    params: {}
-    actions:
-      - stage: ConfessionLayered
-      - WallShadows.show:
-          skin: WallShadowsConfession
-          x: 0
-          y: 0
-          scale: 100
-      - WallShadows.setLayer: front
-      - include:
-          macro: swayWallShadow
-          args:
-            x: 1.4
-            y: 0.6
-      - Andon.show:
-          skin: AndonConfession
-          x: 80
-          y: -68.50718685831623
-          scale: 23.81930184804928
-      - Andon.setLayer: front
-      - Hachi.show:
-          skin: HachiConfession
-          x: -95
-          y: -45.44423440453686
-          scale: 43.85633270321361
-      - Hachi.setLayer: front
-      - Kuma.show:
-          skin: KumaConfession
-          x: -20
-          y: -79.14157973174366
-          scale: 38.152011922503725
-      - Kuma.setLayer: front
-      - Kichi.show:
-          skin: KichiConfession
-          x: -149.5
-          y: -73.13531353135313
-          scale: 45.21452145214521
-      - Kichi.setLayer: front
-      - Matsu.show:
-          skin: MatsuConfession
-          x: 150.5
-          y: -45
-          scale: 64.70588235294117
-      - Matsu.setLayer: front
 scenes:
   confession:
-    - forEach:
-        as: layout
-        items:
-          - mode: Bottom
-            backdrop: ConfessionBottom
-            WallShadows_x: 0
-            WallShadows_y: 33
-            WallShadows_scale: 81.66666666666667
-            WallShadows_shadowX: 1.4
-            WallShadows_shadowY: 33.6
-            Andon_x: 65.33333333333333
-            Andon_y: -22.947535934291587
-            Andon_scale: 19.45242984257358
-            Hachi_x: -77.58333333333333
-            Hachi_y: -4.1127914303717645
-            Hachi_scale: 35.81600504095778
-            Kuma_x: -16.333333333333332
-            Kuma_y: -31.632290114257316
-            Kuma_scale: 31.15747640337804
-            Kichi_x: -122.09166666666667
-            Kichi_y: -26.727172717271728
-            Kichi_scale: 36.92519251925192
-            Matsu_x: 122.90833333333333
-            Matsu_y: -3.75
-            Matsu_scale: 52.843137254901954
-          - mode: Left
-            backdrop: ConfessionLeft
-            WallShadows_x: 48
-            WallShadows_y: 0
-            WallShadows_scale: 80
-            WallShadows_shadowX: 49.4
-            WallShadows_shadowY: 0.6
-            Andon_x: 112
-            Andon_y: -54.805749486652985
-            Andon_scale: 19.055441478439427
-            Hachi_x: -28
-            Hachi_y: -36.35538752362949
-            Hachi_scale: 35.08506616257089
-            Kuma_x: 32
-            Kuma_y: -63.31326378539493
-            Kuma_scale: 30.52160953800298
-            Kichi_x: -71.60000000000001
-            Kichi_y: -58.50825082508251
-            Kichi_scale: 36.17161716171617
-            Matsu_x: 168.4
-            Matsu_y: -36
-            Matsu_scale: 51.76470588235294
-          - mode: Full
-            backdrop: ConfessionLayered
-            WallShadows_x: 0
-            WallShadows_y: 0
-            WallShadows_scale: 100
-            WallShadows_shadowX: 1.4
-            WallShadows_shadowY: 0.6
-            Andon_x: 80
-            Andon_y: -68.50718685831623
-            Andon_scale: 23.81930184804928
-            Hachi_x: -95
-            Hachi_y: -45.44423440453686
-            Hachi_scale: 43.85633270321361
-            Kuma_x: -20
-            Kuma_y: -79.14157973174366
-            Kuma_scale: 38.152011922503725
-            Kichi_x: -149.5
-            Kichi_y: -73.13531353135313
-            Kichi_scale: 45.21452145214521
-            Matsu_x: 150.5
-            Matsu_y: -45
-            Matsu_scale: 64.70588235294117
-        do:
-          - if:
-              condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
-              then:
-                - stage: { ref: layout.backdrop }
-                - WallShadows.show:
-                    skin: WallShadowsConfessionInitial
-                    x: { ref: layout.WallShadows_x }
-                    y: { ref: layout.WallShadows_y }
-                    scale: { ref: layout.WallShadows_scale }
-                - WallShadows.setLayer: front
-                - include:
-                    macro: swayWallShadow
-                    args:
-                      x: { ref: layout.WallShadows_shadowX }
-                      y: { ref: layout.WallShadows_shadowY }
-                - Andon.show:
-                    skin: AndonConfession
-                    x: { ref: layout.Andon_x }
-                    y: { ref: layout.Andon_y }
-                    scale: { ref: layout.Andon_scale }
-                - Andon.setLayer: front
-                - Hachi.show:
-                    skin: HachiConfession
-                    x: { ref: layout.Hachi_x }
-                    y: { ref: layout.Hachi_y }
-                    scale: { ref: layout.Hachi_scale }
-                - Hachi.setLayer: front
-                - Kuma.show:
-                    skin: KumaConfession
-                    x: { ref: layout.Kuma_x }
-                    y: { ref: layout.Kuma_y }
-                    scale: { ref: layout.Kuma_scale }
-                - Kuma.setLayer: front
-                - Kichi.show:
-                    skin: KichiConfession
-                    x: { ref: layout.Kichi_x }
-                    y: { ref: layout.Kichi_y }
-                    scale: { ref: layout.Kichi_scale }
-                - Kichi.setLayer: front
-                - Matsu.show:
-                    skin: MatsuConfessionInitial
-                    x: { ref: layout.Matsu_x }
-                    y: { ref: layout.Matsu_y }
-                    scale: { ref: layout.Matsu_scale }
-                - Matsu.setLayer: front
+    - include:
+        macro: showConfessionArtwork
+        args:
+          WallShadowsSkin: WallShadowsConfessionInitial
+          MatsuSkin: MatsuConfessionInitial
     - wait: 1
     - forEach:
         as: cue
@@ -310,35 +221,20 @@ scenes:
                           args:
                             text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
-                      - include: { macro: restoreConfessionArtwork }
+                      - include:
+                          macro: showConfessionArtwork
+                          args:
+                            WallShadowsSkin: WallShadowsConfessionInitial
+                            MatsuSkin: MatsuConfessionInitial
                       - wait: { ref: cue.remainingSeconds }
                     else:
-                      - if:
-                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                          then:
-                            - include:
-                                macro: showBottomCaption
-                                args:
-                                  text: { ref: cue.text }
-                                  style: { ref: cue.kind }
-                          else:
-                            - if:
-                                condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                                then:
-                                  - Caption.show:
-                                      skin: { ref: cue.verticalSkin }
-                                      x: -192
-                                      y: 0
-                                      scale: 100
-                                else: []
-                      - wait: { ref: cue.seconds }
-                      - if:
-                          condition:
-                            any:
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                          then:
-                            - Caption.hide: {}
+                      - include:
+                          macro: showTimedSubtitles
+                          args:
+                            text: { ref: cue.text }
+                            kind: { ref: cue.kind }
+                            seconds: { ref: cue.seconds }
+                            verticalSkin: { ref: cue.verticalSkin }
     - WallShadows.setSkin: WallShadowsConfession
     - Matsu.setSkin: MatsuConfession
     - wait: 0.2
@@ -378,13 +274,17 @@ scenes:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
-                - include: { macro: hideConfessionAfterRevealArtwork }
+                - include: { macro: hideConfessionArtwork }
                 - include:
                     macro: showIntertitle
                     args:
                       text: 松「まんじゅうが、こわい！」
                       seconds: 2.4
-                - include: { macro: restoreConfessionAfterRevealArtwork }
+                - include:
+                    macro: showConfessionArtwork
+                    args:
+                      WallShadowsSkin: WallShadowsConfession
+                      MatsuSkin: MatsuConfession
                 - Matsu.animate:
                     to:
                       x: 145.5
@@ -558,41 +458,26 @@ scenes:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
-                      - include: { macro: hideConfessionAfterRevealArtwork }
+                      - include: { macro: hideConfessionArtwork }
                       - include:
                           macro: showIntertitle
                           args:
                             text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
-                      - include: { macro: restoreConfessionAfterRevealArtwork }
+                      - include:
+                          macro: showConfessionArtwork
+                          args:
+                            WallShadowsSkin: WallShadowsConfession
+                            MatsuSkin: MatsuConfession
                       - wait: { ref: cue.remainingSeconds }
                     else:
-                      - if:
-                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                          then:
-                            - include:
-                                macro: showBottomCaption
-                                args:
-                                  text: { ref: cue.text }
-                                  style: { ref: cue.kind }
-                          else:
-                            - if:
-                                condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                                then:
-                                  - Caption.show:
-                                      skin: { ref: cue.verticalSkin }
-                                      x: -192
-                                      y: 0
-                                      scale: 100
-                                else: []
-                      - wait: { ref: cue.seconds }
-                      - if:
-                          condition:
-                            any:
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                          then:
-                            - Caption.hide: {}
+                      - include:
+                          macro: showTimedSubtitles
+                          args:
+                            text: { ref: cue.text }
+                            kind: { ref: cue.kind }
+                            seconds: { ref: cue.seconds }
+                            verticalSkin: { ref: cue.verticalSkin }
     - include:
         macro: showTransitionOverlay
         args:

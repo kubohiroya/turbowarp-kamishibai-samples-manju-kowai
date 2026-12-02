@@ -119,6 +119,16 @@ const transparency = value => ({[`${overlayActor}.setTransparency`]: value});
 const showOverlay = (skin, initialTransparency) => [call('showTransitionOverlay', {skin, initialTransparency})];
 const fadeOverlay = (from, to, seconds) => transparency({from, to, seconds});
 
+function timedSubtitles({text, kind, seconds, verticalSkin}, {bottom = [], left = [], full = []} = {}) {
+  return [
+    condition('Bottom', [call('showBottomCaption', {text, style: kind}), ...bottom], [
+      condition('Left', [show('Caption', verticalSkin, -192, 0), ...left], full),
+    ]),
+    wait(seconds),
+    conditional({any: ['Bottom', 'Left'].map(captionModeIs)}, [hide('Caption')]),
+  ];
+}
+
 const commonEffects = {
   showBottomCaption: {
     params: {text: 'string', style: 'string'},
@@ -127,6 +137,12 @@ const commonEffects = {
   showNarration: {
     params: {text: 'string'},
     actions: [show('Caption', 'CaptionBlank', 0, 130), bringToFront('Caption'), setText(param('text'), 'narration')],
+  },
+  showTimedSubtitles: {
+    params: {text: 'string', kind: 'string', seconds: 'number', verticalSkin: 'string'},
+    actions: timedSubtitles({
+      text: param('text'), kind: param('kind'), seconds: param('seconds'), verticalSkin: param('verticalSkin'),
+    }),
   },
   finishCaption: {
     params: {seconds: 'number'},
@@ -263,12 +279,14 @@ function imaginationActions(subject) {
   const sequence = imaginationCuts[subject];
   if (!sequence) throw new Error(`Unknown imagination cut: ${subject}`);
   const start = [show(imaginationBackdrop.actor, imaginationBackdrop.name, 0, 0), bringToFront(imaginationBackdrop.actor)];
-  const frames = sequence.flatMap(([frame, seconds], index) => [
-    show(imaginationActor, imaginationFrameName(subject, frame), 0, 0),
-    ...(index === 0 ? [bringToFront(imaginationActor)] : []),
-    wait(seconds),
+  const frames = each('frame', sequence.map(([frame, seconds], index) => ({
+    skin: imaginationFrameName(subject, frame), seconds, first: index === 0,
+  })), [
+    show(imaginationActor, ref('frame', 'skin'), 0, 0),
+    conditional(ref('frame', 'first'), [bringToFront(imaginationActor)]),
+    wait(ref('frame', 'seconds')),
   ]);
-  return [...start, ...frames, hide(imaginationActor), hide(imaginationBackdrop.actor), wait(0.24)];
+  return [...start, frames, hide(imaginationActor), hide(imaginationBackdrop.actor), wait(0.24)];
 }
 
 
@@ -326,7 +344,10 @@ function placement(layer, mode) {
   return {skin, x, y, scale, ...(layer.actor === wallShadowActor ? {shadowX: x + 1.4, shadowY: y + .6} : {})};
 }
 
-function showCaptionLayout(layers, backdrops) {
+const visibleParam = actor => 'show' + actor;
+const skinParam = actor => actor + 'Skin';
+
+function showCaptionLayout(layers, backdrops, revealable) {
   // Each DSL 4.0 list row can hold up to 32 scalar values.
   const groups = [[]];
   let columns = backdrops ? 2 : 1;
@@ -351,10 +372,14 @@ function showCaptionLayout(layers, backdrops) {
       }
       return row;
     });
-    const actions = group.flatMap(({layer, skin, fields}) => showLayer(layer.actor, {
-      skin,
-      ...Object.fromEntries(fields.map(field => [field, ref('layout', layer.actor + '_' + field)])),
-    }));
+    const actions = group.flatMap(({layer, skin, fields}) => {
+      const {actor, initialPose} = layer;
+      const steps = showLayer(actor, {
+        skin: revealable && initialPose ? param(skinParam(actor)) : skin,
+        ...Object.fromEntries(fields.map(field => [field, ref('layout', actor + '_' + field)])),
+      });
+      return revealable?.has(actor) ? [conditional(param(visibleParam(actor)), steps)] : steps;
+    });
     if (changesBackdrop) actions.unshift(stage(ref('layout', 'backdrop')));
     return each('layout', rows, [conditional(matches, actions)]);
   });
@@ -362,6 +387,36 @@ function showCaptionLayout(layers, backdrops) {
 
 function showFullArtwork(backdrop, layers) {
   return [stage(backdrop), ...layers.flatMap(layer => showLayer(layer.actor, placement(layer)))];
+}
+
+function sceneArtwork(scene, layers, revealable, backdrops, macros) {
+  const visibilityParams = Object.fromEntries([...revealable].map(actor => [visibleParam(actor), 'boolean']));
+  const poseLayers = layers.filter(layer => layer.initialPose);
+  const drawName = 'show' + scene.asset + 'Artwork';
+  const hideName = 'hide' + scene.asset + 'Artwork';
+  macros[drawName] = {
+    params: {...visibilityParams, ...Object.fromEntries(poseLayers.map(layer => [skinParam(layer.actor), 'string']))},
+    actions: showCaptionLayout(layers, backdrops, revealable),
+  };
+  macros[hideName] = {
+    params: visibilityParams,
+    actions: layers.map(({actor}) => revealable.has(actor)
+      ? conditional(param(visibleParam(actor)), [hide(actor)])
+      : hide(actor)),
+  };
+  const visibility = hidden => Object.fromEntries(
+    [...revealable].map(actor => [visibleParam(actor), !hidden.has(actor)]),
+  );
+  return {
+    show(hidden, initial) {
+      const args = visibility(hidden);
+      for (const layer of poseLayers) args[skinParam(layer.actor)] = (initial ? layer.initialPose : layer).skin;
+      return call(drawName, Object.keys(args).length ? args : undefined);
+    },
+    hide(hidden) {
+      return call(hideName, revealable.size ? visibility(hidden) : undefined);
+    },
+  };
 }
 
 function prepareClosingPicture(scene, backgroundFile, layers) {
@@ -428,18 +483,15 @@ function reactionActions(cue, layers, mode) {
 function captionActions(cue, cardArtwork, speech, motions = {}) {
   const {text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds} = cue;
   const {bottom = [], left = [], full = []} = motions;
-  const bottomCue = [call('showBottomCaption', {text, style: kind}), ...bottom];
-  const leftCue = [show('Caption',verticalSkin,-192,0), ...left];
   const intertitleCue = [
     ...cardArtwork.hide, call('showIntertitle', {text, seconds: cardSeconds}),
     cardArtwork.restore, ...full, wait(remainingSeconds),
   ];
+  const subtitles = bottom.length || left.length || full.length
+    ? timedSubtitles(cue, motions)
+    : [call('showTimedSubtitles', {text, kind, seconds, verticalSkin})];
   return condition('Bubble', speech, [
-    condition('Intertitle', intertitleCue, [
-      condition('Bottom', bottomCue, [condition('Left', leftCue, full)]),
-      wait(seconds),
-      conditional({any: ['Bottom', 'Left'].map(captionModeIs)}, [hide('Caption')]),
-    ]),
+    condition('Intertitle', intertitleCue, subtitles),
   ]);
 }
 
@@ -503,7 +555,8 @@ for (const [index, scene] of scenes.entries()) {
   const bottom = original + 'Bottom';
   const left = original + 'Left';
   const layers = prepareLayers(scene);
-  const hiddenProps = new Set(scene.cues.map(cue => cue.revealProp).filter(Boolean));
+  const revealable = new Set(scene.cues.map(cue => cue.revealProp).filter(Boolean));
+  const hiddenProps = new Set(revealable);
   let useInitialPoses = layers.some(layer => layer.initialPose);
   const visibleLayers = () => layers
     .filter(layer => !hiddenProps.has(layer.actor))
@@ -520,12 +573,15 @@ for (const [index, scene] of scenes.entries()) {
     fitCaptionArtwork(fitInput, captionArtwork[mode], file);
     assets[asset] = backdrop('assets/subtitles/'+file);
   }
-  const fullArtwork = () => showFullArtwork(background, visibleLayers());
-  const defaultArtwork = () => layered ? fullArtwork() : [stage(original)];
-  const backdrops = {Bottom: bottom, Left: left, Full: layered ? background : original};
-  const sceneActions = layered ? showCaptionLayout(visibleLayers(), backdrops) : [
+  const backdrops = {Bottom: bottom, Left: left, Full: background};
+  const artwork = layered
+    ? sceneArtwork(scene, layers, revealable, backdrops, sceneMacros[scene.id] = {})
+    : null;
+  const sceneActions = artwork ? [artwork.show(hiddenProps, useInitialPoses)] : [
     condition('Bottom', [stage(bottom)], [
-      condition('Left', [stage(left)], [condition('Bubble', fullArtwork(), defaultArtwork())]),
+      condition('Left', [stage(left)], [
+        condition('Bubble', showFullArtwork(background, visibleLayers()), [stage(original)]),
+      ]),
     ]),
   ];
   if (scene.openingBlackout) {
@@ -540,20 +596,12 @@ for (const [index, scene] of scenes.entries()) {
     sceneActions.unshift(...showClosingPicture(scenes[index - 1], outgoingPictures));
     sceneActions.push(bringToFront(overlayActor), fadeOverlay(0, 100, scene.entryCrossfadeSeconds), hide(overlayActor));
   }
-  const cardMacros = sceneMacros[scene.id] = {};
-  const cardVariants = new Map();
   function cardArtwork() {
-    const visible = visibleLayers();
-    const state = visible.map(({skin}) => skin).join('/');
-    if (cardVariants.has(state)) return cardVariants.get(state);
-    const name = scene.asset + (cardVariants.size ? 'AfterReveal' : '');
-    const hideName = 'hide' + name + 'Artwork';
-    const restoreName = 'restore' + name + 'Artwork';
-    if (layered) cardMacros[hideName] = {params: {}, actions: visible.map(({actor}) => hide(actor))};
-    cardMacros[restoreName] = {params: {}, actions: defaultArtwork()};
-    const variant = {hide: layered ? [call(hideName)] : [], restore: call(restoreName)};
-    cardVariants.set(state, variant);
-    return variant;
+    // Intertitle uses the Full caption layout set by the subtitle menu.
+    return {
+      hide: artwork ? [artwork.hide(hiddenProps)] : [],
+      restore: artwork ? artwork.show(hiddenProps, useInitialPoses) : stage(original),
+    };
   }
   let captionRun = [];
   function emitCaptionRun() {
@@ -624,7 +672,7 @@ for (const [index, scene] of scenes.entries()) {
   if (!nextScene) {
     sceneActions.push(
       {broadcastMessageAndWait: 'manjuPoseFinish'},
-      ...visibleLayers().map(({actor}) => hide(actor)),
+      ...(artwork ? [artwork.hide(hiddenProps)] : visibleLayers().map(({actor}) => hide(actor))),
       stage('Intertitle'),
       show('Caption', 'CaptionBlank', 0, 0),
       setText(`音楽\n${musicCredit.title}\nby ${musicCredit.creator} via Pixabay`, 'credits'),
@@ -661,6 +709,7 @@ function writeYaml(file, content) {
     Map(_, map) {
       if (map.items.length === 1 && (map.has('ref') || map.has('param'))) map.flow = true;
       if (map.items.length === 1 && map.has('macro')) map.flow = true;
+      if (map.has('skin') && map.has('seconds') && map.has('first')) map.flow = true;
       const compare = map.get('compare');
       if (map.items.length === 1 && isMap(compare)) map.flow = true;
     },
