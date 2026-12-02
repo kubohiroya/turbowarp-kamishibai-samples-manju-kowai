@@ -44,13 +44,13 @@
     },
     {
       "path": "manju-kowai-blocks-4.0.sb3",
-      "size": 29851413,
-      "sha256": "94a287e4e6d348bc63774888faef08f22531ffd7e0cf5d4c572add5ab6acdedb"
+      "size": 29885799,
+      "sha256": "885d8c1c42ac11bfd43fed8ad687e4ffd860eb2f8c85f6b2283382a2a290b40a"
     },
     {
       "path": "web-blocks-4.0/index.html",
-      "size": 46890964,
-      "sha256": "a81021dc471d964f8fd7a7b55ff9da5313cb855f6fbe5d9acc40c2b2a3e8f7cb"
+      "size": 46931540,
+      "sha256": "612f132e87541dfc53da8688489d575fe05d9e90c5a726667727972f4f901c60"
     }
   ],
   "layeredArtwork": {
