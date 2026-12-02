@@ -1,4 +1,14 @@
 # Generated from story-text.json by prepare.mjs.
+constants:
+  frightsLine2: |-
+    吉「よせよせ、蛇はごめんだ！
+    ほら、こうやって曲がるだろ？」
+  frightsLine3: |-
+    八「おれは蜘蛛だ。糸が一本、
+    首にさわっただけでも、ひゃあっ！」
+  frightsLine4: |-
+    熊「お、おれは雷。鳴る前から、
+    もうへそを押さえちまう」
 macros:
   showFrightsArtwork:
     params: {}
@@ -85,20 +95,14 @@ macros:
                   - WallShadows.setLayer: front
                   - include:
                       macro: swayWallShadow
-                      args:
-                        x: { ref: layout.WallShadows_shadowX }
-                        y: { ref: layout.WallShadows_shadowY }
+                      args: { x: { ref: layout.WallShadows_shadowX }, y: { ref: layout.WallShadows_shadowY } }
                   - Hachi.show:
                       skin: HachiFrights
                       x: { ref: layout.Hachi_x }
                       y: { ref: layout.Hachi_y }
                       scale: { ref: layout.Hachi_scale }
                   - Hachi.setLayer: front
-                  - Kuma.show:
-                      skin: KumaFrights
-                      x: { ref: layout.Kuma_x }
-                      y: { ref: layout.Kuma_y }
-                      scale: { ref: layout.Kuma_scale }
+                  - Kuma.show: { skin: KumaFrights, x: { ref: layout.Kuma_x }, y: { ref: layout.Kuma_y }, scale: { ref: layout.Kuma_scale } }
                   - Kuma.setLayer: front
                   - Kichi.show:
                       skin: KichiFrights
@@ -134,82 +138,38 @@ scenes:
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
         then:
-          - Voice.show:
-              skin: VoiceBlank
-              x: -158
-              y: 19
-              scale: 100
-          - include:
-              macro: recoilKichi
-              args:
-                x1: -149.5
-                y1: -58.37618147448015
-                scale1: 54.8007561436673
+          - Voice.show: { skin: VoiceBlank, x: -158, y: 19, scale: 100 }
+          - include: { macro: recoilKichi, args: { x1: -149.5, y1: -58.37618147448015, scale1: 54.8007561436673 } }
           - include:
               macro: finishSpeech
-              args:
-                text: よせよせ、蛇はごめんだ！ほら、こうやって曲がるだろ？
-                seconds: 6
-                style: frightsKichi
+              args: { text: よせよせ、蛇はごめんだ！ほら、こうやって曲がるだろ？, seconds: 6, style: frightsKichi }
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
                 - include: { macro: hideFrightsArtwork }
-                - include:
-                    macro: showIntertitle
-                    args:
-                      text: |-
-                        吉「よせよせ、蛇はごめんだ！
-                        ほら、こうやって曲がるだろ？」
-                      seconds: 3.4
+                - include: { macro: showIntertitle, args: { text: { constant: frightsLine2 }, seconds: 3.4 } }
                 - include: { macro: showFrightsArtwork }
-                - include:
-                    macro: recoilKichi
-                    args:
-                      x1: -149.5
-                      y1: -58.37618147448015
-                      scale1: 54.8007561436673
+                - include: { macro: recoilKichi, args: { x1: -149.5, y1: -58.37618147448015, scale1: 54.8007561436673 } }
                 - wait: 2.6
               else:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
-                      - include:
-                          macro: showBottomCaption
-                          args:
-                            text: |-
-                              吉「よせよせ、蛇はごめんだ！
-                              ほら、こうやって曲がるだろ？」
-                            style: dialogue
+                      - include: { macro: showBottomCaption, args: { text: { constant: frightsLine2 }, style: dialogue } }
                       - include:
                           macro: recoilKichi
-                          args:
-                            x1: -122.09166666666667
-                            y1: -14.673881537492118
-                            scale1: 44.753950850661624
+                          args: { x1: -122.09166666666667, y1: -14.673881537492118, scale1: 44.753950850661624 }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
-                            - Caption.show:
-                                skin: Vertical2Line2
-                                x: -192
-                                y: 0
-                                scale: 100
+                            - Caption.show: { skin: Vertical2Line2, x: -192, y: 0, scale: 100 }
                             - include:
                                 macro: recoilKichi
-                                args:
-                                  x1: -71.60000000000001
-                                  y1: -46.700945179584124
-                                  scale1: 43.84060491493384
+                                args: { x1: -71.60000000000001, y1: -46.700945179584124, scale1: 43.84060491493384 }
                           else:
-                            - include:
-                                macro: recoilKichi
-                                args:
-                                  x1: -149.5
-                                  y1: -58.37618147448015
-                                  scale1: 54.8007561436673
+                            - include: { macro: recoilKichi, args: { x1: -149.5, y1: -58.37618147448015, scale1: 54.8007561436673 } }
                 - wait: 6
                 - if:
                     condition:
@@ -233,77 +193,34 @@ scenes:
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
         then:
-          - Voice.show:
-              skin: VoiceBlank
-              x: -54
-              y: 47
-              scale: 100
-          - include:
-              macro: recoilHachi
-              args:
-                y1: -32.16035634743875
-                scale1: 52.96213808463252
+          - Voice.show: { skin: VoiceBlank, x: -54, y: 47, scale: 100 }
+          - include: { macro: recoilHachi, args: { y1: -32.16035634743875, scale1: 52.96213808463252 } }
           - include:
               macro: finishSpeech
-              args:
-                text: おれは蜘蛛だ。糸が一本、首にさわっただけでも、ひゃあっ！
-                seconds: 7
-                style: frightsHachi
+              args: { text: おれは蜘蛛だ。糸が一本、首にさわっただけでも、ひゃあっ！, seconds: 7, style: frightsHachi }
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
                 - include: { macro: hideFrightsArtwork }
-                - include:
-                    macro: showIntertitle
-                    args:
-                      text: |-
-                        八「おれは蜘蛛だ。糸が一本、
-                        首にさわっただけでも、ひゃあっ！」
-                      seconds: 3.4
+                - include: { macro: showIntertitle, args: { text: { constant: frightsLine3 }, seconds: 3.4 } }
                 - include: { macro: showFrightsArtwork }
-                - include:
-                    macro: recoilHachi
-                    args:
-                      y1: -32.16035634743875
-                      scale1: 52.96213808463252
+                - include: { macro: recoilHachi, args: { y1: -32.16035634743875, scale1: 52.96213808463252 } }
                 - wait: 3.6
               else:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
-                      - include:
-                          macro: showBottomCaption
-                          args:
-                            text: |-
-                              八「おれは蜘蛛だ。糸が一本、
-                              首にさわっただけでも、ひゃあっ！」
-                            style: dialogue
-                      - include:
-                          macro: recoilHachi
-                          args:
-                            y1: 6.73570898292502
-                            scale1: 43.25241276911655
+                      - include: { macro: showBottomCaption, args: { text: { constant: frightsLine3 }, style: dialogue } }
+                      - include: { macro: recoilHachi, args: { y1: 6.73570898292502, scale1: 43.25241276911655 } }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
-                            - Caption.show:
-                                skin: Vertical2Line3
-                                x: -192
-                                y: 0
-                                scale: 100
-                            - include:
-                                macro: recoilHachi
-                                args:
-                                  y1: -25.728285077951
-                                  scale1: 42.369710467706014
+                            - Caption.show: { skin: Vertical2Line3, x: -192, y: 0, scale: 100 }
+                            - include: { macro: recoilHachi, args: { y1: -25.728285077951, scale1: 42.369710467706014 } }
                           else:
-                            - include:
-                                macro: recoilHachi
-                                args:
-                                  y1: -32.16035634743875
-                                  scale1: 52.96213808463252
+                            - include: { macro: recoilHachi, args: { y1: -32.16035634743875, scale1: 52.96213808463252 } }
                 - wait: 7
                 - if:
                     condition:
@@ -327,82 +244,34 @@ scenes:
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
         then:
-          - Voice.show:
-              skin: VoiceBlank
-              x: 61
-              y: 29
-              scale: 100
-          - include:
-              macro: recoilKuma
-              args:
-                x1: 53
-                y2: -51.760000000000005
-                scale2: 48.4272
+          - Voice.show: { skin: VoiceBlank, x: 61, y: 29, scale: 100 }
+          - include: { macro: recoilKuma, args: { x1: 53, y2: -51.760000000000005, scale2: 48.4272 } }
           - include:
               macro: finishSpeech
-              args:
-                text: お、おれは雷。鳴る前から、もうへそを押さえちまう
-                seconds: 6
-                style: frightsKuma
+              args: { text: お、おれは雷。鳴る前から、もうへそを押さえちまう, seconds: 6, style: frightsKuma }
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
                 - include: { macro: hideFrightsArtwork }
-                - include:
-                    macro: showIntertitle
-                    args:
-                      text: |-
-                        熊「お、おれは雷。鳴る前から、
-                        もうへそを押さえちまう」
-                      seconds: 3.4
+                - include: { macro: showIntertitle, args: { text: { constant: frightsLine4 }, seconds: 3.4 } }
                 - include: { macro: showFrightsArtwork }
-                - include:
-                    macro: recoilKuma
-                    args:
-                      x1: 53
-                      y2: -51.760000000000005
-                      scale2: 48.4272
+                - include: { macro: recoilKuma, args: { x1: 53, y2: -51.760000000000005, scale2: 48.4272 } }
                 - wait: 2.6
               else:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
-                      - include:
-                          macro: showBottomCaption
-                          args:
-                            text: |-
-                              熊「お、おれは雷。鳴る前から、
-                              もうへそを押さえちまう」
-                            style: dialogue
-                      - include:
-                          macro: recoilKuma
-                          args:
-                            x1: 43.28333333333333
-                            y2: -9.270666666666674
-                            scale2: 39.54888
+                      - include: { macro: showBottomCaption, args: { text: { constant: frightsLine4 }, style: dialogue } }
+                      - include: { macro: recoilKuma, args: { x1: 43.28333333333333, y2: -9.270666666666674, scale2: 39.54888 } }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
-                            - Caption.show:
-                                skin: Vertical2Line4
-                                x: -192
-                                y: 0
-                                scale: 100
-                            - include:
-                                macro: recoilKuma
-                                args:
-                                  x1: 90.4
-                                  y2: -41.40800000000001
-                                  scale2: 38.74176
+                            - Caption.show: { skin: Vertical2Line4, x: -192, y: 0, scale: 100 }
+                            - include: { macro: recoilKuma, args: { x1: 90.4, y2: -41.40800000000001, scale2: 38.74176 } }
                           else:
-                            - include:
-                                macro: recoilKuma
-                                args:
-                                  x1: 53
-                                  y2: -51.760000000000005
-                                  scale2: 48.4272
+                            - include: { macro: recoilKuma, args: { x1: 53, y2: -51.760000000000005, scale2: 48.4272 } }
                 - wait: 6
                 - if:
                     condition:
@@ -478,11 +347,7 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hideFrightsArtwork }
-                      - include:
-                          macro: showIntertitle
-                          args:
-                            text: { ref: cue.text }
-                            seconds: { ref: cue.cardSeconds }
+                      - include: { macro: showIntertitle, args: { text: { ref: cue.text }, seconds: { ref: cue.cardSeconds } } }
                       - include: { macro: showFrightsArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:

@@ -3,22 +3,14 @@ macros:
   showBottomCaption:
     params: { text: string, style: string }
     actions:
-      - Caption.show:
-          skin: CaptionBlank
-          x: 0
-          y: -146
-          scale: 100
+      - Caption.show: { skin: CaptionBlank, x: 0, y: -146, scale: 100 }
       - Caption.setText:
           text: { param: text }
           style: { param: style }
   showNarration:
     params: { text: string }
     actions:
-      - Caption.show:
-          skin: CaptionBlank
-          x: 0
-          y: 130
-          scale: 100
+      - Caption.show: { skin: CaptionBlank, x: 0, y: 130, scale: 100 }
       - Caption.setLayer: front
       - Caption.setText:
           text: { param: text }
@@ -29,20 +21,12 @@ macros:
       - if:
           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
           then:
-            - include:
-                macro: showBottomCaption
-                args:
-                  text: { param: text }
-                  style: { param: kind }
+            - include: { macro: showBottomCaption, args: { text: { param: text }, style: { param: kind } } }
           else:
             - if:
                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                 then:
-                  - Caption.show:
-                      skin: { param: verticalSkin }
-                      x: -192
-                      y: 0
-                      scale: 100
+                  - Caption.show: { skin: { param: verticalSkin }, x: -192, y: 0, scale: 100 }
                 else: []
       - wait: { param: seconds }
       - if:
@@ -61,32 +45,18 @@ macros:
     params: { text: string, seconds: number }
     actions:
       - stage: Intertitle
-      - Caption.show:
-          skin: CaptionBlank
-          x: 0
-          y: 0
-          scale: 100
+      - Caption.show: { skin: CaptionBlank, x: 0, y: 0, scale: 100 }
       - Caption.setText:
           text: { param: text }
           style: intertitle
-      - include:
-          macro: finishCaption
-          args:
-            seconds: { param: seconds }
+      - include: { macro: finishCaption, args: { seconds: { param: seconds } } }
   speak:
     params: { x: number, y: number, text: string, seconds: number, style: string }
     actions:
-      - Voice.show:
-          skin: VoiceBlank
-          x: { param: x }
-          y: { param: y }
-          scale: 100
+      - Voice.show: { skin: VoiceBlank, x: { param: x }, y: { param: y }, scale: 100 }
       - include:
           macro: finishSpeech
-          args:
-            text: { param: text }
-            seconds: { param: seconds }
-            style: { param: style }
+          args: { text: { param: text }, seconds: { param: seconds }, style: { param: style } }
   finishSpeech:
     params: { text: string, seconds: number, style: string }
     actions:
@@ -103,14 +73,8 @@ macros:
       - if:
           condition: { compare: { left: { param: kind }, operator: ==, right: narration } }
           then:
-            - include:
-                macro: showNarration
-                args:
-                  text: { param: text }
-            - include:
-                macro: finishCaption
-                args:
-                  seconds: { param: seconds }
+            - include: { macro: showNarration, args: { text: { param: text } } }
+            - include: { macro: finishCaption, args: { seconds: { param: seconds } } }
           else:
             - include:
                 macro: speak
@@ -138,11 +102,7 @@ macros:
     params: { skin: string, initialTransparency: number }
     actions:
       - TransitionOverlay.setTransparency: { param: initialTransparency }
-      - TransitionOverlay.show:
-          skin: { param: skin }
-          x: 0
-          y: 0
-          scale: 100
+      - TransitionOverlay.show: { skin: { param: skin }, x: 0, y: 0, scale: 100 }
       - TransitionOverlay.setLayer: front
   hopMatsu:
     params: { y1: number }
@@ -201,36 +161,16 @@ macros:
       skin4: string
       seconds4: number
     actions:
-      - ImagineBackdrop.show:
-          skin: ImagineGradient
-          x: 0
-          y: 0
-          scale: 100
+      - ImagineBackdrop.show: { skin: ImagineGradient, x: 0, y: 0, scale: 100 }
       - ImagineBackdrop.setLayer: front
-      - ImagineFigure.show:
-          skin: { param: skin1 }
-          x: 0
-          y: 0
-          scale: 100
+      - ImagineFigure.show: { skin: { param: skin1 }, x: 0, y: 0, scale: 100 }
       - ImagineFigure.setLayer: front
       - wait: { param: seconds1 }
-      - ImagineFigure.show:
-          skin: { param: skin2 }
-          x: 0
-          y: 0
-          scale: 100
+      - ImagineFigure.show: { skin: { param: skin2 }, x: 0, y: 0, scale: 100 }
       - wait: { param: seconds2 }
-      - ImagineFigure.show:
-          skin: { param: skin3 }
-          x: 0
-          y: 0
-          scale: 100
+      - ImagineFigure.show: { skin: { param: skin3 }, x: 0, y: 0, scale: 100 }
       - wait: { param: seconds3 }
-      - ImagineFigure.show:
-          skin: { param: skin4 }
-          x: 0
-          y: 0
-          scale: 100
+      - ImagineFigure.show: { skin: { param: skin4 }, x: 0, y: 0, scale: 100 }
       - wait: { param: seconds4 }
       - ImagineFigure.hide: {}
       - ImagineBackdrop.hide: {}

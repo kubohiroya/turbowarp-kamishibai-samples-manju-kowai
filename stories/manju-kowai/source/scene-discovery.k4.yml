@@ -112,9 +112,7 @@ macros:
                   - WallShadows.setLayer: front
                   - include:
                       macro: swayWallShadow
-                      args:
-                        x: { ref: layout.WallShadows_shadowX }
-                        y: { ref: layout.WallShadows_shadowY }
+                      args: { x: { ref: layout.WallShadows_shadowX }, y: { ref: layout.WallShadows_shadowY } }
                   - Andon.show:
                       skin: AndonDiscovery
                       x: { ref: layout.Andon_x }
@@ -133,11 +131,7 @@ macros:
                       y: { ref: layout.Hachi_y }
                       scale: { ref: layout.Hachi_scale }
                   - Hachi.setLayer: front
-                  - Kuma.show:
-                      skin: KumaDiscovery
-                      x: { ref: layout.Kuma_x }
-                      y: { ref: layout.Kuma_y }
-                      scale: { ref: layout.Kuma_scale }
+                  - Kuma.show: { skin: KumaDiscovery, x: { ref: layout.Kuma_x }, y: { ref: layout.Kuma_y }, scale: { ref: layout.Kuma_scale } }
                   - Kuma.setLayer: front
                   - Kichi.show:
                       skin: KichiDiscovery
@@ -145,11 +139,7 @@ macros:
                       y: { ref: layout.Kichi_y }
                       scale: { ref: layout.Kichi_scale }
                   - Kichi.setLayer: front
-                  - Door.show:
-                      skin: DoorDiscovery
-                      x: { ref: layout.Door_x }
-                      y: { ref: layout.Door_y }
-                      scale: { ref: layout.Door_scale }
+                  - Door.show: { skin: DoorDiscovery, x: { ref: layout.Door_x }, y: { ref: layout.Door_y }, scale: { ref: layout.Door_scale } }
                   - Door.setLayer: front
                   - Matsu.show:
                       skin: MatsuDiscovery
@@ -206,26 +196,14 @@ scenes:
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
         then:
-          - include:
-              macro: showTransitionOverlay
-              args:
-                skin: PrankOutgoingBottom
-                initialTransparency: 0
+          - include: { macro: showTransitionOverlay, args: { skin: PrankOutgoingBottom, initialTransparency: 0 } }
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
               then:
-                - include:
-                    macro: showTransitionOverlay
-                    args:
-                      skin: PrankOutgoingLeft
-                      initialTransparency: 0
+                - include: { macro: showTransitionOverlay, args: { skin: PrankOutgoingLeft, initialTransparency: 0 } }
               else:
-                - include:
-                    macro: showTransitionOverlay
-                    args:
-                      skin: PrankOutgoingFull
-                      initialTransparency: 0
+                - include: { macro: showTransitionOverlay, args: { skin: PrankOutgoingFull, initialTransparency: 0 } }
     - include: { macro: showDiscoveryArtwork }
     - TransitionOverlay.setLayer: front
     - TransitionOverlay.setTransparency:
@@ -260,18 +238,8 @@ scenes:
                   x: 0
                   y: 0
                   style: discoveryMatsu
-                - kind: dialogue
-                  text: おい！　こわいって言ったろう！
-                  x: -148
-                  y: 24
-                  seconds: 3.5
-                  style: discoveryKichi
-                - kind: dialogue
-                  text: こりゃあ、こっちが一杯食ったな
-                  x: -122
-                  y: 60
-                  seconds: 3.5
-                  style: discoveryHachi
+                - { kind: dialogue, text: おい！　こわいって言ったろう！, x: -148, y: 24, seconds: 3.5, style: discoveryKichi }
+                - { kind: dialogue, text: こりゃあ、こっちが一杯食ったな, x: -122, y: 60, seconds: 3.5, style: discoveryHachi }
                 - kind: dialogue
                   text: 松つぁん。本当にこわいものを、今度こそ、言ってみな
                   x: -84
@@ -337,11 +305,7 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hideDiscoveryArtwork }
-                      - include:
-                          macro: showIntertitle
-                          args:
-                            text: { ref: cue.text }
-                            seconds: { ref: cue.cardSeconds }
+                      - include: { macro: showIntertitle, args: { text: { ref: cue.text }, seconds: { ref: cue.cardSeconds } } }
                       - include: { macro: showDiscoveryArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:

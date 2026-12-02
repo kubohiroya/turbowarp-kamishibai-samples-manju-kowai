@@ -249,9 +249,9 @@ function sayLine({x, y, text, seconds, style}, motion = []) {
     : [call('speak', {x, y, text, seconds, style})];
 }
 
-function speechActions(scene, cue, motion) {
+function speechActions(scene, cue, motion, captionText = cue.text) {
   return cue.kind === 'narration'
-    ? narrationActions(cue.text, cue.seconds, motion)
+    ? narrationActions(captionText, cue.seconds, motion)
     : dialogueLines(scene, cue).flatMap(line => sayLine(line, line.speaker === cue.reaction ? motion : []));
 }
 
@@ -571,6 +571,7 @@ function fitCaptionArtwork(input, {width, height, gravity}, filename) {
 
 let outgoingPictures;
 const sceneMacros = {};
+const sceneConstants = {};
 for (const [index, scene] of scenes.entries()) {
   const original = scene.asset;
   const bottom = original + 'Bottom';
@@ -625,10 +626,17 @@ for (const [index, scene] of scenes.entries()) {
     };
   }
   let captionRun = [];
+  const constants = sceneConstants[scene.id] = {};
+  function captionWithSharedText(cue, motions = {}) {
+    const name = scene.id + 'Line' + cue.number;
+    constants[name] = cue.text;
+    const text = {constant: name};
+    return captionActions({...cue, text}, cardArtwork(),
+      speechActions(scene, cue, motions.full ?? [], text), motions);
+  }
   function emitCaptionRun() {
     if (captionRun.length === 1) {
-      const [cue] = captionRun;
-      sceneActions.push(captionActions(cue, cardArtwork(), speechActions(scene, cue, [])));
+      sceneActions.push(captionWithSharedText(captionRun[0]));
     } else if (captionRun.length > 1) {
       sceneActions.push(sharedCaptions(scene, captionRun, cardArtwork()));
     }
@@ -645,7 +653,7 @@ for (const [index, scene] of scenes.entries()) {
     verticalCaption(cue.text, path.join(generated,image));
     assets[verticalSkin] = costume('Caption', 'assets/subtitles/'+image,2);
     const cardSeconds = Math.min(cue.seconds - 1.25, cue.text.length <= 25 ? 2.4 : 3.4);
-    const timedCue = {...cue, verticalSkin, cardSeconds, remainingSeconds: cue.seconds - cardSeconds};
+    const timedCue = {...cue, number: cueIndex + 1, verticalSkin, cardSeconds, remainingSeconds: cue.seconds - cardSeconds};
     if (!cue.revealProp && !cue.revealPoses && !cue.reaction && !cue.sandalHop && !cue.imagination) {
       captionRun.push(timedCue);
       continue;
@@ -669,12 +677,11 @@ for (const [index, scene] of scenes.entries()) {
       // Render the new pose before an intertitle or on-screen line covers the visual beat.
       sceneActions.push(wait(0.2));
     }
-    const fullMotion = reactionActions(cue, layers);
     sceneActions.push(
-      captionActions(timedCue, cardArtwork(), speechActions(scene, cue, fullMotion), {
+      captionWithSharedText(timedCue, {
         bottom: reactionActions(cue, layers, 'Bottom'),
         left: reactionActions(cue, layers, 'Left'),
-        full: fullMotion,
+        full: reactionActions(cue, layers),
       }),
     );
     if (cue.reaction) sceneActions.push({broadcastMessageAndWait:'manjuPose'+cue.reaction});
@@ -724,6 +731,17 @@ const story = {
 };
 const generatedHeader = '# Generated from story-text.json by prepare.mjs.\n';
 const yamlOptions = {lineWidth:0,aliasDuplicateObjects:false};
+const inlineOptions = {collectionStyle: 'flow', lineWidth: 0};
+function compactRecord(map, maxWidth) {
+  if (!isMap(map) || map.items.some(({value}) => isScalar(value) &&
+    typeof value.value === 'string' && value.value.includes('\n'))) return;
+  const line = stringify(map.toJSON(), inlineOptions).trim();
+  // Account for the extra display width of Japanese text.
+  if (line.length + (line.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu)?.length ?? 0) <= maxWidth) {
+    map.flow = true;
+  }
+}
+
 function writeYaml(file, content) {
   const document = new Document(content, yamlOptions);
   for (const name of ['assets', 'textStyles', 'bubbleStyles']) {
@@ -732,17 +750,19 @@ function writeYaml(file, content) {
     for (const {key, value} of declarations.items) {
       if (!isMap(value) || !value.items.every(({value: field}) =>
         isScalar(field) || (isSeq(field) && field.items.every(isScalar)))) continue;
-      const inline = stringify({[key.value]: value.toJSON()}, {collectionStyle: 'flow', lineWidth: 0}).trim();
+      const inline = stringify({[key.value]: value.toJSON()}, inlineOptions).trim();
       if (inline.length <= 120) value.flow = true;
     }
   }
   visit(document, {
     Map(_, map) {
-      if (map.items.length === 1 && (map.has('ref') || map.has('param'))) map.flow = true;
-      if (map.items.length === 1 && map.has('macro')) map.flow = true;
-      const signature = map.get('params', true);
-      if (isMap(signature) && stringify(signature.toJSON(), {collectionStyle: 'flow', lineWidth: 0}).trim().length <= 100) {
-        signature.flow = true;
+      if (map.items.length === 1 && (map.has('ref') || map.has('param') || map.has('constant'))) map.flow = true;
+      compactRecord(map.get('params', true), 100);
+      compactRecord(map.get('args', true), 96);
+      if (map.has('macro') && (!map.has('args') || map.get('args', true)?.flow)) compactRecord(map, 96);
+      if ((map.has('skin') && map.has('x') && map.has('y')) ||
+        (map.has('text') && map.has('kind') && map.has('seconds'))) {
+        compactRecord(map, 112);
       }
       const compare = map.get('compare');
       if (map.items.length === 1 && isMap(compare)) map.flow = true;
@@ -752,6 +772,7 @@ function writeYaml(file, content) {
 }
 for (const [id, actions] of Object.entries(sections)) {
   writeYaml('scene-'+id+'.k4.yml', {
+    ...(Object.keys(sceneConstants[id] ?? {}).length ? {constants: sceneConstants[id]} : {}),
     ...(sceneMacros[id] ? {macros: sceneMacros[id]} : {}),
     scenes:{[id]:actions},
   });

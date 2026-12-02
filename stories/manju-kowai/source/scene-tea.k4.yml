@@ -1,4 +1,9 @@
 # Generated from story-text.json by prepare.mjs.
+constants:
+  teaLine4: 松「熱いお茶が、一杯こわい」
+  teaLine5: |-
+    長屋に笑い声がひびいて、
+    湯のみの湯気が、ほそくのぼりました。
 macros:
   showTeaArtwork:
     params: { showTea: boolean }
@@ -103,47 +108,21 @@ macros:
                   - WallShadows.setLayer: front
                   - include:
                       macro: swayWallShadow
-                      args:
-                        x: { ref: layout.WallShadows_shadowX }
-                        y: { ref: layout.WallShadows_shadowY }
-                  - Andon.show:
-                      skin: AndonTea
-                      x: { ref: layout.Andon_x }
-                      y: { ref: layout.Andon_y }
-                      scale: { ref: layout.Andon_scale }
+                      args: { x: { ref: layout.WallShadows_shadowX }, y: { ref: layout.WallShadows_shadowY } }
+                  - Andon.show: { skin: AndonTea, x: { ref: layout.Andon_x }, y: { ref: layout.Andon_y }, scale: { ref: layout.Andon_scale } }
                   - Andon.setLayer: front
-                  - Hachi.show:
-                      skin: HachiTea
-                      x: { ref: layout.Hachi_x }
-                      y: { ref: layout.Hachi_y }
-                      scale: { ref: layout.Hachi_scale }
+                  - Hachi.show: { skin: HachiTea, x: { ref: layout.Hachi_x }, y: { ref: layout.Hachi_y }, scale: { ref: layout.Hachi_scale } }
                   - Hachi.setLayer: front
-                  - Kichi.show:
-                      skin: KichiTea
-                      x: { ref: layout.Kichi_x }
-                      y: { ref: layout.Kichi_y }
-                      scale: { ref: layout.Kichi_scale }
+                  - Kichi.show: { skin: KichiTea, x: { ref: layout.Kichi_x }, y: { ref: layout.Kichi_y }, scale: { ref: layout.Kichi_scale } }
                   - Kichi.setLayer: front
-                  - Matsu.show:
-                      skin: MatsuTea
-                      x: { ref: layout.Matsu_x }
-                      y: { ref: layout.Matsu_y }
-                      scale: { ref: layout.Matsu_scale }
+                  - Matsu.show: { skin: MatsuTea, x: { ref: layout.Matsu_x }, y: { ref: layout.Matsu_y }, scale: { ref: layout.Matsu_scale } }
                   - Matsu.setLayer: front
-                  - Kuma.show:
-                      skin: KumaTea
-                      x: { ref: layout.Kuma_x }
-                      y: { ref: layout.Kuma_y }
-                      scale: { ref: layout.Kuma_scale }
+                  - Kuma.show: { skin: KumaTea, x: { ref: layout.Kuma_x }, y: { ref: layout.Kuma_y }, scale: { ref: layout.Kuma_scale } }
                   - Kuma.setLayer: front
                   - if:
                       condition: { param: showTea }
                       then:
-                        - Tea.show:
-                            skin: TeaTea
-                            x: { ref: layout.Tea_x }
-                            y: { ref: layout.Tea_y }
-                            scale: { ref: layout.Tea_scale }
+                        - Tea.show: { skin: TeaTea, x: { ref: layout.Tea_x }, y: { ref: layout.Tea_y }, scale: { ref: layout.Tea_scale } }
                         - Tea.setLayer: front
                   - EmptyTray.show:
                       skin: EmptyTrayTea
@@ -167,10 +146,7 @@ macros:
       - EmptyTray.hide: {}
 scenes:
   tea:
-    - include:
-        macro: showTeaArtwork
-        args:
-          showTea: false
+    - include: { macro: showTeaArtwork, args: { showTea: false } }
     - wait: 2
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
@@ -186,12 +162,7 @@ scenes:
                   x: 0
                   y: 0
                   style: teaMatsu
-                - kind: dialogue
-                  text: そうさなあ。今はここらで……
-                  x: 52
-                  y: 66
-                  seconds: 5
-                  style: teaMatsu
+                - { kind: dialogue, text: そうさなあ。今はここらで……, x: 52, y: 66, seconds: 5, style: teaMatsu }
               do:
                 - include:
                     macro: readBubbleLine
@@ -224,19 +195,9 @@ scenes:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
-                      - include:
-                          macro: hideTeaArtwork
-                          args:
-                            showTea: false
-                      - include:
-                          macro: showIntertitle
-                          args:
-                            text: { ref: cue.text }
-                            seconds: { ref: cue.cardSeconds }
-                      - include:
-                          macro: showTeaArtwork
-                          args:
-                            showTea: false
+                      - include: { macro: hideTeaArtwork, args: { showTea: false } }
+                      - include: { macro: showIntertitle, args: { text: { ref: cue.text }, seconds: { ref: cue.cardSeconds } } }
+                      - include: { macro: showTeaArtwork, args: { showTea: false } }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - include:
@@ -265,11 +226,7 @@ scenes:
           - if:
               condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
               then:
-                - Tea.show:
-                    skin: TeaTea
-                    x: { ref: layout.Tea_x }
-                    y: { ref: layout.Tea_y }
-                    scale: { ref: layout.Tea_scale }
+                - Tea.show: { skin: TeaTea, x: { ref: layout.Tea_x }, y: { ref: layout.Tea_y }, scale: { ref: layout.Tea_scale } }
                 - Tea.setLayer: front
     - wait: 0.2
     - if:
@@ -277,93 +234,41 @@ scenes:
         then:
           - include:
               macro: speak
-              args:
-                x: 52
-                y: 66
-                text: 熱いお茶が、一杯こわい
-                seconds: 8
-                style: teaMatsu
+              args: { x: 52, y: 66, text: 熱いお茶が、一杯こわい, seconds: 8, style: teaMatsu }
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
-                - include:
-                    macro: hideTeaArtwork
-                    args:
-                      showTea: true
-                - include:
-                    macro: showIntertitle
-                    args:
-                      text: 松「熱いお茶が、一杯こわい」
-                      seconds: 2.4
-                - include:
-                    macro: showTeaArtwork
-                    args:
-                      showTea: true
+                - include: { macro: hideTeaArtwork, args: { showTea: true } }
+                - include: { macro: showIntertitle, args: { text: { constant: teaLine4 }, seconds: 2.4 } }
+                - include: { macro: showTeaArtwork, args: { showTea: true } }
                 - wait: 5.6
               else:
                 - include:
                     macro: showTimedSubtitles
-                    args:
-                      text: 松「熱いお茶が、一杯こわい」
-                      kind: dialogue
-                      seconds: 8
-                      verticalSkin: Vertical6Line4
+                    args: { text: { constant: teaLine4 }, kind: dialogue, seconds: 8, verticalSkin: Vertical6Line4 }
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
         then:
-          - include:
-              macro: showNarration
-              args:
-                text: |-
-                  長屋に笑い声がひびいて、
-                  湯のみの湯気が、ほそくのぼりました。
-          - include:
-              macro: finishCaption
-              args:
-                seconds: 8
+          - include: { macro: showNarration, args: { text: { constant: teaLine5 } } }
+          - include: { macro: finishCaption, args: { seconds: 8 } }
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
-                - include:
-                    macro: hideTeaArtwork
-                    args:
-                      showTea: true
-                - include:
-                    macro: showIntertitle
-                    args:
-                      text: |-
-                        長屋に笑い声がひびいて、
-                        湯のみの湯気が、ほそくのぼりました。
-                      seconds: 3.4
-                - include:
-                    macro: showTeaArtwork
-                    args:
-                      showTea: true
+                - include: { macro: hideTeaArtwork, args: { showTea: true } }
+                - include: { macro: showIntertitle, args: { text: { constant: teaLine5 }, seconds: 3.4 } }
+                - include: { macro: showTeaArtwork, args: { showTea: true } }
                 - wait: 4.6
               else:
                 - include:
                     macro: showTimedSubtitles
-                    args:
-                      text: |-
-                        長屋に笑い声がひびいて、
-                        湯のみの湯気が、ほそくのぼりました。
-                      kind: narration
-                      seconds: 8
-                      verticalSkin: Vertical6Line5
+                    args: { text: { constant: teaLine5 }, kind: narration, seconds: 8, verticalSkin: Vertical6Line5 }
     - wait: 3
     - broadcastMessageAndWait: manjuPoseFinish
-    - include:
-        macro: hideTeaArtwork
-        args:
-          showTea: true
+    - include: { macro: hideTeaArtwork, args: { showTea: true } }
     - stage: Intertitle
-    - Caption.show:
-        skin: CaptionBlank
-        x: 0
-        y: 0
-        scale: 100
+    - Caption.show: { skin: CaptionBlank, x: 0, y: 0, scale: 100 }
     - Caption.setText:
         text: |-
           音楽

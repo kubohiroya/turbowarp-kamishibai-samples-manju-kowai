@@ -1,4 +1,11 @@
 # Generated from story-text.json by prepare.mjs.
+constants:
+  gatheringLine4: |-
+    松つぁんは土間で草鞋をぬぎ、
+    三人の輪に、するりと入りました。
+  gatheringLine5: |-
+    八「今日は井戸の桶を引いたらさ、
+    縄の先から、するするっと蛇が……」
 macros:
   showGatheringArtwork:
     params: {}
@@ -83,11 +90,7 @@ macros:
                       y: { ref: layout.Kichi_y }
                       scale: { ref: layout.Kichi_scale }
                   - Kichi.setLayer: front
-                  - Kuma.show:
-                      skin: KumaGathering
-                      x: { ref: layout.Kuma_x }
-                      y: { ref: layout.Kuma_y }
-                      scale: { ref: layout.Kuma_scale }
+                  - Kuma.show: { skin: KumaGathering, x: { ref: layout.Kuma_x }, y: { ref: layout.Kuma_y }, scale: { ref: layout.Kuma_scale } }
                   - Kuma.setLayer: front
                   - Matsu.show:
                       skin: MatsuGathering
@@ -175,11 +178,7 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hideGatheringArtwork }
-                      - include:
-                          macro: showIntertitle
-                          args:
-                            text: { ref: cue.text }
-                            seconds: { ref: cue.cardSeconds }
+                      - include: { macro: showIntertitle, args: { text: { ref: cue.text }, seconds: { ref: cue.cardSeconds } } }
                       - include: { macro: showGatheringArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
@@ -193,111 +192,42 @@ scenes:
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
         then:
-          - include:
-              macro: showNarration
-              args:
-                text: |-
-                  松つぁんは土間で草鞋をぬぎ、
-                  三人の輪に、するりと入りました。
-          - include:
-              macro: hopMatsu
-              args:
-                y1: -17.5
-          - include:
-              macro: hopSandal
-              args:
-                y1: -118.15
-          - include:
-              macro: hopHeldSandal
-              args:
-                y1: -50.8014705882353
-          - include:
-              macro: finishCaption
-              args:
-                seconds: 7
+          - include: { macro: showNarration, args: { text: { constant: gatheringLine4 } } }
+          - include: { macro: hopMatsu, args: { y1: -17.5 } }
+          - include: { macro: hopSandal, args: { y1: -118.15 } }
+          - include: { macro: hopHeldSandal, args: { y1: -50.8014705882353 } }
+          - include: { macro: finishCaption, args: { seconds: 7 } }
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
                 - include: { macro: hideGatheringArtwork }
-                - include:
-                    macro: showIntertitle
-                    args:
-                      text: |-
-                        松つぁんは土間で草鞋をぬぎ、
-                        三人の輪に、するりと入りました。
-                      seconds: 3.4
+                - include: { macro: showIntertitle, args: { text: { constant: gatheringLine4 }, seconds: 3.4 } }
                 - include: { macro: showGatheringArtwork }
-                - include:
-                    macro: hopMatsu
-                    args:
-                      y1: -17.5
-                - include:
-                    macro: hopSandal
-                    args:
-                      y1: -118.15
-                - include:
-                    macro: hopHeldSandal
-                    args:
-                      y1: -50.8014705882353
+                - include: { macro: hopMatsu, args: { y1: -17.5 } }
+                - include: { macro: hopSandal, args: { y1: -118.15 } }
+                - include: { macro: hopHeldSandal, args: { y1: -50.8014705882353 } }
                 - wait: 3.6
               else:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
-                      - include:
-                          macro: showBottomCaption
-                          args:
-                            text: |-
-                              松つぁんは土間で草鞋をぬぎ、
-                              三人の輪に、するりと入りました。
-                            style: narration
-                      - include:
-                          macro: hopMatsu
-                          args:
-                            y1: 18.708333333333336
-                      - include:
-                          macro: hopSandal
-                          args:
-                            y1: -63.48916666666667
-                      - include:
-                          macro: hopHeldSandal
-                          args:
-                            y1: -8.487867647058826
+                      - include: { macro: showBottomCaption, args: { text: { constant: gatheringLine4 }, style: narration } }
+                      - include: { macro: hopMatsu, args: { y1: 18.708333333333336 } }
+                      - include: { macro: hopSandal, args: { y1: -63.48916666666667 } }
+                      - include: { macro: hopHeldSandal, args: { y1: -8.487867647058826 } }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
-                            - Caption.show:
-                                skin: Vertical1Line4
-                                x: -192
-                                y: 0
-                                scale: 100
-                            - include:
-                                macro: hopMatsu
-                                args:
-                                  y1: -14
-                            - include:
-                                macro: hopSandal
-                                args:
-                                  y1: -94.52000000000001
-                            - include:
-                                macro: hopHeldSandal
-                                args:
-                                  y1: -40.641176470588235
+                            - Caption.show: { skin: Vertical1Line4, x: -192, y: 0, scale: 100 }
+                            - include: { macro: hopMatsu, args: { y1: -14 } }
+                            - include: { macro: hopSandal, args: { y1: -94.52000000000001 } }
+                            - include: { macro: hopHeldSandal, args: { y1: -40.641176470588235 } }
                           else:
-                            - include:
-                                macro: hopMatsu
-                                args:
-                                  y1: -17.5
-                            - include:
-                                macro: hopSandal
-                                args:
-                                  y1: -118.15
-                            - include:
-                                macro: hopHeldSandal
-                                args:
-                                  y1: -50.8014705882353
+                            - include: { macro: hopMatsu, args: { y1: -17.5 } }
+                            - include: { macro: hopSandal, args: { y1: -118.15 } }
+                            - include: { macro: hopHeldSandal, args: { y1: -50.8014705882353 } }
                 - wait: 7
                 - if:
                     condition:
@@ -322,22 +252,10 @@ scenes:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
                 - include: { macro: hideGatheringArtwork }
-                - include:
-                    macro: showIntertitle
-                    args:
-                      text: |-
-                        八「今日は井戸の桶を引いたらさ、
-                        縄の先から、するするっと蛇が……」
-                      seconds: 3.4
+                - include: { macro: showIntertitle, args: { text: { constant: gatheringLine5 }, seconds: 3.4 } }
                 - include: { macro: showGatheringArtwork }
                 - wait: 3.6
               else:
                 - include:
                     macro: showTimedSubtitles
-                    args:
-                      text: |-
-                        八「今日は井戸の桶を引いたらさ、
-                        縄の先から、するするっと蛇が……」
-                      kind: dialogue
-                      seconds: 7
-                      verticalSkin: Vertical1Line5
+                    args: { text: { constant: gatheringLine5 }, kind: dialogue, seconds: 7, verticalSkin: Vertical1Line5 }

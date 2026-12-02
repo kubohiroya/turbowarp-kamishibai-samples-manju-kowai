@@ -112,26 +112,12 @@ macros:
                   - WallShadows.setLayer: front
                   - include:
                       macro: swayWallShadow
-                      args:
-                        x: { ref: layout.WallShadows_shadowX }
-                        y: { ref: layout.WallShadows_shadowY }
-                  - Andon.show:
-                      skin: AndonPrank
-                      x: { ref: layout.Andon_x }
-                      y: { ref: layout.Andon_y }
-                      scale: { ref: layout.Andon_scale }
+                      args: { x: { ref: layout.WallShadows_shadowX }, y: { ref: layout.WallShadows_shadowY } }
+                  - Andon.show: { skin: AndonPrank, x: { ref: layout.Andon_x }, y: { ref: layout.Andon_y }, scale: { ref: layout.Andon_scale } }
                   - Andon.setLayer: front
-                  - Hachi.show:
-                      skin: HachiPrank
-                      x: { ref: layout.Hachi_x }
-                      y: { ref: layout.Hachi_y }
-                      scale: { ref: layout.Hachi_scale }
+                  - Hachi.show: { skin: HachiPrank, x: { ref: layout.Hachi_x }, y: { ref: layout.Hachi_y }, scale: { ref: layout.Hachi_scale } }
                   - Hachi.setLayer: front
-                  - Kuma.show:
-                      skin: KumaPrank
-                      x: { ref: layout.Kuma_x }
-                      y: { ref: layout.Kuma_y }
-                      scale: { ref: layout.Kuma_scale }
+                  - Kuma.show: { skin: KumaPrank, x: { ref: layout.Kuma_x }, y: { ref: layout.Kuma_y }, scale: { ref: layout.Kuma_scale } }
                   - Kuma.setLayer: front
                   - Pillow.show:
                       skin: PillowPrank
@@ -139,23 +125,11 @@ macros:
                       y: { ref: layout.Pillow_y }
                       scale: { ref: layout.Pillow_scale }
                   - Pillow.setLayer: front
-                  - Kichi.show:
-                      skin: KichiPrank
-                      x: { ref: layout.Kichi_x }
-                      y: { ref: layout.Kichi_y }
-                      scale: { ref: layout.Kichi_scale }
+                  - Kichi.show: { skin: KichiPrank, x: { ref: layout.Kichi_x }, y: { ref: layout.Kichi_y }, scale: { ref: layout.Kichi_scale } }
                   - Kichi.setLayer: front
-                  - Matsu.show:
-                      skin: MatsuPrank
-                      x: { ref: layout.Matsu_x }
-                      y: { ref: layout.Matsu_y }
-                      scale: { ref: layout.Matsu_scale }
+                  - Matsu.show: { skin: MatsuPrank, x: { ref: layout.Matsu_x }, y: { ref: layout.Matsu_y }, scale: { ref: layout.Matsu_scale } }
                   - Matsu.setLayer: front
-                  - Quilt.show:
-                      skin: QuiltPrank
-                      x: { ref: layout.Quilt_x }
-                      y: { ref: layout.Quilt_y }
-                      scale: { ref: layout.Quilt_scale }
+                  - Quilt.show: { skin: QuiltPrank, x: { ref: layout.Quilt_x }, y: { ref: layout.Quilt_y }, scale: { ref: layout.Quilt_scale } }
                   - Quilt.setLayer: front
                   - BunTray.show:
                       skin: BunTrayPrank
@@ -179,11 +153,7 @@ scenes:
   prank:
     - stage: Blackout
     - wait: 0.8
-    - include:
-        macro: showTransitionOverlay
-        args:
-          skin: FadeWhite
-          initialTransparency: 100
+    - include: { macro: showTransitionOverlay, args: { skin: FadeWhite, initialTransparency: 100 } }
     - TransitionOverlay.setTransparency:
         from: 100
         to: 0
@@ -210,18 +180,8 @@ scenes:
                   x: 0
                   y: 0
                   style: prankHachi
-                - kind: dialogue
-                  text: 戸はそっと。畳も鳴らすなよ
-                  x: -121
-                  y: 76
-                  seconds: 3.5
-                  style: prankHachi
-                - kind: dialogue
-                  text: おい、おまえの腹が鳴ったぞ
-                  x: -54
-                  y: 37
-                  seconds: 3.5
-                  style: prankKuma
+                - { kind: dialogue, text: 戸はそっと。畳も鳴らすなよ, x: -121, y: 76, seconds: 3.5, style: prankHachi }
+                - { kind: dialogue, text: おい、おまえの腹が鳴ったぞ, x: -54, y: 37, seconds: 3.5, style: prankKuma }
                 - kind: narration
                   text: |-
                     吉が、枕もとにお盆をすべらせます。
@@ -230,18 +190,8 @@ scenes:
                   x: 0
                   y: 0
                   style: prankHachi
-                - kind: dialogue
-                  text: しめしめ。どんな顔をするかな
-                  x: 142
-                  y: 28
-                  seconds: 3.5
-                  style: prankKichi
-                - kind: dialogue
-                  text: しっ。起きるぞ、耳をすませ
-                  x: -54
-                  y: 37
-                  seconds: 3.5
-                  style: prankKuma
+                - { kind: dialogue, text: しめしめ。どんな顔をするかな, x: 142, y: 28, seconds: 3.5, style: prankKichi }
+                - { kind: dialogue, text: しっ。起きるぞ、耳をすませ, x: -54, y: 37, seconds: 3.5, style: prankKuma }
               do:
                 - include:
                     macro: readBubbleLine
@@ -293,11 +243,7 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hidePrankArtwork }
-                      - include:
-                          macro: showIntertitle
-                          args:
-                            text: { ref: cue.text }
-                            seconds: { ref: cue.cardSeconds }
+                      - include: { macro: showIntertitle, args: { text: { ref: cue.text }, seconds: { ref: cue.cardSeconds } } }
                       - include: { macro: showPrankArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
