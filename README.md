@@ -2,9 +2,9 @@
 
 TurboWarp 紙芝居の作品ソース、ビルド、GitHub Pages の公開設定を管理します。
 
-- [作品の公開ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/samples-7995ebb/stories/manju-kowai/)
+- [作品の公開ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.71-7cb23d58/stories/manju-kowai/)
 - [移行元の Samples コミット](https://github.com/kubohiroya/turbowarp-kamishibai-samples/tree/d316974f90b6bb3e57e20b83cbf6abada5b0597c)
-- [App 4.0.68 の公開版](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.68)
+- [App 4.0.71 の公開版](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.71)
 
 ## ローカルビルド
 
