@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "repository": "kubohiroya/turbowarp-kamishibai-samples",
+  "files": [
+    {
+      "path": "stories/manju-kowai/manju-kowai-4.0.sb3",
+      "size": 29671221,
+      "sha256": "fd3626c69012d7cdd2b1134a01d083a1076ab57a1a6ae379c0ff1888738a7fd5",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-cd8f4853/manju-kowai-4.0.sb3",
+      "runtime": {
+        "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
+        "version": "4.0.69",
+        "commit": "9a622b9e658c7c422eac8e05abb602a9d69312c5"
+      }
+    },
+    {
+      "path": "stories/manju-kowai/manju-kowai-blocks-4.0.sb3",
+      "size": 29899657,
+      "sha256": "d7f5fb52ba694ea2d33b76569652c692adc5e1f684b32aeb80774da48102b9fd",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples/releases/download/sb3-20261202-cd8f4853/manju-kowai-blocks-4.0.sb3",
+      "runtime": {
+        "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
+        "version": "4.0.69",
+        "commit": "9a622b9e658c7c422eac8e05abb602a9d69312c5"
+      }
+    }
+  ]
+}
