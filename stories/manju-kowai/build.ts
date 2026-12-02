@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {copyFile, cp, glob, mkdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {zipSync} from 'fflate';
+import {strFromU8, unzipSync, zipSync} from 'fflate';
 
 import {projectRoot} from '../../scripts/app-dependency.ts';
 import {arrangeSb3} from '../../scripts/arrange-sb3.ts';
@@ -60,6 +60,21 @@ export async function buildManjuKowai(
     ...formats.map(async ({project: key}) => {
       const project = lock[key];
       const sb3 = await readFile(path.join(storyDirectory, project.path));
+      if (key === 'blocks') {
+        const projectEntry = unzipSync(sb3)['project.json'];
+        assert(projectEntry, 'The block SB3 must contain project.json.');
+        const scratch = JSON.parse(strFromU8(projectEntry)) as {
+          targets: {isStage: boolean; blocks: Record<string, {opcode?: string; next?: string | null}>}[];
+        };
+        const stage = scratch.targets.find(({isStage}) => isStage);
+        assert(stage, 'The block SB3 must have a Stage.');
+        const blocks = Object.values(stage.blocks);
+        const documents = blocks.filter((block) => block?.opcode?.endsWith('__embeddedYaml'));
+        assert(documents.length > 0 && documents.every(({next}) => next),
+          'Author the YAML documents as native blocks before migrating the macro runtime.');
+        assert(blocks.some((block) => block?.opcode?.endsWith('__scene')),
+          'The block SB3 must contain editable scene blocks.');
+      }
       const arranged = arrangeSb3(sb3);
       const record = {path: project.path, size: arranged.length, sha256: createHash('sha256').update(arranged).digest('hex')};
       // The previous release may still be the input until the arranged SB3 is published.
