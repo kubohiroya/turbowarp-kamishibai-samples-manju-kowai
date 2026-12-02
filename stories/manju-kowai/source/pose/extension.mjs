@@ -198,13 +198,15 @@ const guideStyles = `
   }
   .manju-pose-diagnosis {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: 7.5em minmax(0, 1fr);
     align-items: center;
     gap: clamp(5px, 2cqw, 13px);
+    font-size: clamp(11px, 2.8cqw, 17px);
   }
   [data-manju-pose-result] {
     color: #ecd3b4;
-    font: 750 clamp(11px, 2.8cqw, 17px)/1.1 system-ui, sans-serif;
+    font-weight: 750;
+    line-height: 1.1;
     white-space: nowrap;
   }
   [data-manju-pose-guide][data-state="mismatch"] [data-manju-pose-result] { color: #ffa3a5; }
@@ -264,7 +266,23 @@ const guideStyles = `
     .manju-pose-full-name { display: inline; }
     .manju-pose-short-name { display: none; }
   }
-  [data-manju-pose-guide][data-state="unavailable"] .manju-pose-classes { visibility: hidden; }
+  @container manju-pose (width < 288px) {
+    [data-manju-pose-guide] {
+      grid-template-columns: 15cqw minmax(0, 1fr) auto;
+      column-gap: 1.5cqw;
+    }
+    [data-manju-pose-instruction] { font-size: 4.3cqw; }
+    .manju-pose-diagnosis, [data-manju-pose-score] { font-size: clamp(9px, 3.75cqw, 11px); }
+  }
+  [data-manju-pose-guide][data-state="unavailable"] [data-manju-pose-result] {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  [data-manju-pose-guide][data-state="unavailable"] .manju-pose-classes {
+    grid-column: 2;
+    grid-row: 1;
+    visibility: hidden;
+  }
   [data-manju-pose-guide] button {
     pointer-events: auto;
     min-width: 44px;
@@ -351,7 +369,7 @@ function updatePoseFeedback({guide, result, meters, actor, name}, predictions, r
   const best = bestPosePrediction(predictions);
   const leading = best?.probability >= poseScoreThreshold
     ? meters.find(({className}) => className === best.className) : null;
-  const mismatch = leading && leading.id !== actor && leading.id !== 'Other' ? leading : null;
+  const mismatch = leading && leading.id !== actor ? leading : null;
   for (const entry of meters) {
     const probability = predictions.find(({className}) => className === entry.className)?.probability ?? 0;
     const score = probability * 100;
@@ -366,7 +384,6 @@ function updatePoseFeedback({guide, result, meters, actor, name}, predictions, r
   if (recognized) showPoseStatus(guide, result, 'recognized', `認識中:${name}`);
   else if (mismatch) showPoseStatus(guide, result, 'mismatch', `誤認識:${mismatch.name}`);
   else if (leading?.id === actor) showPoseStatus(guide, result, 'holding', 'そのまま！');
-  else if (leading?.id === 'Other') showPoseStatus(guide, result, 'matching', '該当なし');
   else showPoseStatus(guide, result, 'matching', '判定中…');
 }
 
