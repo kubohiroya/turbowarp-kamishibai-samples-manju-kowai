@@ -34,8 +34,8 @@
   "outputs": [
     {
       "path": "manju-kowai-4.0.sb3",
-      "size": 29673647,
-      "sha256": "6716d9db3c0ada0a180a70de1cbc54c878950d9ea415021953817ffbea426638"
+      "size": 29673660,
+      "sha256": "571255e5242a4e9b0ff6d972c16643894b1beaec8f4585aea132ec0aee97ca52"
     },
     {
       "path": "web-4.0/index.html",
@@ -44,8 +44,8 @@
     },
     {
       "path": "manju-kowai-blocks-4.0.sb3",
-      "size": 29898461,
-      "sha256": "78303de53f3e401127ab8c2f2f0893a2fc7e642d4cd5553a2ea8f27cedc62c5a"
+      "size": 29898485,
+      "sha256": "703f0815d9f75eea59c78bb0fa721762e3f50e5bd6d784540a4c6f84946e7d03"
     },
     {
       "path": "web-blocks-4.0/index.html",

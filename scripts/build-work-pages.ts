@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
@@ -13,11 +14,20 @@ const publish = JSON.parse(await readFile(path.join(site, 'publication.json'), '
   story: string;
   edition: string;
   publicUrl: string;
-  samplesSourceCommit: string;
+  appVersion: string;
 };
-assert.match(publish.samplesSourceCommit, /^[a-f0-9]{40}$/u);
-assert.equal(publish.edition, `editions/samples-${publish.samplesSourceCommit.slice(0, 7)}`);
-assert(new URL(publish.publicUrl).pathname.endsWith(`/${publish.edition}/stories/${publish.story}/`));
+const lock = JSON.parse(await readFile(
+  path.join(projectRoot, 'stories/manju-kowai/dsl4-artifacts.lock.json'), 'utf8',
+)) as {
+  runtime: {version: string};
+  output: {sha256: string};
+  blocks: {sha256: string};
+};
+const identity = createHash('sha256').update(lock.output.sha256 + lock.blocks.sha256).digest('hex').slice(0, 8);
+assert.equal(publish.appVersion, lock.runtime.version);
+assert.equal(publish.edition, `editions/app-${publish.appVersion}-${identity}`);
+assert.equal(new URL(publish.publicUrl).pathname,
+  `/turbowarp-kamishibai-samples-manju-kowai/${publish.edition}/stories/${publish.story}/`);
 
 const pages = path.join(projectRoot, 'dist/pages');
 const edition = path.join(pages, publish.edition);
