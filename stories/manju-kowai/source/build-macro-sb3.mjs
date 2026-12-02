@@ -1,3 +1,4 @@
+import {installReturnToTitle} from './install-return-to-title.mjs';
 import assert from 'node:assert/strict';
 import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -20,7 +21,7 @@ const [{buildDsl4RuntimeComponent, createDsl4ProductionSourceFrontend},
   fromApp('dist/dsl4/runtime-artifact-loader.js'),
 ]);
 
-const baseSb3Bytes = await readFile(basePath);
+const baseSb3Bytes = installReturnToTitle(await readFile(basePath));
 const {project} = readSb3(baseSb3Bytes);
 const runtime = project.extensionURLs?.kubohiroyakamishibai4;
 const prefix = 'data:text/javascript;base64,';
