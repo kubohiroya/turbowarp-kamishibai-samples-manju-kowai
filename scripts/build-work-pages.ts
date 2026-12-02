@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
+import {retainPreviousPages} from './retain-pages.ts';
 import {projectRoot} from './app-dependency.ts';
 
 import {buildManjuKowai} from 'turbowarp-kamishibai-samples-manju-kowai';
@@ -41,3 +42,5 @@ for (const match of storyHtml.matchAll(/(?:href|src)="([a-z0-9./-]+)"/giu)) {
   const target = path.join(story, relative.endsWith('/') ? relative + 'index.html' : relative);
   assert((await stat(target)).isFile(), `Missing public file ${relative}`);
 }
+
+await retainPreviousPages(projectRoot, pages);
