@@ -2,6 +2,7 @@ import * as tf from '@tensorflow/tfjs';
 import {MobileNet, PoseNet} from '@tensorflow-models/posenet';
 import {CustomPoseNet} from '@teachablemachine/pose';
 import {bestPosePrediction, createPoseHold, poseKeypointConfidence, poseScoreThreshold, prompts} from './gestures.mjs';
+import {watchStageMarginNavigation} from './stage-margins.mjs';
 
 const modelAssets = __MANJU_POSENET_ASSETS__;
 const guideImages = __MANJU_POSE_GUIDE_IMAGES__;
@@ -474,8 +475,8 @@ class ManjuPose {
   constructor(Scratch) {
     this.Scratch = Scratch;
     this.runtime = Scratch.vm.runtime;
-    this.runtime.on('PROJECT_STOP_ALL', () => this.stop());
-    window.addEventListener('pagehide', () => this.stop());
+    this.runtime.on('PROJECT_STOP_ALL', () => this.resetPlayback());
+    window.addEventListener('pagehide', () => this.resetPlayback());
     this.requestId = 0;
   }
 
@@ -564,8 +565,14 @@ class ManjuPose {
   }
 
   stop() {
-    this.hideOffer();
+    this.removeOffer();
     this.releaseCamera();
+  }
+
+  resetPlayback() {
+    this.stopMarginNavigation?.();
+    this.stopMarginNavigation = null;
+    this.stop();
   }
 
   async requestCamera() {
@@ -602,7 +609,7 @@ class ManjuPose {
   }
 
   offer({MODEL_URL, CLASSES}) {
-    this.stop();
+    this.resetPlayback();
     this.classifier = {url: MODEL_URL, classes: JSON.parse(CLASSES)};
     const parent = this.mount();
     if (!parent) return;
@@ -641,6 +648,13 @@ class ManjuPose {
   }
 
   hideOffer() {
+    if (this.offerPanel) {
+      this.stopMarginNavigation ??= watchStageMarginNavigation(this.runtime.renderer?.canvas);
+    }
+    this.removeOffer();
+  }
+
+  removeOffer() {
     this.stopSubtitleHover?.();
     this.stopSubtitleHover = null;
     this.offerPanel?.remove();
