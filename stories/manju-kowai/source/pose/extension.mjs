@@ -207,7 +207,7 @@ function updateCheck(node, text, state) {
   Object.assign(node.style, stateColors[state]);
 }
 
-const previewSurface = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);';
+const previewSurface = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1);';
 const poseBones = [
   ['leftEar', 'leftEye'], ['leftEye', 'nose'], ['nose', 'rightEye'], ['rightEye', 'rightEar'],
   ['leftShoulder', 'rightShoulder'], ['leftHip', 'rightHip'],
@@ -221,7 +221,7 @@ function drawPoseBones(canvas, video, pose) {
   if (!context) return;
   const {videoWidth, videoHeight} = video;
   if (videoWidth && videoHeight && (canvas.width !== videoWidth || canvas.height !== videoHeight)) {
-    // The canvas and video use the same crop and mirror. PoseNet returns
+    // The canvas and video share the same fit and mirror. PoseNet returns
     // source-pixel coordinates when estimatePose is called without flipping.
     canvas.width = videoWidth;
     canvas.height = videoHeight;
@@ -233,7 +233,7 @@ function drawPoseBones(canvas, video, pose) {
     .map(({part, position}) => [part, position]));
   if (!points.size) return;
 
-  const weight = Math.max(2, canvas.height / 165);
+  const weight = Math.max(3, canvas.height / 100);
   context.lineWidth = weight;
   context.lineCap = 'round';
   context.strokeStyle = '#72ffe3';
@@ -368,8 +368,9 @@ class ManjuPose {
   }
 
   createPreview(parent) {
-    const panel = element('div', '', 'position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none;');
+    const panel = element('div', '', 'position:absolute;inset:0;z-index:6;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;container-type:size;overflow:hidden;pointer-events:none;');
     panel.dataset.manjuPosePanel = 'true';
+    const camera = element('div', '', 'position:relative;width:100%;min-height:0;overflow:hidden;');
     const video = document.createElement('video');
     video.dataset.manjuPosePreview = 'true';
     video.setAttribute('aria-hidden', 'true');
@@ -379,9 +380,10 @@ class ManjuPose {
     const bones = document.createElement('canvas');
     bones.dataset.manjuPoseBones = 'true';
     bones.setAttribute('aria-hidden', 'true');
-    bones.style.cssText = previewSurface;
+    bones.style.cssText = previewSurface + 'z-index:1;';
+    camera.append(video, bones);
 
-    const guide = element('div', '', 'position:absolute;top:3%;left:50%;transform:translateX(-50%);width:min(94%,620px);max-height:70%;box-sizing:border-box;container-type:inline-size;display:grid;gap:.28em;overflow:auto;overscroll-behavior:contain;pointer-events:auto;padding:.38em .6em;color:#fff1dd;background:rgba(34,23,17,.83);border:1px solid #c5a67e;border-radius:.6em;font:500 clamp(12px,2vw,19px) system-ui,sans-serif;');
+    const guide = element('div', '', 'width:min(94%,620px);max-height:50cqh;margin-bottom:.35em;box-sizing:border-box;container-type:inline-size;display:grid;gap:.28em;overflow:auto;overscroll-behavior:contain;pointer-events:auto;padding:.38em .6em;color:#fff1dd;background:rgba(34,23,17,.83);border:1px solid #c5a67e;border-radius:.6em;font:500 clamp(12px,2vw,19px) system-ui,sans-serif;');
     guide.dataset.manjuPoseGuide = 'true';
     const example = element('div', '', 'display:flex;align-items:center;gap:.55em;');
     const picture = document.createElement('img');
@@ -399,7 +401,7 @@ class ManjuPose {
     const controls = element('div', '', 'display:flex;align-items:center;justify-content:space-between;gap:.5em;');
     controls.append(feedback.checks, skip);
     guide.append(example, feedback.result, controls, feedback.scores);
-    panel.append(video, bones, guide);
+    panel.append(camera, guide);
     this.preview = {panel, video, bones, picture, title, steps, feedback};
     this.showPreviewPanel(false);
     parent.append(panel);
@@ -568,6 +570,9 @@ class ManjuPose {
       clearTimeout(timer);
       timer = setTimeout(() => abort.abort(), poseTimeoutMs);
       while (!signal.aborted) {
+        // PoseNet reads the video element's width and height when scaling keypoints.
+        if (video.width !== video.videoWidth) video.width = video.videoWidth;
+        if (video.height !== video.videoHeight) video.height = video.videoHeight;
         const frame = await Promise.race([model.estimatePose(video, false), stopped]);
         if (!frame || signal.aborted) break;
         drawPoseBones(bones, video, frame.pose);
