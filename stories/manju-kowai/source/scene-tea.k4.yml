@@ -511,3 +511,6 @@ scenes:
     - wait: 3.2
     - broadcastMessageAndWait: manjuMusicFinish
     - Caption.hide: {}
+
+  return-to-title:
+    - broadcastMessageAndWait: kamishibaiReturnToTitle

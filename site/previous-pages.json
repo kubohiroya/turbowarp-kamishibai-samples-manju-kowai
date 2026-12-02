@@ -40,5 +40,11 @@
     "ref": "legacy/pages-app-4.0.74-b12949ac",
     "commit": "89d15d7fe62b664522e463ad09bfb1759aa8d84f",
     "edition": "editions/app-4.0.74-b12949ac"
+  },
+  {
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai.git",
+    "ref": "legacy/pages-app-4.0.74-7d2390d4",
+    "commit": "0b8bb3bfca967f2a741d60add94d0d16cca8f627",
+    "edition": "editions/app-4.0.74-7d2390d4"
   }
 ]

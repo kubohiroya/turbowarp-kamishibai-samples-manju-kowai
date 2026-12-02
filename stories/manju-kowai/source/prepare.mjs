@@ -670,7 +670,10 @@ function writeYaml(file, content) {
 for (const [id, actions] of Object.entries(sections)) {
   writeYaml('scene-'+id+'.k4.yml', {
     ...(sceneMacros[id] ? {macros: sceneMacros[id]} : {}),
-    scenes:{[id]:actions},
+    scenes:{
+      [id]:actions,
+      ...(id === 'tea' ? {'return-to-title': [{broadcastMessageAndWait: 'kamishibaiReturnToTitle'}]} : {}),
+    },
   });
 }
 writeYaml('common-effects.k4.yml', {macros: commonEffects});
