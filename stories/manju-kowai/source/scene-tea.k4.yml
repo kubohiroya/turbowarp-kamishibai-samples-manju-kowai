@@ -302,9 +302,6 @@ scenes:
                           macro: showNarration
                           args:
                             text: { ref: cue.text }
-                      - include:
-                          macro: finishCaption
-                          args:
                             seconds: { ref: cue.seconds }
                     else:
                       - include:
@@ -439,9 +436,6 @@ scenes:
                 text: |-
                   長屋に笑い声がひびいて、
                   湯のみの湯気が、ほそくのぼりました。
-          - include:
-              macro: finishCaption
-              args:
                 seconds: 8
         else:
           - if:

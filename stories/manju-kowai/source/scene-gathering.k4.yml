@@ -198,9 +198,6 @@ scenes:
                           macro: showNarration
                           args:
                             text: { ref: cue.text }
-                      - include:
-                          macro: finishCaption
-                          args:
                             seconds: { ref: cue.seconds }
                     else:
                       - include:
@@ -253,12 +250,6 @@ scenes:
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
         then:
-          - include:
-              macro: showNarration
-              args:
-                text: |-
-                  松つぁんは土間で草鞋をぬぎ、
-                  三人の輪に、するりと入りました。
           - Matsu.animate:
               to:
                 y: -17.5
@@ -284,8 +275,11 @@ scenes:
               alternate: true
               background: true
           - include:
-              macro: finishCaption
+              macro: showNarration
               args:
+                text: |-
+                  松つぁんは土間で草鞋をぬぎ、
+                  三人の輪に、するりと入りました。
                 seconds: 7
         else:
           - if:

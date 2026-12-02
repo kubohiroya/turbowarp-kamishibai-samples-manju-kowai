@@ -660,6 +660,10 @@ textStyles:
     size: 108
     align: center
 bubbleStyles:
+  NarrationAtTop:
+    placement: HEADER_LIKE
+    visualStyle: NO_BUBBLE
+    textStyle: narration
   Dialogue:
     textStyle: bubble
     textLocale: ja
