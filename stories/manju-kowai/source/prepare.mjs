@@ -1,7 +1,7 @@
 import {execFileSync} from 'node:child_process';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
-import {Document, isMap, visit} from 'yaml';
+import {Document, isMap, isScalar, visit} from 'yaml';
 import musicCredit from './music-credit.json' with {type: 'json'};
 import {layerBackdropName, layerCostumeName, pngSize} from './install-layers.mjs';
 import {renderWallShadows, wallShadowActor, wallShadowLayer} from './wall-shadows.mjs';
@@ -168,6 +168,14 @@ const commonEffects = {
       {'Voice.say': {text: param('text'), seconds: param('seconds'), styles: [param('style')], waitFor: 'advance'}},
       hide('Voice'),
     ],
+  },
+  readBubbleLine: {
+    params: {kind: 'string', text: 'string', seconds: 'number', x: 'number', y: 'number', style: 'string'},
+    actions: [conditional(
+      {compare: {left: param('kind'), operator: '==', right: 'narration'}},
+      narrationActions(param('text'), param('seconds')),
+      sayLine({text: param('text'), seconds: param('seconds'), x: param('x'), y: param('y'), style: param('style')}),
+    )],
   },
   swayWallShadow: {
     params: {x: 'number', y: 'number'},
@@ -466,21 +474,33 @@ function reactionActions(cue, layers, mode) {
     const tracks = cue.sandalHop ? [{dy: 6, seconds: 0.16, repeat: 3}] : fearMotions[actor];
     if (!layer || !tracks) throw new Error(`Unknown reaction actor: ${actor}`);
     const {x, y, scale} = artworkPose(layer, mode);
-    return tracks.map(({dx, dy, magnify, seconds, delaySeconds, repeat = 5}) => ({
-      [`${actor}.animate`]: {
-        to: {
-          ...(dx === undefined ? {} : {x: x + dx * ratio}),
-          ...(dy === undefined ? {} : {y: y + dy * ratio}),
-          ...(magnify === undefined ? {} : {scale: scale * magnify}),
-        },
-        seconds, easing: 'easeInOut', repeat, alternate: true, background: true,
+    const args = {};
+    const actions = tracks.map(({dx, dy, magnify, seconds, delaySeconds, repeat = 5}, index) => {
+      const destination = {
+        ...(dx === undefined ? {} : {x: x + dx * ratio}),
+        ...(dy === undefined ? {} : {y: y + dy * ratio}),
+        ...(magnify === undefined ? {} : {scale: scale * magnify}),
+      };
+      const to = Object.fromEntries(Object.entries(destination).map(([field, value]) => {
+        const argument = field + (index + 1);
+        args[argument] = value;
+        return [field, param(argument)];
+      }));
+      return {[`${actor}.animate`]: {
+        to, seconds, easing: 'easeInOut', repeat, alternate: true, background: true,
         ...(delaySeconds === undefined ? {} : {delaySeconds}),
-      },
-    }));
+      }};
+    });
+    const macro = (cue.sandalHop ? 'hop' : 'recoil') + actor;
+    commonEffects[macro] ??= {
+      params: Object.fromEntries(Object.keys(args).map(argument => [argument, 'number'])),
+      actions,
+    };
+    return [call(macro, args)];
   });
 }
 
-function captionActions(cue, cardArtwork, speech, motions = {}) {
+function captionsWithoutBubbles(cue, cardArtwork, motions = {}) {
   const {text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds} = cue;
   const {bottom = [], left = [], full = []} = motions;
   const intertitleCue = [
@@ -490,39 +510,26 @@ function captionActions(cue, cardArtwork, speech, motions = {}) {
   const subtitles = bottom.length || left.length || full.length
     ? timedSubtitles(cue, motions)
     : [call('showTimedSubtitles', {text, kind, seconds, verticalSkin})];
-  return condition('Bubble', speech, [
-    condition('Intertitle', intertitleCue, subtitles),
-  ]);
+  return condition('Intertitle', intertitleCue, subtitles);
+}
+
+function captionActions(cue, cardArtwork, speech, motions) {
+  return condition('Bubble', speech, [captionsWithoutBubbles(cue, cardArtwork, motions)]);
 }
 
 function sharedCaptions(scene, cues, cardArtwork) {
-  const maxLines = Math.max(...cues.map(cue => cue.kind === 'dialogue' ? dialogueLines(scene, cue).length : 0));
-  const cueRef = field => ref('cue', field);
-  const display = Object.fromEntries(
-    ['text', 'kind', 'seconds', 'verticalSkin', 'cardSeconds', 'remainingSeconds'].map(field => [field, cueRef(field)]),
-  );
-  const fields = ['text', 'x', 'y', 'seconds', 'style'];
-  const bubble = Array.from({length: maxLines}, (_, index) => {
-    const line = 'line' + (index + 1);
-    const actions = sayLine(Object.fromEntries(fields.map(field => [field, cueRef(line + '_' + field)])));
-    return index === 0 ? actions : [conditional(cueRef(line + '_visible'), actions)];
-  }).flat();
-  const sampleSpeaker = Object.keys(scene.voices)[0];
-  const rows = cues.map(({text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds}) => {
-    const row = {text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds};
-    const lines = kind === 'dialogue' ? dialogueLines(scene, {text, seconds}) : [];
-    for (let index = 0; index < maxLines; index++) {
-      const prefix = 'line' + (index + 1) + '_';
-      if (index > 0) row[prefix + 'visible'] = index < lines.length;
-      const line = lines[index] ?? {text, x: 0, y: 0, seconds, style: voiceStyleName(scene, sampleSpeaker)};
-      for (const field of fields) row[prefix + field] = line[field];
-    }
-    return row;
-  });
-  return each('cue', rows, [captionActions(display, cardArtwork, [
-    conditional({compare: {left: display.kind, operator: '==', right: 'narration'}},
-      narrationActions(display.text, display.seconds), bubble),
-  ])]);
+  const fallbackStyle = voiceStyleName(scene, Object.keys(scene.voices)[0]);
+  const spoken = cues.flatMap(cue => cue.kind === 'narration'
+    ? [{kind: 'narration', text: cue.text, seconds: cue.seconds, x: 0, y: 0, style: fallbackStyle}]
+    : dialogueLines(scene, cue).map(({speaker, ...line}) => ({kind: 'dialogue', ...line})));
+  const captions = cues.map(({text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds}) =>
+    ({text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds}));
+  const referenceFields = (scope, row) => Object.fromEntries(Object.keys(row).map(key => [key, ref(scope, key)]));
+  return condition('Bubble', [
+    each('line', spoken, [call('readBubbleLine', referenceFields('line', spoken[0]))]),
+  ], [
+    each('cue', captions, [captionsWithoutBubbles(referenceFields('cue', captions[0]), cardArtwork)]),
+  ]);
 }
 
 for (const [mode,,,y] of modes) {
@@ -705,6 +712,15 @@ const generatedHeader = '# Generated from story-text.json by prepare.mjs.\n';
 const yamlOptions = {lineWidth:0,aliasDuplicateObjects:false};
 function writeYaml(file, content) {
   const document = new Document(content, yamlOptions);
+  const assetDeclarations = document.get('assets', true);
+  if (isMap(assetDeclarations)) {
+    for (const {key, value} of assetDeclarations.items) {
+      if (!isMap(value) || !value.items.every(pair => isScalar(pair.value))) continue;
+      const fieldsWidth = value.items.reduce((width, field) =>
+        width + String(field.key.value).length + String(field.value.value).length + 4, 0);
+      if (6 + String(key.value).length + fieldsWidth <= 120) value.flow = true;
+    }
+  }
   visit(document, {
     Map(_, map) {
       if (map.items.length === 1 && (map.has('ref') || map.has('param'))) map.flow = true;

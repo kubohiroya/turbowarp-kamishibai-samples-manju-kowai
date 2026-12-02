@@ -115,6 +115,35 @@ macros:
             - { param: style }
           waitFor: advance
       - Voice.hide: {}
+  readBubbleLine:
+    params:
+      kind: string
+      text: string
+      seconds: number
+      x: number
+      y: number
+      style: string
+    actions:
+      - if:
+          condition: { compare: { left: { param: kind }, operator: ==, right: narration } }
+          then:
+            - include:
+                macro: showNarration
+                args:
+                  text: { param: text }
+            - include:
+                macro: finishCaption
+                args:
+                  seconds: { param: seconds }
+          else:
+            - include:
+                macro: speak
+                args:
+                  x: { param: x }
+                  y: { param: y }
+                  text: { param: text }
+                  seconds: { param: seconds }
+                  style: { param: style }
   swayWallShadow:
     params:
       x: number
@@ -143,3 +172,117 @@ macros:
           y: 0
           scale: 100
       - TransitionOverlay.setLayer: front
+  hopMatsu:
+    params:
+      y1: number
+    actions:
+      - Matsu.animate:
+          to:
+            y: { param: y1 }
+          seconds: 0.16
+          easing: easeInOut
+          repeat: 3
+          alternate: true
+          background: true
+  hopSandal:
+    params:
+      y1: number
+    actions:
+      - Sandal.animate:
+          to:
+            y: { param: y1 }
+          seconds: 0.16
+          easing: easeInOut
+          repeat: 3
+          alternate: true
+          background: true
+  hopHeldSandal:
+    params:
+      y1: number
+    actions:
+      - HeldSandal.animate:
+          to:
+            y: { param: y1 }
+          seconds: 0.16
+          easing: easeInOut
+          repeat: 3
+          alternate: true
+          background: true
+  recoilKichi:
+    params:
+      x1: number
+      y1: number
+      scale1: number
+    actions:
+      - Kichi.animate:
+          to:
+            x: { param: x1 }
+            y: { param: y1 }
+            scale: { param: scale1 }
+          seconds: 0.16
+          easing: easeInOut
+          repeat: 5
+          alternate: true
+          background: true
+  recoilHachi:
+    params:
+      y1: number
+      scale1: number
+    actions:
+      - Hachi.animate:
+          to:
+            y: { param: y1 }
+            scale: { param: scale1 }
+          seconds: 0.18
+          easing: easeInOut
+          repeat: 5
+          alternate: true
+          background: true
+  recoilKuma:
+    params:
+      x1: number
+      y2: number
+      scale2: number
+    actions:
+      - Kuma.animate:
+          to:
+            x: { param: x1 }
+          seconds: 0.22
+          easing: easeInOut
+          repeat: 5
+          alternate: true
+          background: true
+      - Kuma.animate:
+          to:
+            y: { param: y2 }
+            scale: { param: scale2 }
+          seconds: 0.22
+          easing: easeInOut
+          repeat: 5
+          alternate: true
+          background: true
+          delaySeconds: 0.11
+  recoilMatsu:
+    params:
+      x1: number
+      y2: number
+      scale2: number
+    actions:
+      - Matsu.animate:
+          to:
+            x: { param: x1 }
+          seconds: 0.135
+          easing: easeInOut
+          repeat: 5
+          alternate: true
+          background: true
+      - Matsu.animate:
+          to:
+            y: { param: y2 }
+            scale: { param: scale2 }
+          seconds: 0.17
+          easing: easeInOut
+          repeat: 5
+          alternate: true
+          background: true
+          delaySeconds: 0.07

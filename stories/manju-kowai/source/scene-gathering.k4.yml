@@ -120,62 +120,57 @@ scenes:
   gathering:
     - include: { macro: showGatheringArtwork }
     - wait: 2
-    - forEach:
-        as: cue
-        items:
-          - text: |-
-              江戸、深川。仕事あがりの夕暮れ。
-              裏長屋の井戸ばたに、涼しい風が通ります。
-            kind: narration
-            seconds: 8
-            verticalSkin: Vertical1Line2
-            cardSeconds: 3.4
-            remainingSeconds: 4.6
-            line1_text: |-
-              江戸、深川。仕事あがりの夕暮れ。
-              裏長屋の井戸ばたに、涼しい風が通ります。
-            line1_x: 0
-            line1_y: 0
-            line1_seconds: 8
-            line1_style: gatheringKichi
-          - text: |-
-              吉「松つぁん、こっちへお上がりよ。
-              四畳半でも、膝を寄せりゃ座れるさ」
-            kind: dialogue
-            seconds: 7
-            verticalSkin: Vertical1Line3
-            cardSeconds: 3.4
-            remainingSeconds: 3.6
-            line1_text: 松つぁん、こっちへお上がりよ。四畳半でも、膝を寄せりゃ座れるさ
-            line1_x: -7
-            line1_y: 59
-            line1_seconds: 7
-            line1_style: gatheringKichi
-        do:
-          - if:
-              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
-              then:
-                - if:
-                    condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
-                    then:
-                      - include:
-                          macro: showNarration
-                          args:
-                            text: { ref: cue.text }
-                      - include:
-                          macro: finishCaption
-                          args:
-                            seconds: { ref: cue.seconds }
-                    else:
-                      - include:
-                          macro: speak
-                          args:
-                            x: { ref: cue.line1_x }
-                            y: { ref: cue.line1_y }
-                            text: { ref: cue.line1_text }
-                            seconds: { ref: cue.line1_seconds }
-                            style: { ref: cue.line1_style }
-              else:
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - forEach:
+              as: line
+              items:
+                - kind: narration
+                  text: |-
+                    江戸、深川。仕事あがりの夕暮れ。
+                    裏長屋の井戸ばたに、涼しい風が通ります。
+                  seconds: 8
+                  x: 0
+                  y: 0
+                  style: gatheringKichi
+                - kind: dialogue
+                  text: 松つぁん、こっちへお上がりよ。四畳半でも、膝を寄せりゃ座れるさ
+                  x: -7
+                  y: 59
+                  seconds: 7
+                  style: gatheringKichi
+              do:
+                - include:
+                    macro: readBubbleLine
+                    args:
+                      kind: { ref: line.kind }
+                      text: { ref: line.text }
+                      seconds: { ref: line.seconds }
+                      x: { ref: line.x }
+                      y: { ref: line.y }
+                      style: { ref: line.style }
+        else:
+          - forEach:
+              as: cue
+              items:
+                - text: |-
+                    江戸、深川。仕事あがりの夕暮れ。
+                    裏長屋の井戸ばたに、涼しい風が通ります。
+                  kind: narration
+                  seconds: 8
+                  verticalSkin: Vertical1Line2
+                  cardSeconds: 3.4
+                  remainingSeconds: 4.6
+                - text: |-
+                    吉「松つぁん、こっちへお上がりよ。
+                    四畳半でも、膝を寄せりゃ座れるさ」
+                  kind: dialogue
+                  seconds: 7
+                  verticalSkin: Vertical1Line3
+                  cardSeconds: 3.4
+                  remainingSeconds: 3.6
+              do:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
@@ -204,30 +199,18 @@ scenes:
                 text: |-
                   松つぁんは土間で草鞋をぬぎ、
                   三人の輪に、するりと入りました。
-          - Matsu.animate:
-              to:
-                y: -17.5
-              seconds: 0.16
-              easing: easeInOut
-              repeat: 3
-              alternate: true
-              background: true
-          - Sandal.animate:
-              to:
-                y: -118.15
-              seconds: 0.16
-              easing: easeInOut
-              repeat: 3
-              alternate: true
-              background: true
-          - HeldSandal.animate:
-              to:
-                y: -50.8014705882353
-              seconds: 0.16
-              easing: easeInOut
-              repeat: 3
-              alternate: true
-              background: true
+          - include:
+              macro: hopMatsu
+              args:
+                y1: -17.5
+          - include:
+              macro: hopSandal
+              args:
+                y1: -118.15
+          - include:
+              macro: hopHeldSandal
+              args:
+                y1: -50.8014705882353
           - include:
               macro: finishCaption
               args:
@@ -245,30 +228,18 @@ scenes:
                         三人の輪に、するりと入りました。
                       seconds: 3.4
                 - include: { macro: showGatheringArtwork }
-                - Matsu.animate:
-                    to:
-                      y: -17.5
-                    seconds: 0.16
-                    easing: easeInOut
-                    repeat: 3
-                    alternate: true
-                    background: true
-                - Sandal.animate:
-                    to:
-                      y: -118.15
-                    seconds: 0.16
-                    easing: easeInOut
-                    repeat: 3
-                    alternate: true
-                    background: true
-                - HeldSandal.animate:
-                    to:
-                      y: -50.8014705882353
-                    seconds: 0.16
-                    easing: easeInOut
-                    repeat: 3
-                    alternate: true
-                    background: true
+                - include:
+                    macro: hopMatsu
+                    args:
+                      y1: -17.5
+                - include:
+                    macro: hopSandal
+                    args:
+                      y1: -118.15
+                - include:
+                    macro: hopHeldSandal
+                    args:
+                      y1: -50.8014705882353
                 - wait: 3.6
               else:
                 - if:
@@ -281,30 +252,18 @@ scenes:
                               松つぁんは土間で草鞋をぬぎ、
                               三人の輪に、するりと入りました。
                             style: narration
-                      - Matsu.animate:
-                          to:
-                            y: 18.708333333333336
-                          seconds: 0.16
-                          easing: easeInOut
-                          repeat: 3
-                          alternate: true
-                          background: true
-                      - Sandal.animate:
-                          to:
-                            y: -63.48916666666667
-                          seconds: 0.16
-                          easing: easeInOut
-                          repeat: 3
-                          alternate: true
-                          background: true
-                      - HeldSandal.animate:
-                          to:
-                            y: -8.487867647058826
-                          seconds: 0.16
-                          easing: easeInOut
-                          repeat: 3
-                          alternate: true
-                          background: true
+                      - include:
+                          macro: hopMatsu
+                          args:
+                            y1: 18.708333333333336
+                      - include:
+                          macro: hopSandal
+                          args:
+                            y1: -63.48916666666667
+                      - include:
+                          macro: hopHeldSandal
+                          args:
+                            y1: -8.487867647058826
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -314,55 +273,31 @@ scenes:
                                 x: -192
                                 y: 0
                                 scale: 100
-                            - Matsu.animate:
-                                to:
-                                  y: -14
-                                seconds: 0.16
-                                easing: easeInOut
-                                repeat: 3
-                                alternate: true
-                                background: true
-                            - Sandal.animate:
-                                to:
-                                  y: -94.52000000000001
-                                seconds: 0.16
-                                easing: easeInOut
-                                repeat: 3
-                                alternate: true
-                                background: true
-                            - HeldSandal.animate:
-                                to:
-                                  y: -40.641176470588235
-                                seconds: 0.16
-                                easing: easeInOut
-                                repeat: 3
-                                alternate: true
-                                background: true
+                            - include:
+                                macro: hopMatsu
+                                args:
+                                  y1: -14
+                            - include:
+                                macro: hopSandal
+                                args:
+                                  y1: -94.52000000000001
+                            - include:
+                                macro: hopHeldSandal
+                                args:
+                                  y1: -40.641176470588235
                           else:
-                            - Matsu.animate:
-                                to:
-                                  y: -17.5
-                                seconds: 0.16
-                                easing: easeInOut
-                                repeat: 3
-                                alternate: true
-                                background: true
-                            - Sandal.animate:
-                                to:
-                                  y: -118.15
-                                seconds: 0.16
-                                easing: easeInOut
-                                repeat: 3
-                                alternate: true
-                                background: true
-                            - HeldSandal.animate:
-                                to:
-                                  y: -50.8014705882353
-                                seconds: 0.16
-                                easing: easeInOut
-                                repeat: 3
-                                alternate: true
-                                background: true
+                            - include:
+                                macro: hopMatsu
+                                args:
+                                  y1: -17.5
+                            - include:
+                                macro: hopSandal
+                                args:
+                                  y1: -118.15
+                            - include:
+                                macro: hopHeldSandal
+                                args:
+                                  y1: -50.8014705882353
                 - wait: 7
                 - if:
                     condition:

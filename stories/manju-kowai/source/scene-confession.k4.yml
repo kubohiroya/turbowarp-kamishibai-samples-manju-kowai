@@ -137,81 +137,59 @@ scenes:
           WallShadowsSkin: WallShadowsConfessionInitial
           MatsuSkin: MatsuConfessionInitial
     - wait: 1
-    - forEach:
-        as: cue
-        items:
-          - text: |-
-              吉「じゃあ、松つぁんは何がこわい？」
-              松「ここだけの話だよ。おれは……」
-            kind: dialogue
-            seconds: 6
-            verticalSkin: Vertical3Line2
-            cardSeconds: 3.4
-            remainingSeconds: 2.6
-            line1_text: じゃあ、松つぁんは何がこわい？
-            line1_x: -118
-            line1_y: 11
-            line1_seconds: 3
-            line1_style: confessionKichi
-            line2_visible: true
-            line2_text: ここだけの話だよ。おれは……
-            line2_x: 169
-            line2_y: 70
-            line2_seconds: 3
-            line2_style: confessionMatsu
-          - text: 松「ま、ま、ま……」
-            kind: dialogue
-            seconds: 2
-            verticalSkin: Vertical3Line3
-            cardSeconds: 0.75
-            remainingSeconds: 1.25
-            line1_text: ま、ま、ま……
-            line1_x: 169
-            line1_y: 70
-            line1_seconds: 2
-            line1_style: confessionMatsu
-            line2_visible: false
-            line2_text: 松「ま、ま、ま……」
-            line2_x: 0
-            line2_y: 0
-            line2_seconds: 2
-            line2_style: confessionKichi
-        do:
-          - if:
-              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
-              then:
-                - if:
-                    condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
-                    then:
-                      - include:
-                          macro: showNarration
-                          args:
-                            text: { ref: cue.text }
-                      - include:
-                          macro: finishCaption
-                          args:
-                            seconds: { ref: cue.seconds }
-                    else:
-                      - include:
-                          macro: speak
-                          args:
-                            x: { ref: cue.line1_x }
-                            y: { ref: cue.line1_y }
-                            text: { ref: cue.line1_text }
-                            seconds: { ref: cue.line1_seconds }
-                            style: { ref: cue.line1_style }
-                      - if:
-                          condition: { ref: cue.line2_visible }
-                          then:
-                            - include:
-                                macro: speak
-                                args:
-                                  x: { ref: cue.line2_x }
-                                  y: { ref: cue.line2_y }
-                                  text: { ref: cue.line2_text }
-                                  seconds: { ref: cue.line2_seconds }
-                                  style: { ref: cue.line2_style }
-              else:
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - forEach:
+              as: line
+              items:
+                - kind: dialogue
+                  text: じゃあ、松つぁんは何がこわい？
+                  x: -118
+                  y: 11
+                  seconds: 3
+                  style: confessionKichi
+                - kind: dialogue
+                  text: ここだけの話だよ。おれは……
+                  x: 169
+                  y: 70
+                  seconds: 3
+                  style: confessionMatsu
+                - kind: dialogue
+                  text: ま、ま、ま……
+                  x: 169
+                  y: 70
+                  seconds: 2
+                  style: confessionMatsu
+              do:
+                - include:
+                    macro: readBubbleLine
+                    args:
+                      kind: { ref: line.kind }
+                      text: { ref: line.text }
+                      x: { ref: line.x }
+                      y: { ref: line.y }
+                      seconds: { ref: line.seconds }
+                      style: { ref: line.style }
+        else:
+          - forEach:
+              as: cue
+              items:
+                - text: |-
+                    吉「じゃあ、松つぁんは何がこわい？」
+                    松「ここだけの話だよ。おれは……」
+                  kind: dialogue
+                  seconds: 6
+                  verticalSkin: Vertical3Line2
+                  cardSeconds: 3.4
+                  remainingSeconds: 2.6
+                - text: 松「ま、ま、ま……」
+                  kind: dialogue
+                  seconds: 2
+                  verticalSkin: Vertical3Line3
+                  cardSeconds: 0.75
+                  remainingSeconds: 1.25
+              do:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
@@ -246,24 +224,12 @@ scenes:
               x: 169
               y: 70
               scale: 100
-          - Matsu.animate:
-              to:
-                x: 145.5
-              seconds: 0.135
-              easing: easeInOut
-              repeat: 5
-              alternate: true
-              background: true
-          - Matsu.animate:
-              to:
-                y: -49
-                scale: 63.088235294117645
-              seconds: 0.17
-              easing: easeInOut
-              repeat: 5
-              alternate: true
-              background: true
-              delaySeconds: 0.07
+          - include:
+              macro: recoilMatsu
+              args:
+                x1: 145.5
+                y2: -49
+                scale2: 63.088235294117645
           - include:
               macro: finishSpeech
               args:
@@ -285,24 +251,12 @@ scenes:
                     args:
                       WallShadowsSkin: WallShadowsConfession
                       MatsuSkin: MatsuConfession
-                - Matsu.animate:
-                    to:
-                      x: 145.5
-                    seconds: 0.135
-                    easing: easeInOut
-                    repeat: 5
-                    alternate: true
-                    background: true
-                - Matsu.animate:
-                    to:
-                      y: -49
-                      scale: 63.088235294117645
-                    seconds: 0.17
-                    easing: easeInOut
-                    repeat: 5
-                    alternate: true
-                    background: true
-                    delaySeconds: 0.07
+                - include:
+                    macro: recoilMatsu
+                    args:
+                      x1: 145.5
+                      y2: -49
+                      scale2: 63.088235294117645
                 - wait: 1.6
               else:
                 - if:
@@ -313,24 +267,12 @@ scenes:
                           args:
                             text: 松「まんじゅうが、こわい！」
                             style: dialogue
-                      - Matsu.animate:
-                          to:
-                            x: 118.825
-                          seconds: 0.135
-                          easing: easeInOut
-                          repeat: 5
-                          alternate: true
-                          background: true
-                      - Matsu.animate:
-                          to:
-                            y: -7.016666666666667
-                            scale: 51.522058823529406
-                          seconds: 0.17
-                          easing: easeInOut
-                          repeat: 5
-                          alternate: true
-                          background: true
-                          delaySeconds: 0.07
+                      - include:
+                          macro: recoilMatsu
+                          args:
+                            x1: 118.825
+                            y2: -7.016666666666667
+                            scale2: 51.522058823529406
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -340,43 +282,19 @@ scenes:
                                 x: -192
                                 y: 0
                                 scale: 100
-                            - Matsu.animate:
-                                to:
-                                  x: 164.4
-                                seconds: 0.135
-                                easing: easeInOut
-                                repeat: 5
-                                alternate: true
-                                background: true
-                            - Matsu.animate:
-                                to:
-                                  y: -39.2
-                                  scale: 50.470588235294116
-                                seconds: 0.17
-                                easing: easeInOut
-                                repeat: 5
-                                alternate: true
-                                background: true
-                                delaySeconds: 0.07
+                            - include:
+                                macro: recoilMatsu
+                                args:
+                                  x1: 164.4
+                                  y2: -39.2
+                                  scale2: 50.470588235294116
                           else:
-                            - Matsu.animate:
-                                to:
-                                  x: 145.5
-                                seconds: 0.135
-                                easing: easeInOut
-                                repeat: 5
-                                alternate: true
-                                background: true
-                            - Matsu.animate:
-                                to:
-                                  y: -49
-                                  scale: 63.088235294117645
-                                seconds: 0.17
-                                easing: easeInOut
-                                repeat: 5
-                                alternate: true
-                                background: true
-                                delaySeconds: 0.07
+                            - include:
+                                macro: recoilMatsu
+                                args:
+                                  x1: 145.5
+                                  y2: -49
+                                  scale2: 63.088235294117645
                 - wait: 4
                 - if:
                     condition:
@@ -386,75 +304,71 @@ scenes:
                     then:
                       - Caption.hide: {}
     - broadcastMessageAndWait: manjuPoseMatsu
-    - forEach:
-        as: cue
-        items:
-          - text: |-
-              熊「まんじゅう？　あの、丸くて、
-              中にあんこの入ったやつかい？」
-            kind: dialogue
-            seconds: 6
-            verticalSkin: Vertical3Line5
-            cardSeconds: 3.4
-            remainingSeconds: 2.6
-            line1_text: まんじゅう？　あの、丸くて、中にあんこの入ったやつかい？
-            line1_x: 0
-            line1_y: -8
-            line1_seconds: 6
-            line1_style: confessionKuma
-          - text: |-
-              松「丸いって言うな！　思い出しちまう。
-              ああ、膝までがくがくしてきた」
-            kind: dialogue
-            seconds: 7
-            verticalSkin: Vertical3Line6
-            cardSeconds: 3.4
-            remainingSeconds: 3.6
-            line1_text: 丸いって言うな！　思い出しちまう。ああ、膝までがくがくしてきた
-            line1_x: 169
-            line1_y: 70
-            line1_seconds: 7
-            line1_style: confessionMatsu
-          - text: |-
-              松つぁんは袖で顔をかくして立ち上がり、
-              隣の自分の家へ帰ってしまいました。
-            kind: narration
-            seconds: 7
-            verticalSkin: Vertical3Line7
-            cardSeconds: 3.4
-            remainingSeconds: 3.6
-            line1_text: |-
-              松つぁんは袖で顔をかくして立ち上がり、
-              隣の自分の家へ帰ってしまいました。
-            line1_x: 0
-            line1_y: 0
-            line1_seconds: 7
-            line1_style: confessionKichi
-        do:
-          - if:
-              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
-              then:
-                - if:
-                    condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
-                    then:
-                      - include:
-                          macro: showNarration
-                          args:
-                            text: { ref: cue.text }
-                      - include:
-                          macro: finishCaption
-                          args:
-                            seconds: { ref: cue.seconds }
-                    else:
-                      - include:
-                          macro: speak
-                          args:
-                            x: { ref: cue.line1_x }
-                            y: { ref: cue.line1_y }
-                            text: { ref: cue.line1_text }
-                            seconds: { ref: cue.line1_seconds }
-                            style: { ref: cue.line1_style }
-              else:
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - forEach:
+              as: line
+              items:
+                - kind: dialogue
+                  text: まんじゅう？　あの、丸くて、中にあんこの入ったやつかい？
+                  x: 0
+                  y: -8
+                  seconds: 6
+                  style: confessionKuma
+                - kind: dialogue
+                  text: 丸いって言うな！　思い出しちまう。ああ、膝までがくがくしてきた
+                  x: 169
+                  y: 70
+                  seconds: 7
+                  style: confessionMatsu
+                - kind: narration
+                  text: |-
+                    松つぁんは袖で顔をかくして立ち上がり、
+                    隣の自分の家へ帰ってしまいました。
+                  seconds: 7
+                  x: 0
+                  y: 0
+                  style: confessionKichi
+              do:
+                - include:
+                    macro: readBubbleLine
+                    args:
+                      kind: { ref: line.kind }
+                      text: { ref: line.text }
+                      x: { ref: line.x }
+                      y: { ref: line.y }
+                      seconds: { ref: line.seconds }
+                      style: { ref: line.style }
+        else:
+          - forEach:
+              as: cue
+              items:
+                - text: |-
+                    熊「まんじゅう？　あの、丸くて、
+                    中にあんこの入ったやつかい？」
+                  kind: dialogue
+                  seconds: 6
+                  verticalSkin: Vertical3Line5
+                  cardSeconds: 3.4
+                  remainingSeconds: 2.6
+                - text: |-
+                    松「丸いって言うな！　思い出しちまう。
+                    ああ、膝までがくがくしてきた」
+                  kind: dialogue
+                  seconds: 7
+                  verticalSkin: Vertical3Line6
+                  cardSeconds: 3.4
+                  remainingSeconds: 3.6
+                - text: |-
+                    松つぁんは袖で顔をかくして立ち上がり、
+                    隣の自分の家へ帰ってしまいました。
+                  kind: narration
+                  seconds: 7
+                  verticalSkin: Vertical3Line7
+                  cardSeconds: 3.4
+                  remainingSeconds: 3.6
+              do:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:

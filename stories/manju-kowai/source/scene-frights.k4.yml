@@ -139,16 +139,12 @@ scenes:
               x: -158
               y: 19
               scale: 100
-          - Kichi.animate:
-              to:
-                x: -149.5
-                y: -58.37618147448015
-                scale: 54.8007561436673
-              seconds: 0.16
-              easing: easeInOut
-              repeat: 5
-              alternate: true
-              background: true
+          - include:
+              macro: recoilKichi
+              args:
+                x1: -149.5
+                y1: -58.37618147448015
+                scale1: 54.8007561436673
           - include:
               macro: finishSpeech
               args:
@@ -168,16 +164,12 @@ scenes:
                         ほら、こうやって曲がるだろ？」
                       seconds: 3.4
                 - include: { macro: showFrightsArtwork }
-                - Kichi.animate:
-                    to:
-                      x: -149.5
-                      y: -58.37618147448015
-                      scale: 54.8007561436673
-                    seconds: 0.16
-                    easing: easeInOut
-                    repeat: 5
-                    alternate: true
-                    background: true
+                - include:
+                    macro: recoilKichi
+                    args:
+                      x1: -149.5
+                      y1: -58.37618147448015
+                      scale1: 54.8007561436673
                 - wait: 2.6
               else:
                 - if:
@@ -190,16 +182,12 @@ scenes:
                               吉「よせよせ、蛇はごめんだ！
                               ほら、こうやって曲がるだろ？」
                             style: dialogue
-                      - Kichi.animate:
-                          to:
-                            x: -122.09166666666667
-                            y: -14.673881537492118
-                            scale: 44.753950850661624
-                          seconds: 0.16
-                          easing: easeInOut
-                          repeat: 5
-                          alternate: true
-                          background: true
+                      - include:
+                          macro: recoilKichi
+                          args:
+                            x1: -122.09166666666667
+                            y1: -14.673881537492118
+                            scale1: 44.753950850661624
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -209,27 +197,19 @@ scenes:
                                 x: -192
                                 y: 0
                                 scale: 100
-                            - Kichi.animate:
-                                to:
-                                  x: -71.60000000000001
-                                  y: -46.700945179584124
-                                  scale: 43.84060491493384
-                                seconds: 0.16
-                                easing: easeInOut
-                                repeat: 5
-                                alternate: true
-                                background: true
+                            - include:
+                                macro: recoilKichi
+                                args:
+                                  x1: -71.60000000000001
+                                  y1: -46.700945179584124
+                                  scale1: 43.84060491493384
                           else:
-                            - Kichi.animate:
-                                to:
-                                  x: -149.5
-                                  y: -58.37618147448015
-                                  scale: 54.8007561436673
-                                seconds: 0.16
-                                easing: easeInOut
-                                repeat: 5
-                                alternate: true
-                                background: true
+                            - include:
+                                macro: recoilKichi
+                                args:
+                                  x1: -149.5
+                                  y1: -58.37618147448015
+                                  scale1: 54.8007561436673
                 - wait: 6
                 - if:
                     condition:
@@ -274,15 +254,11 @@ scenes:
               x: -54
               y: 47
               scale: 100
-          - Hachi.animate:
-              to:
-                y: -32.16035634743875
-                scale: 52.96213808463252
-              seconds: 0.18
-              easing: easeInOut
-              repeat: 5
-              alternate: true
-              background: true
+          - include:
+              macro: recoilHachi
+              args:
+                y1: -32.16035634743875
+                scale1: 52.96213808463252
           - include:
               macro: finishSpeech
               args:
@@ -302,15 +278,11 @@ scenes:
                         首にさわっただけでも、ひゃあっ！」
                       seconds: 3.4
                 - include: { macro: showFrightsArtwork }
-                - Hachi.animate:
-                    to:
-                      y: -32.16035634743875
-                      scale: 52.96213808463252
-                    seconds: 0.18
-                    easing: easeInOut
-                    repeat: 5
-                    alternate: true
-                    background: true
+                - include:
+                    macro: recoilHachi
+                    args:
+                      y1: -32.16035634743875
+                      scale1: 52.96213808463252
                 - wait: 3.6
               else:
                 - if:
@@ -323,15 +295,11 @@ scenes:
                               八「おれは蜘蛛だ。糸が一本、
                               首にさわっただけでも、ひゃあっ！」
                             style: dialogue
-                      - Hachi.animate:
-                          to:
-                            y: 6.73570898292502
-                            scale: 43.25241276911655
-                          seconds: 0.18
-                          easing: easeInOut
-                          repeat: 5
-                          alternate: true
-                          background: true
+                      - include:
+                          macro: recoilHachi
+                          args:
+                            y1: 6.73570898292502
+                            scale1: 43.25241276911655
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -341,25 +309,17 @@ scenes:
                                 x: -192
                                 y: 0
                                 scale: 100
-                            - Hachi.animate:
-                                to:
-                                  y: -25.728285077951
-                                  scale: 42.369710467706014
-                                seconds: 0.18
-                                easing: easeInOut
-                                repeat: 5
-                                alternate: true
-                                background: true
+                            - include:
+                                macro: recoilHachi
+                                args:
+                                  y1: -25.728285077951
+                                  scale1: 42.369710467706014
                           else:
-                            - Hachi.animate:
-                                to:
-                                  y: -32.16035634743875
-                                  scale: 52.96213808463252
-                                seconds: 0.18
-                                easing: easeInOut
-                                repeat: 5
-                                alternate: true
-                                background: true
+                            - include:
+                                macro: recoilHachi
+                                args:
+                                  y1: -32.16035634743875
+                                  scale1: 52.96213808463252
                 - wait: 7
                 - if:
                     condition:
@@ -404,24 +364,12 @@ scenes:
               x: 61
               y: 29
               scale: 100
-          - Kuma.animate:
-              to:
-                x: 53
-              seconds: 0.22
-              easing: easeInOut
-              repeat: 5
-              alternate: true
-              background: true
-          - Kuma.animate:
-              to:
-                y: -51.760000000000005
-                scale: 48.4272
-              seconds: 0.22
-              easing: easeInOut
-              repeat: 5
-              alternate: true
-              background: true
-              delaySeconds: 0.11
+          - include:
+              macro: recoilKuma
+              args:
+                x1: 53
+                y2: -51.760000000000005
+                scale2: 48.4272
           - include:
               macro: finishSpeech
               args:
@@ -441,24 +389,12 @@ scenes:
                         もうへそを押さえちまう」
                       seconds: 3.4
                 - include: { macro: showFrightsArtwork }
-                - Kuma.animate:
-                    to:
-                      x: 53
-                    seconds: 0.22
-                    easing: easeInOut
-                    repeat: 5
-                    alternate: true
-                    background: true
-                - Kuma.animate:
-                    to:
-                      y: -51.760000000000005
-                      scale: 48.4272
-                    seconds: 0.22
-                    easing: easeInOut
-                    repeat: 5
-                    alternate: true
-                    background: true
-                    delaySeconds: 0.11
+                - include:
+                    macro: recoilKuma
+                    args:
+                      x1: 53
+                      y2: -51.760000000000005
+                      scale2: 48.4272
                 - wait: 2.6
               else:
                 - if:
@@ -471,24 +407,12 @@ scenes:
                               熊「お、おれは雷。鳴る前から、
                               もうへそを押さえちまう」
                             style: dialogue
-                      - Kuma.animate:
-                          to:
-                            x: 43.28333333333333
-                          seconds: 0.22
-                          easing: easeInOut
-                          repeat: 5
-                          alternate: true
-                          background: true
-                      - Kuma.animate:
-                          to:
-                            y: -9.270666666666674
-                            scale: 39.54888
-                          seconds: 0.22
-                          easing: easeInOut
-                          repeat: 5
-                          alternate: true
-                          background: true
-                          delaySeconds: 0.11
+                      - include:
+                          macro: recoilKuma
+                          args:
+                            x1: 43.28333333333333
+                            y2: -9.270666666666674
+                            scale2: 39.54888
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -498,43 +422,19 @@ scenes:
                                 x: -192
                                 y: 0
                                 scale: 100
-                            - Kuma.animate:
-                                to:
-                                  x: 90.4
-                                seconds: 0.22
-                                easing: easeInOut
-                                repeat: 5
-                                alternate: true
-                                background: true
-                            - Kuma.animate:
-                                to:
-                                  y: -41.40800000000001
-                                  scale: 38.74176
-                                seconds: 0.22
-                                easing: easeInOut
-                                repeat: 5
-                                alternate: true
-                                background: true
-                                delaySeconds: 0.11
+                            - include:
+                                macro: recoilKuma
+                                args:
+                                  x1: 90.4
+                                  y2: -41.40800000000001
+                                  scale2: 38.74176
                           else:
-                            - Kuma.animate:
-                                to:
-                                  x: 53
-                                seconds: 0.22
-                                easing: easeInOut
-                                repeat: 5
-                                alternate: true
-                                background: true
-                            - Kuma.animate:
-                                to:
-                                  y: -51.760000000000005
-                                  scale: 48.4272
-                                seconds: 0.22
-                                easing: easeInOut
-                                repeat: 5
-                                alternate: true
-                                background: true
-                                delaySeconds: 0.11
+                            - include:
+                                macro: recoilKuma
+                                args:
+                                  x1: 53
+                                  y2: -51.760000000000005
+                                  scale2: 48.4272
                 - wait: 6
                 - if:
                     condition:
@@ -571,62 +471,57 @@ scenes:
     - ImagineFigure.hide: {}
     - ImagineBackdrop.hide: {}
     - wait: 0.24
-    - forEach:
-        as: cue
-        items:
-          - text: |-
-              行灯の火がちらり。三人ともびくり。
-              松つぁんだけが、鼻で笑います。
-            kind: narration
-            seconds: 7
-            verticalSkin: Vertical2Line5
-            cardSeconds: 3.4
-            remainingSeconds: 3.6
-            line1_text: |-
-              行灯の火がちらり。三人ともびくり。
-              松つぁんだけが、鼻で笑います。
-            line1_x: 0
-            line1_y: 0
-            line1_seconds: 7
-            line1_style: frightsKichi
-          - text: |-
-              松「おもしろいねえ。こわいものってのは
-              人によって、ずいぶん違うもんだ」
-            kind: dialogue
-            seconds: 7
-            verticalSkin: Vertical2Line6
-            cardSeconds: 3.4
-            remainingSeconds: 3.6
-            line1_text: おもしろいねえ。こわいものってのは人によって、ずいぶん違うもんだ
-            line1_x: 181
-            line1_y: 48
-            line1_seconds: 7
-            line1_style: frightsMatsu
-        do:
-          - if:
-              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
-              then:
-                - if:
-                    condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
-                    then:
-                      - include:
-                          macro: showNarration
-                          args:
-                            text: { ref: cue.text }
-                      - include:
-                          macro: finishCaption
-                          args:
-                            seconds: { ref: cue.seconds }
-                    else:
-                      - include:
-                          macro: speak
-                          args:
-                            x: { ref: cue.line1_x }
-                            y: { ref: cue.line1_y }
-                            text: { ref: cue.line1_text }
-                            seconds: { ref: cue.line1_seconds }
-                            style: { ref: cue.line1_style }
-              else:
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - forEach:
+              as: line
+              items:
+                - kind: narration
+                  text: |-
+                    行灯の火がちらり。三人ともびくり。
+                    松つぁんだけが、鼻で笑います。
+                  seconds: 7
+                  x: 0
+                  y: 0
+                  style: frightsKichi
+                - kind: dialogue
+                  text: おもしろいねえ。こわいものってのは人によって、ずいぶん違うもんだ
+                  x: 181
+                  y: 48
+                  seconds: 7
+                  style: frightsMatsu
+              do:
+                - include:
+                    macro: readBubbleLine
+                    args:
+                      kind: { ref: line.kind }
+                      text: { ref: line.text }
+                      seconds: { ref: line.seconds }
+                      x: { ref: line.x }
+                      y: { ref: line.y }
+                      style: { ref: line.style }
+        else:
+          - forEach:
+              as: cue
+              items:
+                - text: |-
+                    行灯の火がちらり。三人ともびくり。
+                    松つぁんだけが、鼻で笑います。
+                  kind: narration
+                  seconds: 7
+                  verticalSkin: Vertical2Line5
+                  cardSeconds: 3.4
+                  remainingSeconds: 3.6
+                - text: |-
+                    松「おもしろいねえ。こわいものってのは
+                    人によって、ずいぶん違うもんだ」
+                  kind: dialogue
+                  seconds: 7
+                  verticalSkin: Vertical2Line6
+                  cardSeconds: 3.4
+                  remainingSeconds: 3.6
+              do:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
