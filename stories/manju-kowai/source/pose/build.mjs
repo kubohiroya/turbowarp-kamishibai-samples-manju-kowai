@@ -23,8 +23,8 @@ const guideArtwork = {
 };
 const guideImages = Object.fromEntries(Object.entries(guideArtwork).map(([actor, artwork]) => {
   const image = new URL('../assets/layers/' + artwork, import.meta.url);
-  const bytes = execFileSync('magick', [fileURLToPath(image), '-gravity', 'North',
-    '-crop', '100%x74%+0+0', '+repage', '-resize', '240x240>', '-strip', '-quality', '86', 'webp:-']);
+  const bytes = execFileSync('magick', [fileURLToPath(image), '-trim', '+repage',
+    '-resize', '240x240>', '-strip', '-quality', '86', 'webp:-']);
   return [actor, 'data:image/webp;base64,' + bytes.toString('base64')];
 }));
 await require('esbuild').build({
