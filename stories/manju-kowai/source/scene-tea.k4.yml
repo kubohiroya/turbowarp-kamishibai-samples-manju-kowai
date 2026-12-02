@@ -1,8 +1,7 @@
 # Generated from story-text.json by prepare.mjs.
 macros:
   showTeaArtwork:
-    params:
-      showTea: boolean
+    params: { showTea: boolean }
     actions:
       - forEach:
           as: layout
@@ -153,8 +152,7 @@ macros:
                       scale: { ref: layout.EmptyTray_scale }
                   - EmptyTray.setLayer: front
   hideTeaArtwork:
-    params:
-      showTea: boolean
+    params: { showTea: boolean }
     actions:
       - WallShadows.hide: {}
       - Andon.hide: {}

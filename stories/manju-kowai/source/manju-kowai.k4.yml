@@ -198,35 +198,11 @@ variables:
   poseClassMatsu: Matsu
   poseClassOther: Other
 textStyles:
-  narration:
-    background: "#251B17"
-    color: "#FFF1D8"
-    font: sans-serif
-    size: 115
-    align: center
-  dialogue:
-    background: "#251B17"
-    color: "#FFFBF3"
-    font: sans-serif
-    size: 115
-    align: center
-  bubble:
-    color: "#251B17"
-    font: sans-serif
-    size: 95
-    align: center
-  intertitle:
-    background: "#00000000"
-    color: "#FFF1D8"
-    font: serif
-    size: 135
-    align: center
-  credits:
-    background: "#00000000"
-    color: "#FFF1D8"
-    font: sans-serif
-    size: 108
-    align: center
+  narration: { background: "#251B17", color: "#FFF1D8", font: sans-serif, size: 115, align: center }
+  dialogue: { background: "#251B17", color: "#FFFBF3", font: sans-serif, size: 115, align: center }
+  bubble: { color: "#251B17", font: sans-serif, size: 95, align: center }
+  intertitle: { background: "#00000000", color: "#FFF1D8", font: serif, size: 135, align: center }
+  credits: { background: "#00000000", color: "#FFF1D8", font: sans-serif, size: 108, align: center }
 bubbleStyles:
   Dialogue:
     textStyle: bubble
@@ -250,16 +226,7 @@ bubbleStyles:
     offset:
       - 0
       - 5
-  gatheringHachi:
-    styles:
-      - Dialogue
-    placement: 0
-    distance: 7
-    tailLength: 18
-    maxWidth: 235
-    offset:
-      - 0
-      - 5
+  gatheringHachi: { styles: [ Dialogue ], placement: 0, distance: 7, tailLength: 18, maxWidth: 235, offset: [ 0, 5 ] }
   frightsKichi:
     styles:
       - Dialogue
@@ -270,26 +237,8 @@ bubbleStyles:
     offset:
       - 46
       - 5
-  frightsHachi:
-    styles:
-      - Dialogue
-    placement: 0
-    distance: 18
-    tailLength: 27
-    maxWidth: 235
-    offset:
-      - 0
-      - 5
-  frightsKuma:
-    styles:
-      - Dialogue
-    placement: 0
-    distance: 23
-    tailLength: 40
-    maxWidth: 235
-    offset:
-      - 0
-      - 5
+  frightsHachi: { styles: [ Dialogue ], placement: 0, distance: 18, tailLength: 27, maxWidth: 235, offset: [ 0, 5 ] }
+  frightsKuma: { styles: [ Dialogue ], placement: 0, distance: 23, tailLength: 40, maxWidth: 235, offset: [ 0, 5 ] }
   frightsMatsu:
     styles:
       - Dialogue
@@ -330,26 +279,8 @@ bubbleStyles:
     offset:
       - -68
       - 5
-  prankHachi:
-    styles:
-      - Dialogue
-    placement: 12
-    distance: 7
-    tailLength: 18
-    maxWidth: 235
-    offset:
-      - 20
-      - 5
-  prankKuma:
-    styles:
-      - Dialogue
-    placement: 0
-    distance: 20
-    tailLength: 35
-    maxWidth: 235
-    offset:
-      - 0
-      - 5
+  prankHachi: { styles: [ Dialogue ], placement: 12, distance: 7, tailLength: 18, maxWidth: 235, offset: [ 20, 5 ] }
+  prankKuma: { styles: [ Dialogue ], placement: 0, distance: 20, tailLength: 35, maxWidth: 235, offset: [ 0, 5 ] }
   prankKichi:
     styles:
       - Dialogue
@@ -390,26 +321,8 @@ bubbleStyles:
     offset:
       - 19
       - 5
-  discoveryKuma:
-    styles:
-      - Dialogue
-    placement: 0
-    distance: 22
-    tailLength: 39
-    maxWidth: 235
-    offset:
-      - 0
-      - 5
-  teaMatsu:
-    styles:
-      - Dialogue
-    placement: 0
-    distance: 8
-    tailLength: 18
-    maxWidth: 235
-    offset:
-      - 0
-      - 5
+  discoveryKuma: { styles: [ Dialogue ], placement: 0, distance: 22, tailLength: 39, maxWidth: 235, offset: [ 0, 5 ] }
+  teaMatsu: { styles: [ Dialogue ], placement: 0, distance: 8, tailLength: 18, maxWidth: 235, offset: [ 0, 5 ] }
 include:
   - common-effects.k4.yml
   - scene-settings.k4.yml

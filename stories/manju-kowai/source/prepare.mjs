@@ -1,7 +1,7 @@
 import {execFileSync} from 'node:child_process';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
-import {Document, isMap, isScalar, visit} from 'yaml';
+import {Document, isMap, isScalar, isSeq, stringify, visit} from 'yaml';
 import musicCredit from './music-credit.json' with {type: 'json'};
 import {layerBackdropName, layerCostumeName, pngSize} from './install-layers.mjs';
 import {renderWallShadows, wallShadowActor, wallShadowLayer} from './wall-shadows.mjs';
@@ -285,16 +285,30 @@ for (const {actor, name} of [imaginationBackdrop, ...imaginationFrames]) {
 
 function imaginationActions(subject) {
   const sequence = imaginationCuts[subject];
-  if (!sequence) throw new Error(`Unknown imagination cut: ${subject}`);
-  const start = [show(imaginationBackdrop.actor, imaginationBackdrop.name, 0, 0), bringToFront(imaginationBackdrop.actor)];
-  const frames = each('frame', sequence.map(([frame, seconds], index) => ({
-    skin: imaginationFrameName(subject, frame), seconds, first: index === 0,
-  })), [
-    show(imaginationActor, ref('frame', 'skin'), 0, 0),
-    conditional(ref('frame', 'first'), [bringToFront(imaginationActor)]),
-    wait(ref('frame', 'seconds')),
-  ]);
-  return [...start, frames, hide(imaginationActor), hide(imaginationBackdrop.actor), wait(0.24)];
+  if (!sequence?.length) throw new Error(`Empty or unknown imagination cut: ${subject}`);
+  const macro = 'playImagination' + sequence.length + 'Frames';
+  const args = {};
+  const params = {};
+  const frames = sequence.flatMap(([frame, seconds], index) => {
+    const skin = 'skin' + (index + 1);
+    const duration = 'seconds' + (index + 1);
+    Object.assign(args, {[skin]: imaginationFrameName(subject, frame), [duration]: seconds});
+    Object.assign(params, {[skin]: 'string', [duration]: 'number'});
+    return [
+      show(imaginationActor, param(skin), 0, 0),
+      ...(index === 0 ? [bringToFront(imaginationActor)] : []),
+      wait(param(duration)),
+    ];
+  });
+  commonEffects[macro] ??= {
+    params,
+    actions: [
+      show(imaginationBackdrop.actor, imaginationBackdrop.name, 0, 0),
+      bringToFront(imaginationBackdrop.actor),
+      ...frames, hide(imaginationActor), hide(imaginationBackdrop.actor), wait(0.24),
+    ],
+  };
+  return [call(macro, args)];
 }
 
 
@@ -712,20 +726,24 @@ const generatedHeader = '# Generated from story-text.json by prepare.mjs.\n';
 const yamlOptions = {lineWidth:0,aliasDuplicateObjects:false};
 function writeYaml(file, content) {
   const document = new Document(content, yamlOptions);
-  const assetDeclarations = document.get('assets', true);
-  if (isMap(assetDeclarations)) {
-    for (const {key, value} of assetDeclarations.items) {
-      if (!isMap(value) || !value.items.every(pair => isScalar(pair.value))) continue;
-      const fieldsWidth = value.items.reduce((width, field) =>
-        width + String(field.key.value).length + String(field.value.value).length + 4, 0);
-      if (6 + String(key.value).length + fieldsWidth <= 120) value.flow = true;
+  for (const name of ['assets', 'textStyles', 'bubbleStyles']) {
+    const declarations = document.get(name, true);
+    if (!isMap(declarations)) continue;
+    for (const {key, value} of declarations.items) {
+      if (!isMap(value) || !value.items.every(({value: field}) =>
+        isScalar(field) || (isSeq(field) && field.items.every(isScalar)))) continue;
+      const inline = stringify({[key.value]: value.toJSON()}, {collectionStyle: 'flow', lineWidth: 0}).trim();
+      if (inline.length <= 120) value.flow = true;
     }
   }
   visit(document, {
     Map(_, map) {
       if (map.items.length === 1 && (map.has('ref') || map.has('param'))) map.flow = true;
       if (map.items.length === 1 && map.has('macro')) map.flow = true;
-      if (map.has('skin') && map.has('seconds') && map.has('first')) map.flow = true;
+      const signature = map.get('params', true);
+      if (isMap(signature) && stringify(signature.toJSON(), {collectionStyle: 'flow', lineWidth: 0}).trim().length <= 100) {
+        signature.flow = true;
+      }
       const compare = map.get('compare');
       if (map.items.length === 1 && isMap(compare)) map.flow = true;
     },

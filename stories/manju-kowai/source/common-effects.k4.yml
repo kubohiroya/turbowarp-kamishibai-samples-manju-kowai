@@ -1,9 +1,7 @@
 # Generated from story-text.json by prepare.mjs.
 macros:
   showBottomCaption:
-    params:
-      text: string
-      style: string
+    params: { text: string, style: string }
     actions:
       - Caption.show:
           skin: CaptionBlank
@@ -14,8 +12,7 @@ macros:
           text: { param: text }
           style: { param: style }
   showNarration:
-    params:
-      text: string
+    params: { text: string }
     actions:
       - Caption.show:
           skin: CaptionBlank
@@ -27,11 +24,7 @@ macros:
           text: { param: text }
           style: narration
   showTimedSubtitles:
-    params:
-      text: string
-      kind: string
-      seconds: number
-      verticalSkin: string
+    params: { text: string, kind: string, seconds: number, verticalSkin: string }
     actions:
       - if:
           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
@@ -60,15 +53,12 @@ macros:
           then:
             - Caption.hide: {}
   finishCaption:
-    params:
-      seconds: number
+    params: { seconds: number }
     actions:
       - wait: { param: seconds }
       - Caption.hide: {}
   showIntertitle:
-    params:
-      text: string
-      seconds: number
+    params: { text: string, seconds: number }
     actions:
       - stage: Intertitle
       - Caption.show:
@@ -84,12 +74,7 @@ macros:
           args:
             seconds: { param: seconds }
   speak:
-    params:
-      x: number
-      y: number
-      text: string
-      seconds: number
-      style: string
+    params: { x: number, y: number, text: string, seconds: number, style: string }
     actions:
       - Voice.show:
           skin: VoiceBlank
@@ -103,10 +88,7 @@ macros:
             seconds: { param: seconds }
             style: { param: style }
   finishSpeech:
-    params:
-      text: string
-      seconds: number
-      style: string
+    params: { text: string, seconds: number, style: string }
     actions:
       - Voice.say:
           text: { param: text }
@@ -116,13 +98,7 @@ macros:
           waitFor: advance
       - Voice.hide: {}
   readBubbleLine:
-    params:
-      kind: string
-      text: string
-      seconds: number
-      x: number
-      y: number
-      style: string
+    params: { kind: string, text: string, seconds: number, x: number, y: number, style: string }
     actions:
       - if:
           condition: { compare: { left: { param: kind }, operator: ==, right: narration } }
@@ -145,9 +121,7 @@ macros:
                   seconds: { param: seconds }
                   style: { param: style }
   swayWallShadow:
-    params:
-      x: number
-      y: number
+    params: { x: number, y: number }
     actions:
       - WallShadows.setTransparency: 0
       - WallShadows.animate:
@@ -161,9 +135,7 @@ macros:
           alternate: true
           background: true
   showTransitionOverlay:
-    params:
-      skin: string
-      initialTransparency: number
+    params: { skin: string, initialTransparency: number }
     actions:
       - TransitionOverlay.setTransparency: { param: initialTransparency }
       - TransitionOverlay.show:
@@ -173,8 +145,7 @@ macros:
           scale: 100
       - TransitionOverlay.setLayer: front
   hopMatsu:
-    params:
-      y1: number
+    params: { y1: number }
     actions:
       - Matsu.animate:
           to:
@@ -185,8 +156,7 @@ macros:
           alternate: true
           background: true
   hopSandal:
-    params:
-      y1: number
+    params: { y1: number }
     actions:
       - Sandal.animate:
           to:
@@ -197,8 +167,7 @@ macros:
           alternate: true
           background: true
   hopHeldSandal:
-    params:
-      y1: number
+    params: { y1: number }
     actions:
       - HeldSandal.animate:
           to:
@@ -209,10 +178,7 @@ macros:
           alternate: true
           background: true
   recoilKichi:
-    params:
-      x1: number
-      y1: number
-      scale1: number
+    params: { x1: number, y1: number, scale1: number }
     actions:
       - Kichi.animate:
           to:
@@ -224,10 +190,53 @@ macros:
           repeat: 5
           alternate: true
           background: true
-  recoilHachi:
+  playImagination4Frames:
     params:
-      y1: number
-      scale1: number
+      skin1: string
+      seconds1: number
+      skin2: string
+      seconds2: number
+      skin3: string
+      seconds3: number
+      skin4: string
+      seconds4: number
+    actions:
+      - ImagineBackdrop.show:
+          skin: ImagineGradient
+          x: 0
+          y: 0
+          scale: 100
+      - ImagineBackdrop.setLayer: front
+      - ImagineFigure.show:
+          skin: { param: skin1 }
+          x: 0
+          y: 0
+          scale: 100
+      - ImagineFigure.setLayer: front
+      - wait: { param: seconds1 }
+      - ImagineFigure.show:
+          skin: { param: skin2 }
+          x: 0
+          y: 0
+          scale: 100
+      - wait: { param: seconds2 }
+      - ImagineFigure.show:
+          skin: { param: skin3 }
+          x: 0
+          y: 0
+          scale: 100
+      - wait: { param: seconds3 }
+      - ImagineFigure.show:
+          skin: { param: skin4 }
+          x: 0
+          y: 0
+          scale: 100
+      - wait: { param: seconds4 }
+      - ImagineFigure.hide: {}
+      - ImagineBackdrop.hide: {}
+      - wait: 0.24
+  recoilHachi:
+    params: { y1: number, scale1: number }
     actions:
       - Hachi.animate:
           to:
@@ -239,10 +248,7 @@ macros:
           alternate: true
           background: true
   recoilKuma:
-    params:
-      x1: number
-      y2: number
-      scale2: number
+    params: { x1: number, y2: number, scale2: number }
     actions:
       - Kuma.animate:
           to:
@@ -263,10 +269,7 @@ macros:
           background: true
           delaySeconds: 0.11
   recoilMatsu:
-    params:
-      x1: number
-      y2: number
-      scale2: number
+    params: { x1: number, y2: number, scale2: number }
     actions:
       - Matsu.animate:
           to:

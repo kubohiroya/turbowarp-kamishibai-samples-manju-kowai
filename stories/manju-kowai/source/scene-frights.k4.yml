@@ -219,33 +219,17 @@ scenes:
                     then:
                       - Caption.hide: {}
     - broadcastMessageAndWait: manjuPoseKichi
-    - ImagineBackdrop.show:
-        skin: ImagineGradient
-        x: 0
-        y: 0
-        scale: 100
-    - ImagineBackdrop.setLayer: front
-    - forEach:
-        as: frame
-        items:
-          - { skin: ImagineSnake1, seconds: 0.32, first: true }
-          - { skin: ImagineSnake2, seconds: 0.32, first: false }
-          - { skin: ImagineSnake3, seconds: 0.32, first: false }
-          - { skin: ImagineSnake2, seconds: 0.46, first: false }
-        do:
-          - ImagineFigure.show:
-              skin: { ref: frame.skin }
-              x: 0
-              y: 0
-              scale: 100
-          - if:
-              condition: { ref: frame.first }
-              then:
-                - ImagineFigure.setLayer: front
-          - wait: { ref: frame.seconds }
-    - ImagineFigure.hide: {}
-    - ImagineBackdrop.hide: {}
-    - wait: 0.24
+    - include:
+        macro: playImagination4Frames
+        args:
+          skin1: ImagineSnake1
+          seconds1: 0.32
+          skin2: ImagineSnake2
+          seconds2: 0.32
+          skin3: ImagineSnake3
+          seconds3: 0.32
+          skin4: ImagineSnake2
+          seconds4: 0.46
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
         then:
@@ -329,33 +313,17 @@ scenes:
                     then:
                       - Caption.hide: {}
     - broadcastMessageAndWait: manjuPoseHachi
-    - ImagineBackdrop.show:
-        skin: ImagineGradient
-        x: 0
-        y: 0
-        scale: 100
-    - ImagineBackdrop.setLayer: front
-    - forEach:
-        as: frame
-        items:
-          - { skin: ImagineSpider2, seconds: 0.34, first: true }
-          - { skin: ImagineSpider1, seconds: 0.28, first: false }
-          - { skin: ImagineSpider3, seconds: 0.3, first: false }
-          - { skin: ImagineSpider1, seconds: 0.44, first: false }
-        do:
-          - ImagineFigure.show:
-              skin: { ref: frame.skin }
-              x: 0
-              y: 0
-              scale: 100
-          - if:
-              condition: { ref: frame.first }
-              then:
-                - ImagineFigure.setLayer: front
-          - wait: { ref: frame.seconds }
-    - ImagineFigure.hide: {}
-    - ImagineBackdrop.hide: {}
-    - wait: 0.24
+    - include:
+        macro: playImagination4Frames
+        args:
+          skin1: ImagineSpider2
+          seconds1: 0.34
+          skin2: ImagineSpider1
+          seconds2: 0.28
+          skin3: ImagineSpider3
+          seconds3: 0.3
+          skin4: ImagineSpider1
+          seconds4: 0.44
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
         then:
@@ -444,33 +412,17 @@ scenes:
                     then:
                       - Caption.hide: {}
     - broadcastMessageAndWait: manjuPoseKuma
-    - ImagineBackdrop.show:
-        skin: ImagineGradient
-        x: 0
-        y: 0
-        scale: 100
-    - ImagineBackdrop.setLayer: front
-    - forEach:
-        as: frame
-        items:
-          - { skin: ImagineRaijin1, seconds: 0.42, first: true }
-          - { skin: ImagineRaijin2, seconds: 0.17, first: false }
-          - { skin: ImagineRaijin3, seconds: 0.34, first: false }
-          - { skin: ImagineRaijin1, seconds: 0.52, first: false }
-        do:
-          - ImagineFigure.show:
-              skin: { ref: frame.skin }
-              x: 0
-              y: 0
-              scale: 100
-          - if:
-              condition: { ref: frame.first }
-              then:
-                - ImagineFigure.setLayer: front
-          - wait: { ref: frame.seconds }
-    - ImagineFigure.hide: {}
-    - ImagineBackdrop.hide: {}
-    - wait: 0.24
+    - include:
+        macro: playImagination4Frames
+        args:
+          skin1: ImagineRaijin1
+          seconds1: 0.42
+          skin2: ImagineRaijin2
+          seconds2: 0.17
+          skin3: ImagineRaijin3
+          seconds3: 0.34
+          skin4: ImagineRaijin1
+          seconds4: 0.52
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
         then:

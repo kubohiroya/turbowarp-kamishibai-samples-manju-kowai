@@ -1,9 +1,7 @@
 # Generated from story-text.json by prepare.mjs.
 macros:
   showConfessionArtwork:
-    params:
-      WallShadowsSkin: string
-      MatsuSkin: string
+    params: { WallShadowsSkin: string, MatsuSkin: string }
     actions:
       - forEach:
           as: layout
