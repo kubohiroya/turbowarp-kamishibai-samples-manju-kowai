@@ -1,7 +1,7 @@
 import {execFileSync} from 'node:child_process';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
-import {Document, isMap, visit} from 'yaml';
+import {Document, isMap, isScalar, isSeq, stringify, visit} from 'yaml';
 import musicCredit from './music-credit.json' with {type: 'json'};
 import {layerBackdropName, layerCostumeName, pngSize} from './install-layers.mjs';
 import {renderWallShadows, wallShadowActor, wallShadowLayer} from './wall-shadows.mjs';
@@ -119,6 +119,16 @@ const transparency = value => ({[`${overlayActor}.setTransparency`]: value});
 const showOverlay = (skin, initialTransparency) => [call('showTransitionOverlay', {skin, initialTransparency})];
 const fadeOverlay = (from, to, seconds) => transparency({from, to, seconds});
 
+function timedSubtitles({text, kind, seconds, verticalSkin}, {bottom = [], left = [], full = []} = {}) {
+  return [
+    condition('Bottom', [call('showBottomCaption', {text, style: kind}), ...bottom], [
+      condition('Left', [show('Caption', verticalSkin, -192, 0), ...left], full),
+    ]),
+    wait(seconds),
+    conditional({any: ['Bottom', 'Left'].map(captionModeIs)}, [hide('Caption')]),
+  ];
+}
+
 const commonEffects = {
   showBottomCaption: {
     params: {text: 'string', style: 'string'},
@@ -127,6 +137,12 @@ const commonEffects = {
   showNarration: {
     params: {text: 'string'},
     actions: [show('Caption', 'CaptionBlank', 0, 130), bringToFront('Caption'), setText(param('text'), 'narration')],
+  },
+  showTimedSubtitles: {
+    params: {text: 'string', kind: 'string', seconds: 'number', verticalSkin: 'string'},
+    actions: timedSubtitles({
+      text: param('text'), kind: param('kind'), seconds: param('seconds'), verticalSkin: param('verticalSkin'),
+    }),
   },
   finishCaption: {
     params: {seconds: 'number'},
@@ -152,6 +168,14 @@ const commonEffects = {
       {'Voice.say': {text: param('text'), seconds: param('seconds'), styles: [param('style')], waitFor: 'advance'}},
       hide('Voice'),
     ],
+  },
+  readBubbleLine: {
+    params: {kind: 'string', text: 'string', seconds: 'number', x: 'number', y: 'number', style: 'string'},
+    actions: [conditional(
+      {compare: {left: param('kind'), operator: '==', right: 'narration'}},
+      narrationActions(param('text'), param('seconds')),
+      sayLine({text: param('text'), seconds: param('seconds'), x: param('x'), y: param('y'), style: param('style')}),
+    )],
   },
   swayWallShadow: {
     params: {x: 'number', y: 'number'},
@@ -225,9 +249,9 @@ function sayLine({x, y, text, seconds, style}, motion = []) {
     : [call('speak', {x, y, text, seconds, style})];
 }
 
-function speechActions(scene, cue, motion) {
+function speechActions(scene, cue, motion, captionText = cue.text) {
   return cue.kind === 'narration'
-    ? narrationActions(cue.text, cue.seconds, motion)
+    ? narrationActions(captionText, cue.seconds, motion)
     : dialogueLines(scene, cue).flatMap(line => sayLine(line, line.speaker === cue.reaction ? motion : []));
 }
 
@@ -261,14 +285,30 @@ for (const {actor, name} of [imaginationBackdrop, ...imaginationFrames]) {
 
 function imaginationActions(subject) {
   const sequence = imaginationCuts[subject];
-  if (!sequence) throw new Error(`Unknown imagination cut: ${subject}`);
-  const start = [show(imaginationBackdrop.actor, imaginationBackdrop.name, 0, 0), bringToFront(imaginationBackdrop.actor)];
-  const frames = sequence.flatMap(([frame, seconds], index) => [
-    show(imaginationActor, imaginationFrameName(subject, frame), 0, 0),
-    ...(index === 0 ? [bringToFront(imaginationActor)] : []),
-    wait(seconds),
-  ]);
-  return [...start, ...frames, hide(imaginationActor), hide(imaginationBackdrop.actor), wait(0.24)];
+  if (!sequence?.length) throw new Error(`Empty or unknown imagination cut: ${subject}`);
+  const macro = 'playImagination' + sequence.length + 'Frames';
+  const args = {};
+  const params = {};
+  const frames = sequence.flatMap(([frame, seconds], index) => {
+    const skin = 'skin' + (index + 1);
+    const duration = 'seconds' + (index + 1);
+    Object.assign(args, {[skin]: imaginationFrameName(subject, frame), [duration]: seconds});
+    Object.assign(params, {[skin]: 'string', [duration]: 'number'});
+    return [
+      show(imaginationActor, param(skin), 0, 0),
+      ...(index === 0 ? [bringToFront(imaginationActor)] : []),
+      wait(param(duration)),
+    ];
+  });
+  commonEffects[macro] ??= {
+    params,
+    actions: [
+      show(imaginationBackdrop.actor, imaginationBackdrop.name, 0, 0),
+      bringToFront(imaginationBackdrop.actor),
+      ...frames, hide(imaginationActor), hide(imaginationBackdrop.actor), wait(0.24),
+    ],
+  };
+  return [call(macro, args)];
 }
 
 
@@ -326,7 +366,10 @@ function placement(layer, mode) {
   return {skin, x, y, scale, ...(layer.actor === wallShadowActor ? {shadowX: x + 1.4, shadowY: y + .6} : {})};
 }
 
-function showCaptionLayout(layers, backdrops) {
+const visibleParam = actor => 'show' + actor;
+const skinParam = actor => actor + 'Skin';
+
+function showCaptionLayout(layers, backdrops, revealable) {
   // Each DSL 4.0 list row can hold up to 32 scalar values.
   const groups = [[]];
   let columns = backdrops ? 2 : 1;
@@ -351,10 +394,14 @@ function showCaptionLayout(layers, backdrops) {
       }
       return row;
     });
-    const actions = group.flatMap(({layer, skin, fields}) => showLayer(layer.actor, {
-      skin,
-      ...Object.fromEntries(fields.map(field => [field, ref('layout', layer.actor + '_' + field)])),
-    }));
+    const actions = group.flatMap(({layer, skin, fields}) => {
+      const {actor, initialPose} = layer;
+      const steps = showLayer(actor, {
+        skin: revealable && initialPose ? param(skinParam(actor)) : skin,
+        ...Object.fromEntries(fields.map(field => [field, ref('layout', actor + '_' + field)])),
+      });
+      return revealable?.has(actor) ? [conditional(param(visibleParam(actor)), steps)] : steps;
+    });
     if (changesBackdrop) actions.unshift(stage(ref('layout', 'backdrop')));
     return each('layout', rows, [conditional(matches, actions)]);
   });
@@ -362,6 +409,36 @@ function showCaptionLayout(layers, backdrops) {
 
 function showFullArtwork(backdrop, layers) {
   return [stage(backdrop), ...layers.flatMap(layer => showLayer(layer.actor, placement(layer)))];
+}
+
+function sceneArtwork(scene, layers, revealable, backdrops, macros) {
+  const visibilityParams = Object.fromEntries([...revealable].map(actor => [visibleParam(actor), 'boolean']));
+  const poseLayers = layers.filter(layer => layer.initialPose);
+  const drawName = 'show' + scene.asset + 'Artwork';
+  const hideName = 'hide' + scene.asset + 'Artwork';
+  macros[drawName] = {
+    params: {...visibilityParams, ...Object.fromEntries(poseLayers.map(layer => [skinParam(layer.actor), 'string']))},
+    actions: showCaptionLayout(layers, backdrops, revealable),
+  };
+  macros[hideName] = {
+    params: visibilityParams,
+    actions: layers.map(({actor}) => revealable.has(actor)
+      ? conditional(param(visibleParam(actor)), [hide(actor)])
+      : hide(actor)),
+  };
+  const visibility = hidden => Object.fromEntries(
+    [...revealable].map(actor => [visibleParam(actor), !hidden.has(actor)]),
+  );
+  return {
+    show(hidden, initial) {
+      const args = visibility(hidden);
+      for (const layer of poseLayers) args[skinParam(layer.actor)] = (initial ? layer.initialPose : layer).skin;
+      return call(drawName, Object.keys(args).length ? args : undefined);
+    },
+    hide(hidden) {
+      return call(hideName, revealable.size ? visibility(hidden) : undefined);
+    },
+  };
 }
 
 function prepareClosingPicture(scene, backgroundFile, layers) {
@@ -411,66 +488,62 @@ function reactionActions(cue, layers, mode) {
     const tracks = cue.sandalHop ? [{dy: 6, seconds: 0.16, repeat: 3}] : fearMotions[actor];
     if (!layer || !tracks) throw new Error(`Unknown reaction actor: ${actor}`);
     const {x, y, scale} = artworkPose(layer, mode);
-    return tracks.map(({dx, dy, magnify, seconds, delaySeconds, repeat = 5}) => ({
-      [`${actor}.animate`]: {
-        to: {
-          ...(dx === undefined ? {} : {x: x + dx * ratio}),
-          ...(dy === undefined ? {} : {y: y + dy * ratio}),
-          ...(magnify === undefined ? {} : {scale: scale * magnify}),
-        },
-        seconds, easing: 'easeInOut', repeat, alternate: true, background: true,
+    const args = {};
+    const actions = tracks.map(({dx, dy, magnify, seconds, delaySeconds, repeat = 5}, index) => {
+      const destination = {
+        ...(dx === undefined ? {} : {x: x + dx * ratio}),
+        ...(dy === undefined ? {} : {y: y + dy * ratio}),
+        ...(magnify === undefined ? {} : {scale: scale * magnify}),
+      };
+      const to = Object.fromEntries(Object.entries(destination).map(([field, value]) => {
+        const argument = field + (index + 1);
+        args[argument] = value;
+        return [field, param(argument)];
+      }));
+      return {[`${actor}.animate`]: {
+        to, seconds, easing: 'easeInOut', repeat, alternate: true, background: true,
         ...(delaySeconds === undefined ? {} : {delaySeconds}),
-      },
-    }));
+      }};
+    });
+    const macro = (cue.sandalHop ? 'hop' : 'recoil') + actor;
+    commonEffects[macro] ??= {
+      params: Object.fromEntries(Object.keys(args).map(argument => [argument, 'number'])),
+      actions,
+    };
+    return [call(macro, args)];
   });
 }
 
-function captionActions(cue, cardArtwork, speech, motions = {}) {
+function captionsWithoutBubbles(cue, cardArtwork, motions = {}) {
   const {text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds} = cue;
   const {bottom = [], left = [], full = []} = motions;
-  const bottomCue = [call('showBottomCaption', {text, style: kind}), ...bottom];
-  const leftCue = [show('Caption',verticalSkin,-192,0), ...left];
   const intertitleCue = [
     ...cardArtwork.hide, call('showIntertitle', {text, seconds: cardSeconds}),
     cardArtwork.restore, ...full, wait(remainingSeconds),
   ];
-  return condition('Bubble', speech, [
-    condition('Intertitle', intertitleCue, [
-      condition('Bottom', bottomCue, [condition('Left', leftCue, full)]),
-      wait(seconds),
-      conditional({any: ['Bottom', 'Left'].map(captionModeIs)}, [hide('Caption')]),
-    ]),
-  ]);
+  const subtitles = bottom.length || left.length || full.length
+    ? timedSubtitles(cue, motions)
+    : [call('showTimedSubtitles', {text, kind, seconds, verticalSkin})];
+  return condition('Intertitle', intertitleCue, subtitles);
+}
+
+function captionActions(cue, cardArtwork, speech, motions) {
+  return condition('Bubble', speech, [captionsWithoutBubbles(cue, cardArtwork, motions)]);
 }
 
 function sharedCaptions(scene, cues, cardArtwork) {
-  const maxLines = Math.max(...cues.map(cue => cue.kind === 'dialogue' ? dialogueLines(scene, cue).length : 0));
-  const cueRef = field => ref('cue', field);
-  const display = Object.fromEntries(
-    ['text', 'kind', 'seconds', 'verticalSkin', 'cardSeconds', 'remainingSeconds'].map(field => [field, cueRef(field)]),
-  );
-  const fields = ['text', 'x', 'y', 'seconds', 'style'];
-  const bubble = Array.from({length: maxLines}, (_, index) => {
-    const line = 'line' + (index + 1);
-    const actions = sayLine(Object.fromEntries(fields.map(field => [field, cueRef(line + '_' + field)])));
-    return index === 0 ? actions : [conditional(cueRef(line + '_visible'), actions)];
-  }).flat();
-  const sampleSpeaker = Object.keys(scene.voices)[0];
-  const rows = cues.map(({text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds}) => {
-    const row = {text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds};
-    const lines = kind === 'dialogue' ? dialogueLines(scene, {text, seconds}) : [];
-    for (let index = 0; index < maxLines; index++) {
-      const prefix = 'line' + (index + 1) + '_';
-      if (index > 0) row[prefix + 'visible'] = index < lines.length;
-      const line = lines[index] ?? {text, x: 0, y: 0, seconds, style: voiceStyleName(scene, sampleSpeaker)};
-      for (const field of fields) row[prefix + field] = line[field];
-    }
-    return row;
-  });
-  return each('cue', rows, [captionActions(display, cardArtwork, [
-    conditional({compare: {left: display.kind, operator: '==', right: 'narration'}},
-      narrationActions(display.text, display.seconds), bubble),
-  ])]);
+  const fallbackStyle = voiceStyleName(scene, Object.keys(scene.voices)[0]);
+  const spoken = cues.flatMap(cue => cue.kind === 'narration'
+    ? [{kind: 'narration', text: cue.text, seconds: cue.seconds, x: 0, y: 0, style: fallbackStyle}]
+    : dialogueLines(scene, cue).map(({speaker, ...line}) => ({kind: 'dialogue', ...line})));
+  const captions = cues.map(({text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds}) =>
+    ({text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds}));
+  const referenceFields = (scope, row) => Object.fromEntries(Object.keys(row).map(key => [key, ref(scope, key)]));
+  return condition('Bubble', [
+    each('line', spoken, [call('readBubbleLine', referenceFields('line', spoken[0]))]),
+  ], [
+    each('cue', captions, [captionsWithoutBubbles(referenceFields('cue', captions[0]), cardArtwork)]),
+  ]);
 }
 
 for (const [mode,,,y] of modes) {
@@ -498,12 +571,14 @@ function fitCaptionArtwork(input, {width, height, gravity}, filename) {
 
 let outgoingPictures;
 const sceneMacros = {};
+const sceneConstants = {};
 for (const [index, scene] of scenes.entries()) {
   const original = scene.asset;
   const bottom = original + 'Bottom';
   const left = original + 'Left';
   const layers = prepareLayers(scene);
-  const hiddenProps = new Set(scene.cues.map(cue => cue.revealProp).filter(Boolean));
+  const revealable = new Set(scene.cues.map(cue => cue.revealProp).filter(Boolean));
+  const hiddenProps = new Set(revealable);
   let useInitialPoses = layers.some(layer => layer.initialPose);
   const visibleLayers = () => layers
     .filter(layer => !hiddenProps.has(layer.actor))
@@ -520,12 +595,15 @@ for (const [index, scene] of scenes.entries()) {
     fitCaptionArtwork(fitInput, captionArtwork[mode], file);
     assets[asset] = backdrop('assets/subtitles/'+file);
   }
-  const fullArtwork = () => showFullArtwork(background, visibleLayers());
-  const defaultArtwork = () => layered ? fullArtwork() : [stage(original)];
-  const backdrops = {Bottom: bottom, Left: left, Full: layered ? background : original};
-  const sceneActions = layered ? showCaptionLayout(visibleLayers(), backdrops) : [
+  const backdrops = {Bottom: bottom, Left: left, Full: background};
+  const artwork = layered
+    ? sceneArtwork(scene, layers, revealable, backdrops, sceneMacros[scene.id] = {})
+    : null;
+  const sceneActions = artwork ? [artwork.show(hiddenProps, useInitialPoses)] : [
     condition('Bottom', [stage(bottom)], [
-      condition('Left', [stage(left)], [condition('Bubble', fullArtwork(), defaultArtwork())]),
+      condition('Left', [stage(left)], [
+        condition('Bubble', showFullArtwork(background, visibleLayers()), [stage(original)]),
+      ]),
     ]),
   ];
   if (scene.openingBlackout) {
@@ -540,26 +618,25 @@ for (const [index, scene] of scenes.entries()) {
     sceneActions.unshift(...showClosingPicture(scenes[index - 1], outgoingPictures));
     sceneActions.push(bringToFront(overlayActor), fadeOverlay(0, 100, scene.entryCrossfadeSeconds), hide(overlayActor));
   }
-  const cardMacros = sceneMacros[scene.id] = {};
-  const cardVariants = new Map();
   function cardArtwork() {
-    const visible = visibleLayers();
-    const state = visible.map(({skin}) => skin).join('/');
-    if (cardVariants.has(state)) return cardVariants.get(state);
-    const name = scene.asset + (cardVariants.size ? 'AfterReveal' : '');
-    const hideName = 'hide' + name + 'Artwork';
-    const restoreName = 'restore' + name + 'Artwork';
-    if (layered) cardMacros[hideName] = {params: {}, actions: visible.map(({actor}) => hide(actor))};
-    cardMacros[restoreName] = {params: {}, actions: defaultArtwork()};
-    const variant = {hide: layered ? [call(hideName)] : [], restore: call(restoreName)};
-    cardVariants.set(state, variant);
-    return variant;
+    // Intertitle uses the Full caption layout set by the subtitle menu.
+    return {
+      hide: artwork ? [artwork.hide(hiddenProps)] : [],
+      restore: artwork ? artwork.show(hiddenProps, useInitialPoses) : stage(original),
+    };
   }
   let captionRun = [];
+  const constants = sceneConstants[scene.id] = {};
+  function captionWithSharedText(cue, motions = {}) {
+    const name = scene.id + 'Line' + cue.number;
+    constants[name] = cue.text;
+    const text = {constant: name};
+    return captionActions({...cue, text}, cardArtwork(),
+      speechActions(scene, cue, motions.full ?? [], text), motions);
+  }
   function emitCaptionRun() {
     if (captionRun.length === 1) {
-      const [cue] = captionRun;
-      sceneActions.push(captionActions(cue, cardArtwork(), speechActions(scene, cue, [])));
+      sceneActions.push(captionWithSharedText(captionRun[0]));
     } else if (captionRun.length > 1) {
       sceneActions.push(sharedCaptions(scene, captionRun, cardArtwork()));
     }
@@ -576,7 +653,7 @@ for (const [index, scene] of scenes.entries()) {
     verticalCaption(cue.text, path.join(generated,image));
     assets[verticalSkin] = costume('Caption', 'assets/subtitles/'+image,2);
     const cardSeconds = Math.min(cue.seconds - 1.25, cue.text.length <= 25 ? 2.4 : 3.4);
-    const timedCue = {...cue, verticalSkin, cardSeconds, remainingSeconds: cue.seconds - cardSeconds};
+    const timedCue = {...cue, number: cueIndex + 1, verticalSkin, cardSeconds, remainingSeconds: cue.seconds - cardSeconds};
     if (!cue.revealProp && !cue.revealPoses && !cue.reaction && !cue.sandalHop && !cue.imagination) {
       captionRun.push(timedCue);
       continue;
@@ -600,12 +677,11 @@ for (const [index, scene] of scenes.entries()) {
       // Render the new pose before an intertitle or on-screen line covers the visual beat.
       sceneActions.push(wait(0.2));
     }
-    const fullMotion = reactionActions(cue, layers);
     sceneActions.push(
-      captionActions(timedCue, cardArtwork(), speechActions(scene, cue, fullMotion), {
+      captionWithSharedText(timedCue, {
         bottom: reactionActions(cue, layers, 'Bottom'),
         left: reactionActions(cue, layers, 'Left'),
-        full: fullMotion,
+        full: reactionActions(cue, layers),
       }),
     );
     if (cue.reaction) sceneActions.push({broadcastMessageAndWait:'manjuPose'+cue.reaction});
@@ -624,7 +700,7 @@ for (const [index, scene] of scenes.entries()) {
   if (!nextScene) {
     sceneActions.push(
       {broadcastMessageAndWait: 'manjuPoseFinish'},
-      ...visibleLayers().map(({actor}) => hide(actor)),
+      ...(artwork ? [artwork.hide(hiddenProps)] : visibleLayers().map(({actor}) => hide(actor))),
       stage('Intertitle'),
       show('Caption', 'CaptionBlank', 0, 0),
       setText(`音楽\n${musicCredit.title}\nby ${musicCredit.creator} via Pixabay`, 'credits'),
@@ -655,12 +731,39 @@ const story = {
 };
 const generatedHeader = '# Generated from story-text.json by prepare.mjs.\n';
 const yamlOptions = {lineWidth:0,aliasDuplicateObjects:false};
+const inlineOptions = {collectionStyle: 'flow', lineWidth: 0};
+function compactRecord(map, maxWidth) {
+  if (!isMap(map) || map.items.some(({value}) => isScalar(value) &&
+    typeof value.value === 'string' && value.value.includes('\n'))) return;
+  const line = stringify(map.toJSON(), inlineOptions).trim();
+  // Account for the extra display width of Japanese text.
+  if (line.length + (line.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu)?.length ?? 0) <= maxWidth) {
+    map.flow = true;
+  }
+}
+
 function writeYaml(file, content) {
   const document = new Document(content, yamlOptions);
+  for (const name of ['assets', 'textStyles', 'bubbleStyles']) {
+    const declarations = document.get(name, true);
+    if (!isMap(declarations)) continue;
+    for (const {key, value} of declarations.items) {
+      if (!isMap(value) || !value.items.every(({value: field}) =>
+        isScalar(field) || (isSeq(field) && field.items.every(isScalar)))) continue;
+      const inline = stringify({[key.value]: value.toJSON()}, inlineOptions).trim();
+      if (inline.length <= 120) value.flow = true;
+    }
+  }
   visit(document, {
     Map(_, map) {
-      if (map.items.length === 1 && (map.has('ref') || map.has('param'))) map.flow = true;
-      if (map.items.length === 1 && map.has('macro')) map.flow = true;
+      if (map.items.length === 1 && (map.has('ref') || map.has('param') || map.has('constant'))) map.flow = true;
+      compactRecord(map.get('params', true), 100);
+      compactRecord(map.get('args', true), 96);
+      if (map.has('macro') && (!map.has('args') || map.get('args', true)?.flow)) compactRecord(map, 96);
+      if ((map.has('skin') && map.has('x') && map.has('y')) ||
+        (map.has('text') && map.has('kind') && map.has('seconds'))) {
+        compactRecord(map, 112);
+      }
       const compare = map.get('compare');
       if (map.items.length === 1 && isMap(compare)) map.flow = true;
     },
@@ -669,6 +772,7 @@ function writeYaml(file, content) {
 }
 for (const [id, actions] of Object.entries(sections)) {
   writeYaml('scene-'+id+'.k4.yml', {
+    ...(Object.keys(sceneConstants[id] ?? {}).length ? {constants: sceneConstants[id]} : {}),
     ...(sceneMacros[id] ? {macros: sceneMacros[id]} : {}),
     scenes:{[id]:actions},
   });
