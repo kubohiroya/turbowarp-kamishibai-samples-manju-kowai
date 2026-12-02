@@ -1,4 +1,113 @@
 # Generated from story-text.json by prepare.mjs.
+macros:
+  hideConfessionArtwork:
+    params: {}
+    actions:
+      - WallShadows.hide: {}
+      - Andon.hide: {}
+      - Hachi.hide: {}
+      - Kuma.hide: {}
+      - Kichi.hide: {}
+      - Matsu.hide: {}
+  restoreConfessionArtwork:
+    params: {}
+    actions:
+      - stage: ConfessionLayered
+      - WallShadows.show:
+          skin: WallShadowsConfessionInitial
+          x: 0
+          y: 0
+          scale: 100
+      - WallShadows.setLayer: front
+      - include:
+          macro: swayWallShadow
+          args:
+            x: 1.4
+            y: 0.6
+      - Andon.show:
+          skin: AndonConfession
+          x: 80
+          y: -68.50718685831623
+          scale: 23.81930184804928
+      - Andon.setLayer: front
+      - Hachi.show:
+          skin: HachiConfession
+          x: -95
+          y: -45.44423440453686
+          scale: 43.85633270321361
+      - Hachi.setLayer: front
+      - Kuma.show:
+          skin: KumaConfession
+          x: -20
+          y: -79.14157973174366
+          scale: 38.152011922503725
+      - Kuma.setLayer: front
+      - Kichi.show:
+          skin: KichiConfession
+          x: -149.5
+          y: -73.13531353135313
+          scale: 45.21452145214521
+      - Kichi.setLayer: front
+      - Matsu.show:
+          skin: MatsuConfessionInitial
+          x: 150.5
+          y: -45
+          scale: 64.70588235294117
+      - Matsu.setLayer: front
+  hideConfessionAfterRevealArtwork:
+    params: {}
+    actions:
+      - WallShadows.hide: {}
+      - Andon.hide: {}
+      - Hachi.hide: {}
+      - Kuma.hide: {}
+      - Kichi.hide: {}
+      - Matsu.hide: {}
+  restoreConfessionAfterRevealArtwork:
+    params: {}
+    actions:
+      - stage: ConfessionLayered
+      - WallShadows.show:
+          skin: WallShadowsConfession
+          x: 0
+          y: 0
+          scale: 100
+      - WallShadows.setLayer: front
+      - include:
+          macro: swayWallShadow
+          args:
+            x: 1.4
+            y: 0.6
+      - Andon.show:
+          skin: AndonConfession
+          x: 80
+          y: -68.50718685831623
+          scale: 23.81930184804928
+      - Andon.setLayer: front
+      - Hachi.show:
+          skin: HachiConfession
+          x: -95
+          y: -45.44423440453686
+          scale: 43.85633270321361
+      - Hachi.setLayer: front
+      - Kuma.show:
+          skin: KumaConfession
+          x: -20
+          y: -79.14157973174366
+          scale: 38.152011922503725
+      - Kuma.setLayer: front
+      - Kichi.show:
+          skin: KichiConfession
+          x: -149.5
+          y: -73.13531353135313
+          scale: 45.21452145214521
+      - Kichi.setLayer: front
+      - Matsu.show:
+          skin: MatsuConfession
+          x: 150.5
+          y: -45
+          scale: 64.70588235294117
+      - Matsu.setLayer: front
 scenes:
   confession:
     - forEach:
@@ -81,17 +190,11 @@ scenes:
                     y: { ref: layout.WallShadows_y }
                     scale: { ref: layout.WallShadows_scale }
                 - WallShadows.setLayer: front
-                - WallShadows.setTransparency: 0
-                - WallShadows.animate:
-                    to:
+                - include:
+                    macro: swayWallShadow
+                    args:
                       x: { ref: layout.WallShadows_shadowX }
                       y: { ref: layout.WallShadows_shadowY }
-                      transparency: 22
-                    seconds: 3.2
-                    easing: easeInOut
-                    repeat: 20
-                    alternate: true
-                    background: true
                 - Andon.show:
                     skin: AndonConfession
                     x: { ref: layout.Andon_x }
@@ -169,127 +272,55 @@ scenes:
                 - if:
                     condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
                     then:
-                      - Caption.show:
-                          skin: CaptionBlank
-                          x: 0
-                          y: 130
-                          scale: 100
-                      - Caption.setLayer: front
-                      - Caption.setText:
-                          text: { ref: cue.text }
-                          style: narration
-                      - wait: { ref: cue.seconds }
-                      - Caption.hide: {}
+                      - include:
+                          macro: showNarration
+                          args:
+                            text: { ref: cue.text }
+                      - include:
+                          macro: finishCaption
+                          args:
+                            seconds: { ref: cue.seconds }
                     else:
-                      - Voice.show:
-                          skin: VoiceBlank
-                          x: { ref: cue.line1_x }
-                          y: { ref: cue.line1_y }
-                          scale: 100
-                      - Voice.say:
-                          text: { ref: cue.line1_text }
-                          seconds: { ref: cue.line1_seconds }
-                          styles:
-                            - { ref: cue.line1_style }
-                          waitFor: advance
-                      - Voice.hide: {}
+                      - include:
+                          macro: speak
+                          args:
+                            x: { ref: cue.line1_x }
+                            y: { ref: cue.line1_y }
+                            text: { ref: cue.line1_text }
+                            seconds: { ref: cue.line1_seconds }
+                            style: { ref: cue.line1_style }
                       - if:
                           condition: { ref: cue.line2_visible }
                           then:
-                            - Voice.show:
-                                skin: VoiceBlank
-                                x: { ref: cue.line2_x }
-                                y: { ref: cue.line2_y }
-                                scale: 100
-                            - Voice.say:
-                                text: { ref: cue.line2_text }
-                                seconds: { ref: cue.line2_seconds }
-                                styles:
-                                  - { ref: cue.line2_style }
-                                waitFor: advance
-                            - Voice.hide: {}
+                            - include:
+                                macro: speak
+                                args:
+                                  x: { ref: cue.line2_x }
+                                  y: { ref: cue.line2_y }
+                                  text: { ref: cue.line2_text }
+                                  seconds: { ref: cue.line2_seconds }
+                                  style: { ref: cue.line2_style }
               else:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
-                      - WallShadows.hide: {}
-                      - Andon.hide: {}
-                      - Hachi.hide: {}
-                      - Kuma.hide: {}
-                      - Kichi.hide: {}
-                      - Matsu.hide: {}
-                      - stage: Intertitle
-                      - Caption.show:
-                          skin: CaptionBlank
-                          x: 0
-                          y: 0
-                          scale: 100
-                      - Caption.setText:
-                          text: { ref: cue.text }
-                          style: intertitle
-                      - wait: { ref: cue.cardSeconds }
-                      - Caption.hide: {}
-                      - stage: ConfessionLayered
-                      - WallShadows.show:
-                          skin: WallShadowsConfessionInitial
-                          x: 0
-                          y: 0
-                          scale: 100
-                      - WallShadows.setLayer: front
-                      - WallShadows.setTransparency: 0
-                      - WallShadows.animate:
-                          to:
-                            x: 1.4
-                            y: 0.6
-                            transparency: 22
-                          seconds: 3.2
-                          easing: easeInOut
-                          repeat: 20
-                          alternate: true
-                          background: true
-                      - Andon.show:
-                          skin: AndonConfession
-                          x: 80
-                          y: -68.50718685831623
-                          scale: 23.81930184804928
-                      - Andon.setLayer: front
-                      - Hachi.show:
-                          skin: HachiConfession
-                          x: -95
-                          y: -45.44423440453686
-                          scale: 43.85633270321361
-                      - Hachi.setLayer: front
-                      - Kuma.show:
-                          skin: KumaConfession
-                          x: -20
-                          y: -79.14157973174366
-                          scale: 38.152011922503725
-                      - Kuma.setLayer: front
-                      - Kichi.show:
-                          skin: KichiConfession
-                          x: -149.5
-                          y: -73.13531353135313
-                          scale: 45.21452145214521
-                      - Kichi.setLayer: front
-                      - Matsu.show:
-                          skin: MatsuConfessionInitial
-                          x: 150.5
-                          y: -45
-                          scale: 64.70588235294117
-                      - Matsu.setLayer: front
+                      - include: { macro: hideConfessionArtwork }
+                      - include:
+                          macro: showIntertitle
+                          args:
+                            text: { ref: cue.text }
+                            seconds: { ref: cue.cardSeconds }
+                      - include: { macro: restoreConfessionArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
-                            - Caption.show:
-                                skin: CaptionBlank
-                                x: 0
-                                y: -146
-                                scale: 100
-                            - Caption.setText:
-                                text: { ref: cue.text }
-                                style: { ref: cue.kind }
+                            - include:
+                                macro: showBottomCaption
+                                args:
+                                  text: { ref: cue.text }
+                                  style: { ref: cue.kind }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -337,82 +368,23 @@ scenes:
               alternate: true
               background: true
               delaySeconds: 0.07
-          - Voice.say:
-              text: まんじゅうが、こわい！
-              seconds: 4
-              styles:
-                - confessionMatsu
-              waitFor: advance
-          - Voice.hide: {}
+          - include:
+              macro: finishSpeech
+              args:
+                text: まんじゅうが、こわい！
+                seconds: 4
+                style: confessionMatsu
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
-                - WallShadows.hide: {}
-                - Andon.hide: {}
-                - Hachi.hide: {}
-                - Kuma.hide: {}
-                - Kichi.hide: {}
-                - Matsu.hide: {}
-                - stage: Intertitle
-                - Caption.show:
-                    skin: CaptionBlank
-                    x: 0
-                    y: 0
-                    scale: 100
-                - Caption.setText:
-                    text: 松「まんじゅうが、こわい！」
-                    style: intertitle
-                - wait: 2.4
-                - Caption.hide: {}
-                - stage: ConfessionLayered
-                - WallShadows.show:
-                    skin: WallShadowsConfession
-                    x: 0
-                    y: 0
-                    scale: 100
-                - WallShadows.setLayer: front
-                - WallShadows.setTransparency: 0
-                - WallShadows.animate:
-                    to:
-                      x: 1.4
-                      y: 0.6
-                      transparency: 22
-                    seconds: 3.2
-                    easing: easeInOut
-                    repeat: 20
-                    alternate: true
-                    background: true
-                - Andon.show:
-                    skin: AndonConfession
-                    x: 80
-                    y: -68.50718685831623
-                    scale: 23.81930184804928
-                - Andon.setLayer: front
-                - Hachi.show:
-                    skin: HachiConfession
-                    x: -95
-                    y: -45.44423440453686
-                    scale: 43.85633270321361
-                - Hachi.setLayer: front
-                - Kuma.show:
-                    skin: KumaConfession
-                    x: -20
-                    y: -79.14157973174366
-                    scale: 38.152011922503725
-                - Kuma.setLayer: front
-                - Kichi.show:
-                    skin: KichiConfession
-                    x: -149.5
-                    y: -73.13531353135313
-                    scale: 45.21452145214521
-                - Kichi.setLayer: front
-                - Matsu.show:
-                    skin: MatsuConfession
-                    x: 150.5
-                    y: -45
-                    scale: 64.70588235294117
-                - Matsu.setLayer: front
+                - include: { macro: hideConfessionAfterRevealArtwork }
+                - include:
+                    macro: showIntertitle
+                    args:
+                      text: 松「まんじゅうが、こわい！」
+                      seconds: 2.4
+                - include: { macro: restoreConfessionAfterRevealArtwork }
                 - Matsu.animate:
                     to:
                       x: 145.5
@@ -436,14 +408,11 @@ scenes:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
-                      - Caption.show:
-                          skin: CaptionBlank
-                          x: 0
-                          y: -146
-                          scale: 100
-                      - Caption.setText:
-                          text: 松「まんじゅうが、こわい！」
-                          style: dialogue
+                      - include:
+                          macro: showBottomCaption
+                          args:
+                            text: 松「まんじゅうが、こわい！」
+                            style: dialogue
                       - Matsu.animate:
                           to:
                             x: 118.825
@@ -568,112 +537,44 @@ scenes:
                 - if:
                     condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
                     then:
-                      - Caption.show:
-                          skin: CaptionBlank
-                          x: 0
-                          y: 130
-                          scale: 100
-                      - Caption.setLayer: front
-                      - Caption.setText:
-                          text: { ref: cue.text }
-                          style: narration
-                      - wait: { ref: cue.seconds }
-                      - Caption.hide: {}
+                      - include:
+                          macro: showNarration
+                          args:
+                            text: { ref: cue.text }
+                      - include:
+                          macro: finishCaption
+                          args:
+                            seconds: { ref: cue.seconds }
                     else:
-                      - Voice.show:
-                          skin: VoiceBlank
-                          x: { ref: cue.line1_x }
-                          y: { ref: cue.line1_y }
-                          scale: 100
-                      - Voice.say:
-                          text: { ref: cue.line1_text }
-                          seconds: { ref: cue.line1_seconds }
-                          styles:
-                            - { ref: cue.line1_style }
-                          waitFor: advance
-                      - Voice.hide: {}
+                      - include:
+                          macro: speak
+                          args:
+                            x: { ref: cue.line1_x }
+                            y: { ref: cue.line1_y }
+                            text: { ref: cue.line1_text }
+                            seconds: { ref: cue.line1_seconds }
+                            style: { ref: cue.line1_style }
               else:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
-                      - WallShadows.hide: {}
-                      - Andon.hide: {}
-                      - Hachi.hide: {}
-                      - Kuma.hide: {}
-                      - Kichi.hide: {}
-                      - Matsu.hide: {}
-                      - stage: Intertitle
-                      - Caption.show:
-                          skin: CaptionBlank
-                          x: 0
-                          y: 0
-                          scale: 100
-                      - Caption.setText:
-                          text: { ref: cue.text }
-                          style: intertitle
-                      - wait: { ref: cue.cardSeconds }
-                      - Caption.hide: {}
-                      - stage: ConfessionLayered
-                      - WallShadows.show:
-                          skin: WallShadowsConfession
-                          x: 0
-                          y: 0
-                          scale: 100
-                      - WallShadows.setLayer: front
-                      - WallShadows.setTransparency: 0
-                      - WallShadows.animate:
-                          to:
-                            x: 1.4
-                            y: 0.6
-                            transparency: 22
-                          seconds: 3.2
-                          easing: easeInOut
-                          repeat: 20
-                          alternate: true
-                          background: true
-                      - Andon.show:
-                          skin: AndonConfession
-                          x: 80
-                          y: -68.50718685831623
-                          scale: 23.81930184804928
-                      - Andon.setLayer: front
-                      - Hachi.show:
-                          skin: HachiConfession
-                          x: -95
-                          y: -45.44423440453686
-                          scale: 43.85633270321361
-                      - Hachi.setLayer: front
-                      - Kuma.show:
-                          skin: KumaConfession
-                          x: -20
-                          y: -79.14157973174366
-                          scale: 38.152011922503725
-                      - Kuma.setLayer: front
-                      - Kichi.show:
-                          skin: KichiConfession
-                          x: -149.5
-                          y: -73.13531353135313
-                          scale: 45.21452145214521
-                      - Kichi.setLayer: front
-                      - Matsu.show:
-                          skin: MatsuConfession
-                          x: 150.5
-                          y: -45
-                          scale: 64.70588235294117
-                      - Matsu.setLayer: front
+                      - include: { macro: hideConfessionAfterRevealArtwork }
+                      - include:
+                          macro: showIntertitle
+                          args:
+                            text: { ref: cue.text }
+                            seconds: { ref: cue.cardSeconds }
+                      - include: { macro: restoreConfessionAfterRevealArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
-                            - Caption.show:
-                                skin: CaptionBlank
-                                x: 0
-                                y: -146
-                                scale: 100
-                            - Caption.setText:
-                                text: { ref: cue.text }
-                                style: { ref: cue.kind }
+                            - include:
+                                macro: showBottomCaption
+                                args:
+                                  text: { ref: cue.text }
+                                  style: { ref: cue.kind }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -692,13 +593,11 @@ scenes:
                               - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
                             - Caption.hide: {}
-    - TransitionOverlay.setTransparency: 100
-    - TransitionOverlay.show:
-        skin: FadeBlack
-        x: 0
-        y: 0
-        scale: 100
-    - TransitionOverlay.setLayer: front
+    - include:
+        macro: showTransitionOverlay
+        args:
+          skin: FadeBlack
+          initialTransparency: 100
     - TransitionOverlay.setTransparency:
         from: 100
         to: 0

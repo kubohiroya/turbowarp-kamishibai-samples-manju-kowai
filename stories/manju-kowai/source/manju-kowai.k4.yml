@@ -843,6 +843,7 @@ bubbleStyles:
       - 0
       - 5
 include:
+  - common-effects.k4.yml
   - scene-settings.k4.yml
   - scene-opening.k4.yml
   - scene-gathering.k4.yml
