@@ -23,6 +23,7 @@ macros:
           seconds: { param: seconds }
           styles:
             - NarrationAtTop
+          waitFor: advance
   finishCaption:
     params:
       seconds: number

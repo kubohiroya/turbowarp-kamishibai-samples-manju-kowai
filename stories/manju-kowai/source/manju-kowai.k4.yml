@@ -664,6 +664,11 @@ bubbleStyles:
     placement: HEADER_LIKE
     visualStyle: NO_BUBBLE
     textStyle: narration
+    continueIndicator:
+      frames:
+        - DialogueNextA
+        - DialogueNextB
+      frameIntervalSeconds: 0.24
   Dialogue:
     textStyle: bubble
     textLocale: ja

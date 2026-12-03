@@ -126,7 +126,7 @@ const commonEffects = {
   },
   showNarration: {
     params: {text: 'string', seconds: 'number'},
-    actions: [{narration: {text: param('text'), seconds: param('seconds'), styles: ['NarrationAtTop']}}],
+    actions: [{narration: {text: param('text'), seconds: param('seconds'), styles: ['NarrationAtTop'], waitFor: 'advance'}}],
   },
   finishCaption: {
     params: {seconds: 'number'},
@@ -182,12 +182,13 @@ const styles = {
 
 const speakerIds = {松: 'Matsu', 吉: 'Kichi', 八: 'Hachi', 熊: 'Kuma'};
 const voiceStyleName = (scene, speaker) => scene.id + speakerIds[speaker];
+const continueIndicator = {frames: ['DialogueNextA', 'DialogueNextB'], frameIntervalSeconds: 0.24};
 const bubbleStyles = {
-  NarrationAtTop: {placement: 'HEADER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration'},
+  NarrationAtTop: {placement: 'HEADER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration', continueIndicator},
   Dialogue: {
     textStyle: 'bubble', textLocale: 'ja',
     reveal: {unit: 'CHARACTER', layout: 'RESERVED', intervalSeconds: 0.035},
-    continueIndicator: {frames: ['DialogueNextA', 'DialogueNextB'], frameIntervalSeconds: 0.24},
+    continueIndicator,
   },
   ...Object.fromEntries(
     scenes.flatMap(scene => Object.entries(scene.voices).map(([speaker, voice]) => {
