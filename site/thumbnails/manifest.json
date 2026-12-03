@@ -1,0 +1,369 @@
+{
+  "formatVersion": 1,
+  "capturedAt": "2026-12-03",
+  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.76-91746f3d/stories/manju-kowai/web-blocks-4.0/",
+  "captureProjectUrl": null,
+  "sourceCommit": "55cd2619ee52ab2b633dc8d4024d76e0b0327c52",
+  "method": "公開版の舞台を使用。台詞・カメラ・認識UIを停止し、台本に基づく撮影用の静止配置を一時適用。作品のSB3は変更しない。",
+  "frames": [
+    {
+      "stage": "GatheringLayered",
+      "actors": [
+        {
+          "name": "Hachi",
+          "skin": "HachiGathering",
+          "x": 30,
+          "y": 8.5,
+          "scale": 38.529411764705884
+        },
+        {
+          "name": "Kichi",
+          "skin": "KichiGathering",
+          "x": -5,
+          "y": -2.5,
+          "scale": 33.82352941176471
+        },
+        {
+          "name": "Kuma",
+          "skin": "KumaGathering",
+          "x": 90.5,
+          "y": -16.28129829984544,
+          "scale": 26.89335394126739
+        },
+        {
+          "name": "Matsu",
+          "skin": "MatsuGathering",
+          "x": 163.5,
+          "y": -23.5,
+          "scale": 58.529411764705884
+        },
+        {
+          "name": "Sandal",
+          "skin": "SandalGathering",
+          "x": 132,
+          "y": -124.15,
+          "scale": 10
+        },
+        {
+          "name": "HeldSandal",
+          "skin": "HeldSandalGathering",
+          "x": 165.5,
+          "y": -56.8014705882353,
+          "scale": 10.294117647058822
+        }
+      ]
+    },
+    {
+      "stage": "FrightsLayered",
+      "actors": [
+        {
+          "name": "WallShadows",
+          "skin": "WallShadowsFrights",
+          "x": 0,
+          "y": 0,
+          "scale": 100
+        },
+        {
+          "name": "Hachi",
+          "skin": "HachiFrights",
+          "x": -53,
+          "y": -39.16035634743875,
+          "scale": 51.67037861915368
+        },
+        {
+          "name": "Kuma",
+          "skin": "KumaFrights",
+          "x": 46,
+          "y": -56.760000000000005,
+          "scale": 47.199999999999996
+        },
+        {
+          "name": "Kichi",
+          "skin": "KichiFrights",
+          "x": -156.5,
+          "y": -59.37618147448015,
+          "scale": 53.30812854442344
+        },
+        {
+          "name": "Matsu",
+          "skin": "MatsuFrights",
+          "x": 159,
+          "y": -53.032258064516114,
+          "scale": 56.451612903225815
+        },
+        {
+          "name": "Andon",
+          "skin": "AndonFrights",
+          "x": 12,
+          "y": -116.11088295687885,
+          "scale": 24.64065708418891
+        }
+      ]
+    },
+    {
+      "stage": "ConfessionLayered",
+      "actors": [
+        {
+          "name": "WallShadows",
+          "skin": "WallShadowsConfession",
+          "x": 0,
+          "y": 0,
+          "scale": 100
+        },
+        {
+          "name": "Andon",
+          "skin": "AndonConfession",
+          "x": 80,
+          "y": -68.50718685831623,
+          "scale": 23.81930184804928
+        },
+        {
+          "name": "Hachi",
+          "skin": "HachiConfession",
+          "x": -95,
+          "y": -45.44423440453686,
+          "scale": 43.85633270321361
+        },
+        {
+          "name": "Kuma",
+          "skin": "KumaConfession",
+          "x": -20,
+          "y": -79.14157973174366,
+          "scale": 38.152011922503725
+        },
+        {
+          "name": "Kichi",
+          "skin": "KichiConfession",
+          "x": -149.5,
+          "y": -73.13531353135313,
+          "scale": 45.21452145214521
+        },
+        {
+          "name": "Matsu",
+          "skin": "MatsuConfession",
+          "x": 150.5,
+          "y": -45,
+          "scale": 64.70588235294117
+        }
+      ]
+    },
+    {
+      "stage": "DiscoveryLayered",
+      "actors": [
+        {
+          "name": "WallShadows",
+          "skin": "WallShadowsDiscovery",
+          "x": 0,
+          "y": 0,
+          "scale": 100
+        },
+        {
+          "name": "Andon",
+          "skin": "AndonDiscovery",
+          "x": 207.5,
+          "y": -54.394250513347025,
+          "scale": 20.944558521560573
+        },
+        {
+          "name": "FoldedQuilt",
+          "skin": "FoldedQuiltDiscovery",
+          "x": 195.5,
+          "y": -99.03823529411764,
+          "scale": 30.294117647058822
+        },
+        {
+          "name": "Hachi",
+          "skin": "HachiDiscovery",
+          "x": -134,
+          "y": -11.090225563909776,
+          "scale": 37.59398496240601
+        },
+        {
+          "name": "Kuma",
+          "skin": "KumaDiscovery",
+          "x": -84,
+          "y": -51.28865979381443,
+          "scale": 44.53608247422681
+        },
+        {
+          "name": "Kichi",
+          "skin": "KichiDiscovery",
+          "x": -145,
+          "y": -58.7471264367816,
+          "scale": 43.67816091954023
+        },
+        {
+          "name": "Door",
+          "skin": "DoorDiscovery",
+          "x": -229,
+          "y": -2.854368932038824,
+          "scale": 91.2621359223301
+        },
+        {
+          "name": "Matsu",
+          "skin": "MatsuDiscovery",
+          "x": 87,
+          "y": -31.73684210526315,
+          "scale": 61.91950464396285
+        },
+        {
+          "name": "BittenBun",
+          "skin": "BittenBunDiscovery",
+          "x": 59,
+          "y": 8.011764705882353,
+          "scale": 8.235294117647058
+        },
+        {
+          "name": "EmptyTray",
+          "skin": "EmptyTrayDiscovery",
+          "x": 0.5,
+          "y": -145,
+          "scale": 52.63157894736842
+        }
+      ]
+    }
+  ],
+  "encoding": {
+    "webp": "960x720, quality 85",
+    "gif": "400x300, 1600ms/frame, 64 colors, no dithering, loop"
+  },
+  "sourceFiles": {
+    "app-release.json": "d9f83f022f018f4937c3cb3cb3da44196b616c7b8eace514fc93e2c38f97372f",
+    "stories/manju-kowai/dsl4-artifacts.lock.json": "928b1204ddf5f5858c15e0577703453899e3d53a3ef993beafa5d7911e474eb3",
+    "stories/manju-kowai/source/assets/01-gathering.jpg": "d20f5324b4cd7ab74e8c3c11e180a0b4f9e6128823665b013a0a514c6524431b",
+    "stories/manju-kowai/source/assets/02-frights.jpg": "8b99577836765f0b5f088e1c38c2717c08c6e7e00a903f4043e9d4ab8f439636",
+    "stories/manju-kowai/source/assets/03-confession.jpg": "9d2f5c5fcd311d073ee5eeffb8f040da5df5f570e444d5d1be7e7dc06e778c25",
+    "stories/manju-kowai/source/assets/04-prank.jpg": "28440860dd5e0aabfcd05c28afa7d03e8ed50c606a070b30f40284b6fbd1b9e7",
+    "stories/manju-kowai/source/assets/05-discovery.jpg": "0b99e0140842d5b17b5832938ab47cc5761200a0c7effa20e430ae2276d2a05d",
+    "stories/manju-kowai/source/assets/06-tea.jpg": "f3bda9acc38454296db5bc0b6607c04b64aab39ceed521a1ee56a670433a2a9a",
+    "stories/manju-kowai/source/assets/caption.svg": "4b6ef2b04c988afbdb05751779cc37d83cc584145a97e2ffb47df2f8b69048b0",
+    "stories/manju-kowai/source/assets/cover.jpg": "63e358434865e695fad38ca07cabb03fecf7c5f7bef88624ebee733e50c4519b",
+    "stories/manju-kowai/source/assets/dialogue/next-a.svg": "7cbeacd1a0ed3fd9d95e46afd1a7fb7fa47ebadd02095ecdcfd13b9b86bd4f4a",
+    "stories/manju-kowai/source/assets/dialogue/next-b.svg": "826b0cf1aa3d07eac2aed52f9a1f748c5471a2b2554b3a94f8dbf3f94346178b",
+    "stories/manju-kowai/source/assets/imagination/gradient.jpg": "4f8ea5715a41866bcec29fa70b40d8f8a730cede9f3ee8bde2c8749fe9007d18",
+    "stories/manju-kowai/source/assets/imagination/raijin-1.png": "b0e619c46fa038696cd1076c116e99367e100f48b88e689101ceb89f37f4deae",
+    "stories/manju-kowai/source/assets/imagination/raijin-2.png": "b6162f022bb01ff7fcf9c84c91fd7ddc4a7931245b277d4418aab3aa664e400f",
+    "stories/manju-kowai/source/assets/imagination/raijin-3.png": "b1dd30b8c3874e28e45b990a9bab0394a03aeda4a4b6bfbb73f27a0d75694695",
+    "stories/manju-kowai/source/assets/imagination/snake-1.png": "94b30544a767c61399568d1f84dfc4ea731ff235b441e70029f3064afd5ba96e",
+    "stories/manju-kowai/source/assets/imagination/snake-2.png": "1bade58d684d474188071c561ce3f80422a4d5128f8a814b7afbf5eafe2c344f",
+    "stories/manju-kowai/source/assets/imagination/snake-3.png": "4c55254e32190a38336d222bb41adc927cbe07f43ec741d669e0486598e67506",
+    "stories/manju-kowai/source/assets/imagination/spider-1.png": "d8f455914dc78b07b8671536204c66453eeba37940e4e470532776bbf5a7b6fb",
+    "stories/manju-kowai/source/assets/imagination/spider-2.png": "9a72009878c18158bb06ff296c313a73bff37021f335324e78ca9b4af920df53",
+    "stories/manju-kowai/source/assets/imagination/spider-3.png": "ace0b3e16dbb9435b254109dfde1393e10315f1d2bc83ed0a48b72fac4b74c77",
+    "stories/manju-kowai/source/assets/layers/01-gathering/background.jpg": "b51465468a3e897dc5945eca2c38a4da09fb7899a499f4e6789fa93e484b3906",
+    "stories/manju-kowai/source/assets/layers/01-gathering/hachi.png": "f447afa07204998fc26e6bdfd921d9adde5a3abfd27c373faa57beb3a6c2ab17",
+    "stories/manju-kowai/source/assets/layers/01-gathering/kichi.png": "9945ff5f7f8212429745961f75e1f6b63c76d04977d3915120b627f6752ec912",
+    "stories/manju-kowai/source/assets/layers/01-gathering/kuma.png": "c0205138d1a72ef0287ac65d6c7aa83d9958de44bb7465ba3deb0debddc4eb7a",
+    "stories/manju-kowai/source/assets/layers/01-gathering/matsu.png": "ffc30e7265c3acef6871fb79d9d5ccaf499b126164e0e65fb084f7f287f57653",
+    "stories/manju-kowai/source/assets/layers/02-frights/background.jpg": "7dbcb00a307c61a14728ae8ddba667d9601a41183429d8c848061568e4c58463",
+    "stories/manju-kowai/source/assets/layers/02-frights/hachi.png": "10372fcd4e9a941d4d7c07e53c81c3f3427a8a3335e0b846c447a58e1410dae7",
+    "stories/manju-kowai/source/assets/layers/02-frights/kichi.png": "b0a8495d5471e639a8a3a7cdd7d665d7ff17334578fc9f0423c36d65c5f533fe",
+    "stories/manju-kowai/source/assets/layers/02-frights/kuma.png": "a416d02c167bcc2ee1d58fd80424e7e080e1a094796bb8f692fb22b27a90771f",
+    "stories/manju-kowai/source/assets/layers/02-frights/matsu.png": "3162be9c2794424ad3065057e915dbc64dc6fe7b7748c1853cdb571949f515a7",
+    "stories/manju-kowai/source/assets/layers/02-frights/wall-shadows.png": "f0a68c9c2cb63768bf311a99aace54ef6c5a6ac9cf2419933c24ba08a0708d51",
+    "stories/manju-kowai/source/assets/layers/03-confession/background.jpg": "2762f1e419801efcfaa6264d20c716de701fc0f3201b7d21b6c2efa2a446c85a",
+    "stories/manju-kowai/source/assets/layers/03-confession/hachi.png": "45f889b4579ed2f62282b341f89f20eb58084eae6ecb4c3ddf453d86c3a0eb1a",
+    "stories/manju-kowai/source/assets/layers/03-confession/kichi.png": "af08d6d64136583728a998a76281b19de72efdade92ff4c80bb05f8a07539171",
+    "stories/manju-kowai/source/assets/layers/03-confession/kuma.png": "942a63f885e971c914d8c7160f8d8acd4f9057c1b8f161a2b3a255a17317d078",
+    "stories/manju-kowai/source/assets/layers/03-confession/matsu.png": "b7849ec88e4072f15bf6fd100a62e1ff9be90a8556ba91d583f0677f7dcaeddb",
+    "stories/manju-kowai/source/assets/layers/03-confession/wall-shadows-initial.png": "fbf42d2ba44fd1d489fa93960bc5cbd1626cb307a1c985af735306df4a707d88",
+    "stories/manju-kowai/source/assets/layers/03-confession/wall-shadows.png": "19a8f5c265fb237099918079ff13ae96908a65656bed17a067768c56bdfaf5c7",
+    "stories/manju-kowai/source/assets/layers/04-prank/background.jpg": "c8edc1f32dbc47dd8c82eac643a18e031cbf536478ba63569bd810d199d74fa9",
+    "stories/manju-kowai/source/assets/layers/04-prank/hachi.png": "336dd2d423f10fe6b37587c7ed081869228d69a793c3dfa382d01e34610e742f",
+    "stories/manju-kowai/source/assets/layers/04-prank/kichi.png": "ce7d532c95a779d1a47539d3021d3488ab84945e44c195767b68083ea7b31658",
+    "stories/manju-kowai/source/assets/layers/04-prank/kuma.png": "686d75c7576a8ef6a12b4f42f4c4fccb9c1c895735384cb6aa71ff7806ce0c5a",
+    "stories/manju-kowai/source/assets/layers/04-prank/matsu.png": "15adf9c281bb0ddf553527426c8a40c13e7e2ce09b84929b2e9d880d5b49a482",
+    "stories/manju-kowai/source/assets/layers/04-prank/wall-shadows.png": "fe1e9d796e17bc802ea50e42c23fffbf070ce8f0055513440207edd4f3609715",
+    "stories/manju-kowai/source/assets/layers/05-discovery/background.jpg": "9d4b87125a4e3c1e121eb1b09ccb6193796017fb83328f7f62d18915157179b7",
+    "stories/manju-kowai/source/assets/layers/05-discovery/hachi.png": "b5184b0d42051af345448f7e741b13adc20f3b77a9ab8d576edadfcb81746778",
+    "stories/manju-kowai/source/assets/layers/05-discovery/kichi.png": "c65e19c6f81ecc7e7706acbd3bb0ed69b45d42bbb7f59a413206b6eb33ad5836",
+    "stories/manju-kowai/source/assets/layers/05-discovery/kuma.png": "6334c9ebe8cf0157fd053c678c257d5b679ba46bd802122df3dd5f28ef149148",
+    "stories/manju-kowai/source/assets/layers/05-discovery/matsu.png": "0ae842dca736e836de60fa787fe727132c060025827309f5aca2ce0ea9adeb4d",
+    "stories/manju-kowai/source/assets/layers/05-discovery/wall-shadows.png": "66cc12256d5e4615c21340e2b178d33076a2e90e7715453464227e56c038a630",
+    "stories/manju-kowai/source/assets/layers/06-tea/background.jpg": "8b749c7694e0fc564bd93667ff9d1f6d5b91ce6dce0daa792968c61c9ecac463",
+    "stories/manju-kowai/source/assets/layers/06-tea/hachi.png": "66952ac3c06339dafb141f9a224d8a0aaff7c2e508c42fb3c55718ab70669ca9",
+    "stories/manju-kowai/source/assets/layers/06-tea/kichi.png": "aaa4b38e191c339babc6f848e1de996b7f9d9661372759f5cf347efed00c843d",
+    "stories/manju-kowai/source/assets/layers/06-tea/kuma.png": "aec3619ff4fd5b301feab5e102bf30fb65dd2aff92f121c68b82b4d7c6120031",
+    "stories/manju-kowai/source/assets/layers/06-tea/matsu.png": "fe8aa5ccc7b265cbcf276d7734aaed4a487d8a67f47f51e13d69c13ef2d49f9f",
+    "stories/manju-kowai/source/assets/layers/06-tea/wall-shadows.png": "214726d371f4b7210218ace38c90dc07ffcc2778d6e1ef4069faffbbe5a1a580",
+    "stories/manju-kowai/source/assets/props/andon.png": "7a179d089c247867640ea8e3f2b22c2f62dab35979ac4d6c1f02b6a7465721a2",
+    "stories/manju-kowai/source/assets/props/bitten-bun.png": "1086ebf09d93f886a239dd35e2e6d8bc52659fb00fdcb36c0d0fde2090c38154",
+    "stories/manju-kowai/source/assets/props/empty-tray.png": "9a27b5ce8c324d0c73969d388b3479a22b261774e3396b93a5b2d5134e878000",
+    "stories/manju-kowai/source/assets/props/folded-quilt.png": "be05bf2d56316e20482ea3960f044a269f3291ab77d6ca450ed6a7153c849fc1",
+    "stories/manju-kowai/source/assets/props/pillow.png": "802749dc2e1d96c89b2963103ca207b422b707350f2c04bf7b366cb29bccd36c",
+    "stories/manju-kowai/source/assets/props/quilt.png": "cb6ada2db7710a7fc2def53949bb2b62fb91a1a366f1fa3ac88a8bbdfbf9ff20",
+    "stories/manju-kowai/source/assets/props/sandal.png": "a8584c10ba2027ffe4595a0b253586db9a77a6a7aa4f9948015e72bd5ad2b6a3",
+    "stories/manju-kowai/source/assets/props/tea.png": "86891ed4a18d1a2f7df76e234aac222e0673975722de8708609b2340e7831110",
+    "stories/manju-kowai/source/assets/props/tray-with-buns.png": "5a1129ece4da40184333e1caa23d5919b6b393d157171d42d70e3ef4d83594b1",
+    "stories/manju-kowai/source/assets/props/wooden-door.png": "cba09fb0854d35cb584d534df63c295989171df54109be7949b955ab40d3df16",
+    "stories/manju-kowai/source/assets/subtitles/blackout.png": "8fc16d485f501291a1b259f14f22f0a8d4459e4c6acfe5df414de22bf137b9db",
+    "stories/manju-kowai/source/assets/subtitles/bottom-01-gathering.jpg": "57d6eec6cd9cc80654edabc2d35dc49df5866090799948acd18b478a53dd4fea",
+    "stories/manju-kowai/source/assets/subtitles/bottom-02-frights.jpg": "df1bb1c21760819c3d0ecf66c10f13b9b0a15431e07ee4daa69a49a36a696eac",
+    "stories/manju-kowai/source/assets/subtitles/bottom-03-confession.jpg": "7d1e69249f2ee8093da4c2b4d9757473386310e0c1e4160f6c8f33700a3969d4",
+    "stories/manju-kowai/source/assets/subtitles/bottom-04-prank.jpg": "7df3dfb7947929e62d874580cdfa507fb38741652b4cf683571017c654c2cd63",
+    "stories/manju-kowai/source/assets/subtitles/bottom-05-discovery.jpg": "1bc1ff79457d9c5b7943b37dd871b41083f6ddb5428ddf6d36f8fd8980e5d30e",
+    "stories/manju-kowai/source/assets/subtitles/bottom-06-tea.jpg": "2e7a6906791607c97d8a55f622db0ee31c70bc49eb7c33d263e929035149bbe5",
+    "stories/manju-kowai/source/assets/subtitles/bottom-crossfade-04-prank.jpg": "c5bbbb3e1a94b86a869f6fee73b08af9b7e45990bf1d6ca9dbb9d2b62393fec1",
+    "stories/manju-kowai/source/assets/subtitles/crossfade-04-prank.jpg": "51cf8f10cda452fd0ddb5a234326eb15c6faa27839f507f59f8ad5f1cfa9291c",
+    "stories/manju-kowai/source/assets/subtitles/intertitle.jpg": "215d6a08fe4241509838e2ad6c4f250d5b53a7ac147e5d82e39037dff766afbf",
+    "stories/manju-kowai/source/assets/subtitles/left-01-gathering.jpg": "5a7818e3c651424b91fa9ac19a2d9f897c75fa0ebe8aa784d5b0dd547840073f",
+    "stories/manju-kowai/source/assets/subtitles/left-02-frights.jpg": "44e49a7f028fec49c131a0591f13a69e544a927c283381e4e463f2c29270ce53",
+    "stories/manju-kowai/source/assets/subtitles/left-03-confession.jpg": "6a6cb42f37b9fb87506e23fabf2a218d2788f0bc02a8edbf64e7c5d7d4d8b025",
+    "stories/manju-kowai/source/assets/subtitles/left-04-prank.jpg": "3d1ab8d50878a2fe389cd4c7863df7990c8e8b1db4f5da418b449e5cf9615fa8",
+    "stories/manju-kowai/source/assets/subtitles/left-05-discovery.jpg": "a2835f79853315434ee3213ca5ba430b1909bab2a1e07f6741c1b19d8fc41255",
+    "stories/manju-kowai/source/assets/subtitles/left-06-tea.jpg": "e9bb8764afa83b73dc5c31b595de358f68057e27406304f1393356d65603107b",
+    "stories/manju-kowai/source/assets/subtitles/left-crossfade-04-prank.jpg": "cf030b844a15bc4dc4b1e13ceabd992b2a0fd6933a1c6517825286fa31159af3",
+    "stories/manju-kowai/source/assets/subtitles/line-1-2.png": "360cfe3a000a795778dfc063fba8d0d6cc0a941dd7e5012680d75acd0de90561",
+    "stories/manju-kowai/source/assets/subtitles/line-1-3.png": "8b4ba6ea1efc05a4e1934d62eb18fcb174051bff597172fba18b667d86ea8e2a",
+    "stories/manju-kowai/source/assets/subtitles/line-1-4.png": "0b6921cc9090aa9860f9e19326c6b068eb46e68ff6a32aa3b5b6416bf8c4febe",
+    "stories/manju-kowai/source/assets/subtitles/line-1-5.png": "638ef23e3b5fe6ded18be2f5361f377f1fc1cb9a7e714cb3bf1a0df9a7c4adad",
+    "stories/manju-kowai/source/assets/subtitles/line-2-2.png": "b3cf9f649e29cb5032cda3ca445351ccc26c88060383f65fffd2eb0a8008c6f9",
+    "stories/manju-kowai/source/assets/subtitles/line-2-3.png": "9b7df4791b442da70c7e68b6ed48fb7f4d1e1c51437305ca381178d6c881b7c7",
+    "stories/manju-kowai/source/assets/subtitles/line-2-4.png": "e177de9c8b3ce15745aed1c0769506954317b8977beb22ab3a2868df39e9a2c9",
+    "stories/manju-kowai/source/assets/subtitles/line-2-5.png": "d4a1a1a6e1d5c6bcfbe21c8eaa4d42f0caa8b0c3aaf6ba34af1bbb36e020d2c7",
+    "stories/manju-kowai/source/assets/subtitles/line-2-6.png": "65d0820a019d471b6e4e6f57c12c4f3730ad258131dd3e78cfbb3842e37564fe",
+    "stories/manju-kowai/source/assets/subtitles/line-3-2.png": "a64d58853f3ae8aef6f72728c7805e8e9bcc822d6f0fe477a8b5050d4dd1130f",
+    "stories/manju-kowai/source/assets/subtitles/line-3-3.png": "2425e9a9e269646516e4ab24108f0382a34078f1f501173a6e2c39eecac8c0df",
+    "stories/manju-kowai/source/assets/subtitles/line-3-4.png": "31e37bddb5233acdb6aaab78d69e4d25439e5af9bcb687005789250c04b56c2c",
+    "stories/manju-kowai/source/assets/subtitles/line-3-5.png": "fef4017fcb5ab85979507e47b3477bd5b6d2fb7f4b21b9403b6e22c30a257b18",
+    "stories/manju-kowai/source/assets/subtitles/line-3-6.png": "3e07ce0a384664e94f85279f5a5245ed81ef871308f0b9bd36b221cfa51ea09b",
+    "stories/manju-kowai/source/assets/subtitles/line-3-7.png": "e9486dbee0c0084b78b06e2a5d7f5fa0d3edc843067fbc52f885c232ad27088e",
+    "stories/manju-kowai/source/assets/subtitles/line-4-2.png": "9f3ca37f99fbc8dc32bfb346428af70ce193dffa77e870e75dbc12c2357fe8ab",
+    "stories/manju-kowai/source/assets/subtitles/line-4-3.png": "ef2ba2e776205091d7e11dd4a996f1dcf5242d6d7ba626dbb0632de8bc473e16",
+    "stories/manju-kowai/source/assets/subtitles/line-4-4.png": "dd7952f308b4d03d378e2e1c5fa0cf2965a83437b6fe90c24bcca93d5e6b589e",
+    "stories/manju-kowai/source/assets/subtitles/line-4-5.png": "0146593b788c05c34190efaddac37220f1f5364c71374858d8691ae2d109c574",
+    "stories/manju-kowai/source/assets/subtitles/line-5-2.png": "27ddf6dfeb5745783c38684c0a89b78c0a54a338eb410176962c303095e3ecb9",
+    "stories/manju-kowai/source/assets/subtitles/line-5-3.png": "7c21823b6e72446ac841d51b2ed951e251f313646cefb39b3f12ee6c28966e51",
+    "stories/manju-kowai/source/assets/subtitles/line-5-4.png": "31d12cedbf6a391d83c793a7717f0ed184b2339eb3f3fe092516db8c29edc798",
+    "stories/manju-kowai/source/assets/subtitles/line-5-5.png": "bc2d7e2125c8340b9b4035af63849f0f0557a2fdcef0a5010c639963fe82c682",
+    "stories/manju-kowai/source/assets/subtitles/line-5-6.png": "b25c8bfa94b1b0a48d966f8547f8a2cef61d1d8111353117109e490de131108a",
+    "stories/manju-kowai/source/assets/subtitles/line-6-2.png": "0f925a85f4bc8dee594dab2c4bd577cb2d9c6212f8a8d8667ed8b3013aa4b5dd",
+    "stories/manju-kowai/source/assets/subtitles/line-6-3.png": "4b96a6eff8101e930e418d3e9ec0a64bfb29bd7ceca561d8e2039acd5708fb00",
+    "stories/manju-kowai/source/assets/subtitles/line-6-4.png": "9150925e9e28ddc1a91b1ac66ab0672e1767eb889e872dd3365afa7e34711d0b",
+    "stories/manju-kowai/source/assets/subtitles/line-6-5.png": "6bf20baf798335c24b2e521a190b2c88009ca7f58ceebfb2d8ec691729b3b1bd",
+    "stories/manju-kowai/source/assets/subtitles/mode-bottom.png": "e3543c44a0c9507efb5ee4ed6be1fdbcf2bcdae503906e37f2c1166f64561117",
+    "stories/manju-kowai/source/assets/subtitles/mode-bubble.png": "f62a553e52afbf791993a4466bad9fbfc51db35ee0bd24fa10f1906ea8693023",
+    "stories/manju-kowai/source/assets/subtitles/mode-hidden.png": "a33d29158aa80a1a044aa29601a97a35def0e0ac9bc427513fd06a2b7f2b69e5",
+    "stories/manju-kowai/source/assets/subtitles/mode-intertitle.png": "7ff0a563a98d749d6c28a61b85430924d567be79810a548497f1b2c47c238b27",
+    "stories/manju-kowai/source/assets/subtitles/mode-left.png": "a52745113dfee7b78449d2a861c38023606383dab28eadd07d960c1b01055710",
+    "stories/manju-kowai/source/assets/subtitles/settings.jpg": "5ec665ca005b16e87443268b1b8025f7db095d8e0a2eb530d91d3b5475fa1668",
+    "stories/manju-kowai/source/assets/subtitles/whiteout.png": "d23d28b13a88b7c3dab8164f7009f785db8919d65ab4d914a1e6ce95d7cb949f",
+    "stories/manju-kowai/source/common-effects.k4.yml": "4feb754cff5212ca5725c87847b4c95d9c20113fe556fef95154a89ad00fae5c",
+    "stories/manju-kowai/source/manju-kowai.k4.yml": "482039720e24fb4231c2a5087b62ffe8f0e2c507c392c6aa65ae3a27e24ced97",
+    "stories/manju-kowai/source/scene-confession.k4.yml": "d4f0ba0f41b718f657988f543f68af50395bdd6644de91aa7b8d98d3613f83fb",
+    "stories/manju-kowai/source/scene-discovery.k4.yml": "be83f24b875c2349e3314b5b01c8ee2c137007cf0d57df793752e050147afad7",
+    "stories/manju-kowai/source/scene-frights.k4.yml": "7f3309a19b7a015e15364b636a808dd712289e620c9fca98708cdbb200e48258",
+    "stories/manju-kowai/source/scene-gathering.k4.yml": "6ac9a43ffb0c184418a6432cceeaf03cc8c2d2067b200533cd9b0ae181289358",
+    "stories/manju-kowai/source/scene-opening.k4.yml": "6822b67e84393492edc47b11e153d5018af32910c8e8255cd86584b71831d667",
+    "stories/manju-kowai/source/scene-prank.k4.yml": "77d03dcc229ea4a1c7571f0fa2c7a7e8e9df8b750759ace020c3f98a302f345e",
+    "stories/manju-kowai/source/scene-settings.k4.yml": "4eb4e27ef1d32735b3de2ef0ab899a2381be9ce24502f96d031514e0673216b9",
+    "stories/manju-kowai/source/scene-tea.k4.yml": "c53e3e857aeeae3810fd489d74adbcb618b73c16e59cf4d878559d813ca71f00"
+  },
+  "files": {
+    "card-scenes.gif": "7336153b8f065f5b2d65e05ae14ad431e0f3e9c3c4fe31d2f0366285e6576393",
+    "card-scenes/01.webp": "0d7703e1c72bfe70a83f5ec220e88507177d852564e7789dce2d88dd864bd88e",
+    "card-scenes/02.webp": "7288d084d19b52773b406c651e4b159ab19ca0c109b83726136038170d380824",
+    "card-scenes/03.webp": "b94547c0dc56a2f31764e2db7b730f2581bbd996c5790ca49b09b12f8bf644d0",
+    "card-scenes/04.webp": "72ad2ed32f1ee8ce9d3e0a9850fbc02ea999807000d4962f902cef051b9f4658"
+  }
+}
