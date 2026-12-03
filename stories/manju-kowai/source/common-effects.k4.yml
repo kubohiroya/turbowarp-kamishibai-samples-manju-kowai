@@ -16,16 +16,14 @@ macros:
   showNarration:
     params:
       text: string
+      seconds: number
     actions:
-      - Caption.show:
-          skin: CaptionBlank
-          x: 0
-          y: 130
-          scale: 100
-      - Caption.setLayer: front
-      - Caption.setText:
+      - narration:
           text: { param: text }
-          style: narration
+          seconds: { param: seconds }
+          styles:
+            - NarrationAtTop
+          waitFor: advance
   finishCaption:
     params:
       seconds: number

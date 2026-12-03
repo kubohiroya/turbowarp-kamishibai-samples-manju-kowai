@@ -276,9 +276,6 @@ scenes:
                           macro: showNarration
                           args:
                             text: { ref: cue.text }
-                      - include:
-                          macro: finishCaption
-                          args:
                             seconds: { ref: cue.seconds }
                     else:
                       - include:
@@ -541,9 +538,6 @@ scenes:
                           macro: showNarration
                           args:
                             text: { ref: cue.text }
-                      - include:
-                          macro: finishCaption
-                          args:
                             seconds: { ref: cue.seconds }
                     else:
                       - include:
