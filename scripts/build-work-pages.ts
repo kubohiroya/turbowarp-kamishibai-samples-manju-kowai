@@ -4,6 +4,7 @@ import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
 import {retainPreviousPages} from './retain-pages.ts';
+import {readThumbnailGallery} from './thumbnail-gallery.ts';
 import {projectRoot} from './app-dependency.ts';
 
 import {buildManjuKowai} from 'turbowarp-kamishibai-samples-manju-kowai';
@@ -29,18 +30,21 @@ assert.equal(publish.edition, `editions/app-${publish.appVersion}-${identity}`);
 assert.equal(new URL(publish.publicUrl).pathname,
   `/turbowarp-kamishibai-samples-manju-kowai/${publish.edition}/stories/${publish.story}/`);
 
+const thumbnails = await readThumbnailGallery(projectRoot);
 const pages = path.join(projectRoot, 'dist/pages');
 const edition = path.join(pages, publish.edition);
 const story = path.join(edition, 'stories', publish.story);
 const encodedWorkUrl = encodeURIComponent(publish.publicUrl);
 const details = (await readFile(path.join(site, 'details.html'), 'utf8'))
   .replaceAll('{{edition}}', publish.edition)
+  .replaceAll('{{thumbnailPath}}', thumbnails.href)
   .replaceAll('{{storyPath}}', `${publish.edition}/stories/${publish.story}/`)
   .replaceAll('{{encodedWorkUrl}}', encodedWorkUrl)
   .replaceAll('{{appVersion}}', publish.appVersion);
 const storyHtml = (await readFile(path.join(site, 'story.html'), 'utf8'))
   .replaceAll('{{encodedWorkUrl}}', encodedWorkUrl);
 await rm(pages, {recursive: true, force: true});
+await thumbnails.publish(pages);
 await buildManjuKowai(story);
 
 await Promise.all([
