@@ -60,14 +60,24 @@ export async function buildManjuKowai(
     ...formats.map(async ({project: key}) => {
       const project = lock[key];
       const sb3 = await readFile(path.join(storyDirectory, project.path));
+      const projectEntry = unzipSync(sb3)['project.json'];
+      assert(projectEntry, `${project.path} must contain project.json.`);
+      const scratch = JSON.parse(strFromU8(projectEntry)) as {
+        targets: {
+          isStage: boolean;
+          blocks: Record<string, {
+            opcode?: string;
+            next?: string | null;
+            inputs?: {MODEL_URL?: [number, [number, string]]};
+          }>;
+        }[];
+      };
+      const stage = scratch.targets.find(({isStage}) => isStage);
+      assert(stage, `${project.path} must have a Stage.`);
+      assert.equal(stage.blocks.manjuPoseOfferAction?.inputs?.MODEL_URL?.[1]?.[1],
+        provenance.poseParticipation.classifier.url,
+        `${project.path} must use the declared classifier when the camera is enabled.`);
       if (key === 'blocks') {
-        const projectEntry = unzipSync(sb3)['project.json'];
-        assert(projectEntry, 'The block SB3 must contain project.json.');
-        const scratch = JSON.parse(strFromU8(projectEntry)) as {
-          targets: {isStage: boolean; blocks: Record<string, {opcode?: string; next?: string | null}>}[];
-        };
-        const stage = scratch.targets.find(({isStage}) => isStage);
-        assert(stage, 'The block SB3 must have a Stage.');
         const blocks = Object.values(stage.blocks);
         const documents = blocks.filter((block) => block?.opcode?.endsWith('__embeddedYaml'));
         assert(documents.length > 0 && documents.every(({next}) => next),
@@ -110,6 +120,11 @@ export async function buildManjuKowai(
   archive['LICENSES.md'] = await readFile(path.join(storyDirectory, 'LICENSES.md'));
   archive['THIRD_PARTY_NOTICES.md'] = archive['pose/THIRD_PARTY_NOTICES.md']!;
   const pose = provenance.poseParticipation;
+  const classifierUrl = new URL(pose.classifier.url);
+  const classifierFilesUrl = new URL(
+    classifierUrl.pathname.replace(/^\/models\//u, '/tm-model/'),
+    'https://storage.googleapis.com',
+  );
   for (const format of formats) {
     const web = await buildPackagedWeb({
       inputSb3Path: path.join(outputDirectory, lock[format.project].path),
@@ -136,7 +151,7 @@ export async function buildManjuKowai(
         allowedOnlineDependencies: [
           {urlPrefix: new URL('./', pose.modelFiles[0]!.url).href, purpose: 'ポーズの骨格推定モデル'},
           {urlPrefix: pose.classifier.url, purpose: '学習済みポーズ分類モデル'},
-          {urlPrefix: 'https://storage.googleapis.com/tm-model/j-sxs6FA-/', purpose: '分類モデルファイルの公開先'},
+          {urlPrefix: classifierFilesUrl.href, purpose: '分類モデルファイルの公開先'},
         ],
         runtimeCapabilities: [{capability: 'camera', purpose: '任意のポーズ参加'}],
       },

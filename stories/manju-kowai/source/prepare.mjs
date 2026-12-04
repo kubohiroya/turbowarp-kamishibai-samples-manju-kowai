@@ -242,7 +242,7 @@ const assets = {
     delivery: 'remote',
     loading: 'lazy',
     retention: 'story',
-    source: {url: 'https://teachablemachine.withgoogle.com/models/j-sxs6FA-/'},
+    source: {url: 'https://teachablemachine.withgoogle.com/models/y92zZkyj2/'},
   },
   Intertitle: backdrop('assets/subtitles/intertitle.jpg'),
   Blackout: backdrop('assets/subtitles/blackout.png'),

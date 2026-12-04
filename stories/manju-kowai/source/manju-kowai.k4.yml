@@ -22,7 +22,7 @@ assets:
     loading: lazy
     retention: story
     source:
-      url: https://teachablemachine.withgoogle.com/models/j-sxs6FA-/
+      url: https://teachablemachine.withgoogle.com/models/y92zZkyj2/
   Intertitle:
     kind: backdrop
     file: assets/subtitles/intertitle.jpg

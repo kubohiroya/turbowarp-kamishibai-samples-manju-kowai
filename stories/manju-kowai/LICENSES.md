@@ -4,7 +4,7 @@
 
 作品SB3は公式の [TurboWarp紙芝居 App 4.0.69](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.69) を基に生成しています。ポーズ参加用拡張にはTensorFlow.js、PoseNet、Teachable Machine Poseが含まれます。著作権表示とApache License 2.0の全文は[第三者ライセンス](THIRD_PARTY_NOTICES.md)に記載しています。
 
-学習済みの分類モデルは[Teachable Machineの公開URL](https://teachablemachine.withgoogle.com/models/j-sxs6FA-/)から取得します。撮影素材、学習プロジェクト、公開モデルのファイルはこのリポジトリの配布物に含まれません。
+学習済みの分類モデルは[Teachable Machineの公開URL](https://teachablemachine.withgoogle.com/models/y92zZkyj2/)から取得します。撮影素材、学習プロジェクト、公開モデルのファイルはこのリポジトリの配布物に含まれません。
 
 ## 音楽
 
