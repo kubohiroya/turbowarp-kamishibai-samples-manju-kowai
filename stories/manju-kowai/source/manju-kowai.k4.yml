@@ -22,7 +22,7 @@ assets:
     loading: lazy
     retention: story
     source:
-      url: https://teachablemachine.withgoogle.com/models/y92zZkyj2/
+      url: https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai/releases/download/pose-y92zZkyj2-e0c839d010a4/
   Intertitle:
     kind: backdrop
     file: assets/subtitles/intertitle.jpg

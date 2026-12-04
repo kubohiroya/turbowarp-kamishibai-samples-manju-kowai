@@ -9,6 +9,7 @@ import {projectRoot} from '../../scripts/app-dependency.ts';
 import {arrangeSb3} from '../../scripts/arrange-sb3.ts';
 import {buildPackagedWeb} from '../../scripts/build-packaged-web.ts';
 import {fetchSb3Assets} from '../../scripts/sb3-assets.ts';
+import {classifierBrowserFiles, currentClassifier} from './source/pose/classifier-release.mjs';
 export {default as manjuMusicCredit} from './source/music-credit.json' with {type: 'json'};
 
 const storyDirectory = fileURLToPath(new URL('.', import.meta.url));
@@ -35,10 +36,16 @@ export async function buildManjuKowai(
   const provenance = JSON.parse(await readFile(path.join(sourceDirectory, 'build-provenance.json'), 'utf8')) as {
     app: {version: string; commit: string};
     outputs: Artifact[];
-    poseParticipation: {modelFiles: {url: string}[]; classifier: {url: string}};
+    poseParticipation: {modelFiles: {url: string}[]; classifier: {url: string; browserUrl: string; verifiedFiles: {name: string; sha256: string; size: number; url: string}[]}};
   };
   assert.equal(lock.runtime.version, provenance.app.version);
   assert.equal(lock.runtime.commit, provenance.app.commit);
+  const classifier = provenance.poseParticipation.classifier;
+  assert.equal(classifier.url, currentClassifier.releaseUrl);
+  assert.equal(classifier.browserUrl, currentClassifier.browserUrl);
+  assert.deepEqual(classifier.verifiedFiles, currentClassifier.files.map(({path, sha256, size}) => ({
+    name: path, url: new URL(path, currentClassifier.releaseUrl).href, sha256, size,
+  })));
   const formats = [
     {project: 'output', web: 'web', outputDirectory: 'web-4.0'},
     {project: 'blocks', web: 'blocksWeb', outputDirectory: 'web-blocks-4.0'},
@@ -68,15 +75,17 @@ export async function buildManjuKowai(
           blocks: Record<string, {
             opcode?: string;
             next?: string | null;
-            inputs?: {MODEL_URL?: [number, [number, string]]};
+            inputs?: {MODEL_URL?: [number, [number, string]]; MODEL_FILES?: [number, [number, string]]};
           }>;
         }[];
       };
       const stage = scratch.targets.find(({isStage}) => isStage);
       assert(stage, `${project.path} must have a Stage.`);
-      assert.equal(stage.blocks.manjuPoseOfferAction?.inputs?.MODEL_URL?.[1]?.[1],
-        provenance.poseParticipation.classifier.url,
+      const offer = stage.blocks.manjuPoseOfferAction?.inputs;
+      assert.equal(offer?.MODEL_URL?.[1]?.[1], classifier.url,
         `${project.path} must use the declared classifier when the camera is enabled.`);
+      assert.equal(offer?.MODEL_FILES?.[1]?.[1], JSON.stringify(classifierBrowserFiles(currentClassifier)),
+        `${project.path} must pin the classifier files used in the browser.`);
       if (key === 'blocks') {
         const blocks = Object.values(stage.blocks);
         const documents = blocks.filter((block) => block?.opcode?.endsWith('__embeddedYaml'));
@@ -120,11 +129,6 @@ export async function buildManjuKowai(
   archive['LICENSES.md'] = await readFile(path.join(storyDirectory, 'LICENSES.md'));
   archive['THIRD_PARTY_NOTICES.md'] = archive['pose/THIRD_PARTY_NOTICES.md']!;
   const pose = provenance.poseParticipation;
-  const classifierUrl = new URL(pose.classifier.url);
-  const classifierFilesUrl = new URL(
-    classifierUrl.pathname.replace(/^\/models\//u, '/tm-model/'),
-    'https://storage.googleapis.com',
-  );
   for (const format of formats) {
     const web = await buildPackagedWeb({
       inputSb3Path: path.join(outputDirectory, lock[format.project].path),
@@ -150,8 +154,8 @@ export async function buildManjuKowai(
         },
         allowedOnlineDependencies: [
           {urlPrefix: new URL('./', pose.modelFiles[0]!.url).href, purpose: 'ポーズの骨格推定モデル'},
-          {urlPrefix: pose.classifier.url, purpose: '学習済みポーズ分類モデル'},
-          {urlPrefix: classifierFilesUrl.href, purpose: '分類モデルファイルの公開先'},
+          {urlPrefix: classifier.url, purpose: '学習済みポーズ分類モデルの版付きRelease'},
+          {urlPrefix: classifier.browserUrl, purpose: 'SHA-256固定の分類モデルのブラウザー用配布先'},
         ],
         runtimeCapabilities: [{capability: 'camera', purpose: '任意のポーズ参加'}],
       },

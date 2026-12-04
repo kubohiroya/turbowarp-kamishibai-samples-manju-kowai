@@ -12,35 +12,38 @@ const poseTimeoutMs = 45_000;
 
 async function fetchModelAsset(asset, signal) {
   const response = await fetch(asset.url, {signal, credentials: 'omit'});
-  if (!response.ok) throw new Error(`Could not fetch PoseNet asset: ${asset.path}`);
+  if (!response.ok) throw new Error(`Could not fetch pose model file: ${asset.path}`);
   const data = await response.arrayBuffer();
-  if (data.byteLength !== asset.size) throw new Error(`Unexpected PoseNet asset size: ${asset.path}`);
+  if (data.byteLength !== asset.size) throw new Error(`Unexpected pose model file size: ${asset.path}`);
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
   const sha256 = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
-  if (sha256 !== asset.sha256) throw new Error(`PoseNet asset checksum mismatch: ${asset.path}`);
+  if (sha256 !== asset.sha256) throw new Error(`Pose model checksum mismatch: ${asset.path}`);
   return [asset.path, data];
 }
 
-async function loadPoseNet(signal) {
-  const files = new Map(await Promise.all(modelAssets.map(asset => fetchModelAsset(asset, signal))));
-  const graph = JSON.parse(new TextDecoder().decode(files.get('model-stride16.json')));
-  const parts = graph.weightsManifest.flatMap(group => group.paths.map(name => new Uint8Array(files.get(name))));
-  await tf.ready();
-  if (signal.aborted) throw signal.reason;
+function modelArtifacts(descriptor, files) {
+  const {modelTopology, weightsManifest, format, generatedBy, convertedBy} = descriptor;
+  const parts = weightsManifest.flatMap(group => group.paths.map(name => {
+    const data = files.get(name.replace(/^\.\//u, ''));
+    if (!data) throw new Error(`Missing verified model weights: ${name}`);
+    return new Uint8Array(data);
+  }));
   const packed = new Uint8Array(parts.reduce((sum, part) => sum + part.byteLength, 0));
   let offset = 0;
   for (const part of parts) {
     packed.set(part, offset);
     offset += part.byteLength;
   }
-  const model = await tf.loadGraphModel({load: async () => ({
-    modelTopology: graph.modelTopology,
-    weightSpecs: graph.weightsManifest.flatMap(group => group.weights),
-    weightData: packed.buffer,
-    format: graph.format,
-    generatedBy: graph.generatedBy,
-    convertedBy: graph.convertedBy,
-  })});
+  return {modelTopology, weightSpecs: weightsManifest.flatMap(group => group.weights),
+    weightData: packed.buffer, format, generatedBy, convertedBy};
+}
+
+async function loadPoseNet(signal) {
+  const files = new Map(await Promise.all(modelAssets.map(asset => fetchModelAsset(asset, signal))));
+  const graph = JSON.parse(new TextDecoder().decode(files.get('model-stride16.json')));
+  await tf.ready();
+  if (signal.aborted) throw signal.reason;
+  const model = await tf.loadGraphModel({load: async () => modelArtifacts(graph, files)});
   if (signal.aborted) {
     model.dispose();
     throw signal.reason;
@@ -48,11 +51,11 @@ async function loadPoseNet(signal) {
   return new PoseNet(new MobileNet(model, 16), [size, size]);
 }
 
-async function loadClassifier({url, classes}, signal) {
-  const requestInit = {signal, credentials: 'omit'};
-  const response = await fetch(new URL('metadata.json', url), requestInit);
-  if (!response.ok) throw new Error('Could not fetch the trained pose labels.');
-  const metadata = await response.json();
+async function loadClassifier({assets, classes}, signal) {
+  const files = new Map(await Promise.all(assets.map(asset => fetchModelAsset(asset, signal))));
+  const text = new TextDecoder();
+  const metadata = JSON.parse(text.decode(files.get('metadata.json')));
+  const descriptor = JSON.parse(text.decode(files.get('model.json')));
   const settings = metadata.modelSettings?.posenet;
   if (settings?.architecture !== 'MobileNetV1' || settings.multiplier !== 0.75 ||
       settings.outputStride !== 16 || settings.inputResolution !== size) {
@@ -65,7 +68,7 @@ async function loadClassifier({url, classes}, signal) {
   const backbone = await loadPoseNet(signal);
   let classifier;
   try {
-    classifier = await tf.loadLayersModel(new URL('model.json', url).href, {requestInit});
+    classifier = await tf.loadLayersModel({load: async () => modelArtifacts(descriptor, files)});
     if (signal.aborted) throw signal.reason;
     if (classifier.outputs[0]?.shape.at(-1) !== classes.length) {
       throw new Error('The trained pose model output does not match its labels.');
@@ -486,8 +489,9 @@ class ManjuPose {
       id: 'manjupose',
       name: 'まんじゅうこわい ポーズ',
       blocks: [
-        {opcode: 'offer', blockType: BlockType.COMMAND, text: 'ポーズ参加の設定を表示 モデル [MODEL_URL] クラス [CLASSES]',
-          arguments: {MODEL_URL: {type: ArgumentType.STRING}, CLASSES: {type: ArgumentType.STRING}}},
+        {opcode: 'offer', blockType: BlockType.COMMAND, text: 'ポーズ参加の設定を表示 モデル [MODEL_URL] ファイル [MODEL_FILES] クラス [CLASSES]',
+          arguments: {MODEL_URL: {type: ArgumentType.STRING}, MODEL_FILES: {type: ArgumentType.STRING},
+            CLASSES: {type: ArgumentType.STRING}}},
         {opcode: 'hideOffer', blockType: BlockType.COMMAND, text: 'ポーズ参加の設定を閉じる'},
         {opcode: 'stop', blockType: BlockType.COMMAND, text: 'ポーズ参加を終了する'},
         {opcode: 'gate', blockType: BlockType.COMMAND, text: '[ACTOR] のポーズを待つ',
@@ -608,9 +612,9 @@ class ManjuPose {
     return this.model;
   }
 
-  offer({MODEL_URL, CLASSES}) {
+  offer({MODEL_FILES, CLASSES}) {
     this.resetPlayback();
-    this.classifier = {url: MODEL_URL, classes: JSON.parse(CLASSES)};
+    this.classifier = {assets: JSON.parse(MODEL_FILES), classes: JSON.parse(CLASSES)};
     const parent = this.mount();
     if (!parent) return;
     const wrapper = element('div', '', 'position:absolute;left:5%;bottom:5%;z-index:5;max-width:42%;font:600 clamp(11px,2.35vw,21px) system-ui,sans-serif;color:#fff1dd;');

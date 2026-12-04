@@ -1,0 +1,26 @@
+{
+  "current": "pose-y92zZkyj2-e0c839d010a4",
+  "releases": [
+    {
+      "tag": "pose-y92zZkyj2-e0c839d010a4",
+      "sourceUrl": "https://teachablemachine.withgoogle.com/models/y92zZkyj2/",
+      "files": [
+        {
+          "path": "metadata.json",
+          "size": 359,
+          "sha256": "3226e27b33a39e95e635a94a2add0444b16bf0c6638add609e24b862e12e85da"
+        },
+        {
+          "path": "model.json",
+          "size": 1535,
+          "sha256": "f0f810dcf1e19d95832116316363e3f06038732c68f93bb3db2bd797182a1bd9"
+        },
+        {
+          "path": "model.weights.bin",
+          "size": 5898000,
+          "sha256": "0632c8061fe087cd79ed604cd2931f5af47f00963f8ba51602da1ac9b984363e"
+        }
+      ]
+    }
+  ]
+}
