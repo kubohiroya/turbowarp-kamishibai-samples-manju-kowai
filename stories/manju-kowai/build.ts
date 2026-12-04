@@ -58,7 +58,7 @@ export async function buildManjuKowai(
 
   const publicSourceFiles = [
     'manju-kowai.k4.yml', 'common-effects.k4.yml',
-    'assets/dialogue/next-a.svg', 'assets/dialogue/next-b.svg',
+    'assets/dialogue/next-a.svg', 'assets/dialogue/next-b.svg', 'assets/narration-panel.svg',
   ];
   for await (const file of glob('scene-*.k4.yml', {cwd: sourceDirectory})) publicSourceFiles.push(file);
 
