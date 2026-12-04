@@ -45,6 +45,10 @@ assets:
     kind: costume
     target: Caption
     file: assets/caption.svg
+  NarrationPanel:
+    kind: costume
+    target: Caption
+    file: assets/narration-panel.svg
   VoiceBlank:
     kind: costume
     target: Voice
@@ -631,7 +635,7 @@ variables:
   poseClassOther: Other
 textStyles:
   narration:
-    background: "#251B17"
+    background: "#4A4A4A"
     color: "#FFF1D8"
     font: sans-serif
     size: 115

@@ -127,7 +127,11 @@ const commonEffects = {
   },
   showNarration: {
     params: {text: 'string', seconds: 'number'},
-    actions: [{narration: {text: param('text'), seconds: param('seconds'), styles: ['NarrationAtTop'], waitFor: 'advance'}}],
+    actions: [
+      show('Caption', 'NarrationPanel', 0, 128), bringToFront('Caption'),
+      {narration: {text: param('text'), seconds: param('seconds'), styles: ['NarrationAtTop'], waitFor: 'advance'}},
+      hide('Caption'),
+    ],
   },
   finishCaption: {
     params: {seconds: 'number'},
@@ -174,7 +178,7 @@ const commonEffects = {
 };
 
 const styles = {
-  narration: {background: '#251B17', color: '#FFF1D8', font: 'sans-serif', size: 115, align: 'center'},
+  narration: {background: '#4A4A4A', color: '#FFF1D8', font: 'sans-serif', size: 115, align: 'center'},
   dialogue: {background: '#251B17', color: '#FFFBF3', font: 'sans-serif', size: 115, align: 'center'},
   bubble: {color: '#251B17', font: 'sans-serif', size: 95, align: 'center'},
   intertitle: {background: '#00000000', color: '#FFF1D8', font: 'serif', size: 135, align: 'center'},
@@ -250,6 +254,7 @@ const assets = {
   FadeBlack: costume(overlayActor, 'assets/subtitles/blackout.png', 2),
   FadeWhite: costume(overlayActor, 'assets/subtitles/whiteout.png', 2),
   CaptionBlank: costume('Caption','assets/caption.svg'),
+  NarrationPanel: costume('Caption', 'assets/narration-panel.svg'),
   VoiceBlank: costume('Voice','assets/caption.svg'),
   DialogueNextA: {kind: 'image', file: 'assets/dialogue/next-a.svg'},
   DialogueNextB: {kind: 'image', file: 'assets/dialogue/next-b.svg'},

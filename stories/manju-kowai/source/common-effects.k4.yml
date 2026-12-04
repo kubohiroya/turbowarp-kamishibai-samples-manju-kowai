@@ -18,12 +18,19 @@ macros:
       text: string
       seconds: number
     actions:
+      - Caption.show:
+          skin: NarrationPanel
+          x: 0
+          y: 128
+          scale: 100
+      - Caption.setLayer: front
       - narration:
           text: { param: text }
           seconds: { param: seconds }
           styles:
             - NarrationAtTop
           waitFor: advance
+      - Caption.hide: {}
   finishCaption:
     params:
       seconds: number
