@@ -1,0 +1,110 @@
+# Generated from story-text.json by prepare.mjs.
+macros:
+  showBottomCaption:
+    params:
+      text: string
+      style: string
+    actions:
+      - Caption.show:
+          skin: CaptionBlank
+          x: 0
+          y: -146
+          scale: 100
+      - Caption.setText:
+          text: { param: text }
+          style: { param: style }
+  showNarration:
+    params:
+      text: string
+      seconds: number
+    actions:
+      - narration:
+          text: { param: text }
+          seconds: { param: seconds }
+          styles:
+            - NarrationAtTop
+          waitFor: advance
+  finishCaption:
+    params:
+      seconds: number
+    actions:
+      - wait: { param: seconds }
+      - Caption.hide: {}
+  showIntertitle:
+    params:
+      text: string
+      seconds: number
+    actions:
+      - stage: Intertitle
+      - Caption.show:
+          skin: CaptionBlank
+          x: 0
+          y: 0
+          scale: 100
+      - Caption.setText:
+          text: { param: text }
+          style: intertitle
+      - include:
+          macro: finishCaption
+          args:
+            seconds: { param: seconds }
+  speak:
+    params:
+      x: number
+      y: number
+      text: string
+      seconds: number
+      style: string
+    actions:
+      - Voice.show:
+          skin: VoiceBlank
+          x: { param: x }
+          y: { param: y }
+          scale: 100
+      - include:
+          macro: finishSpeech
+          args:
+            text: { param: text }
+            seconds: { param: seconds }
+            style: { param: style }
+  finishSpeech:
+    params:
+      text: string
+      seconds: number
+      style: string
+    actions:
+      - Voice.say:
+          text: { param: text }
+          seconds: { param: seconds }
+          styles:
+            - { param: style }
+          waitFor: advance
+      - Voice.hide: {}
+  swayWallShadow:
+    params:
+      x: number
+      y: number
+    actions:
+      - WallShadows.setTransparency: 0
+      - WallShadows.animate:
+          to:
+            x: { param: x }
+            y: { param: y }
+            transparency: 22
+          seconds: 3.2
+          easing: easeInOut
+          repeat: 20
+          alternate: true
+          background: true
+  showTransitionOverlay:
+    params:
+      skin: string
+      initialTransparency: number
+    actions:
+      - TransitionOverlay.setTransparency: { param: initialTransparency }
+      - TransitionOverlay.show:
+          skin: { param: skin }
+          x: 0
+          y: 0
+          scale: 100
+      - TransitionOverlay.setLayer: front
