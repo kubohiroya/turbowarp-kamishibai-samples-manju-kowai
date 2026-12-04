@@ -1,0 +1,29 @@
+{
+  "edition": "media/card-scenes-df195a6353c592a8",
+  "files": {
+    "manifest.json": {
+      "size": 23580,
+      "sha256": "df195a6353c592a8bda55fe4d03de0dfc73bb006ba51555d609f3f474a559c94"
+    },
+    "card-scenes.gif": {
+      "size": 188231,
+      "sha256": "7336153b8f065f5b2d65e05ae14ad431e0f3e9c3c4fe31d2f0366285e6576393"
+    },
+    "card-scenes/01.webp": {
+      "size": 176940,
+      "sha256": "0d7703e1c72bfe70a83f5ec220e88507177d852564e7789dce2d88dd864bd88e"
+    },
+    "card-scenes/02.webp": {
+      "size": 168116,
+      "sha256": "7288d084d19b52773b406c651e4b159ab19ca0c109b83726136038170d380824"
+    },
+    "card-scenes/03.webp": {
+      "size": 157486,
+      "sha256": "b94547c0dc56a2f31764e2db7b730f2581bbd996c5790ca49b09b12f8bf644d0"
+    },
+    "card-scenes/04.webp": {
+      "size": 145160,
+      "sha256": "72ad2ed32f1ee8ce9d3e0a9850fbc02ea999807000d4962f902cef051b9f4658"
+    }
+  }
+}
