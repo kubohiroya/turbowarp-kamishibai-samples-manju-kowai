@@ -7,22 +7,22 @@
   },
   "output": {
     "path": "manju-kowai-4.0.sb3",
-    "size": 29656235,
-    "sha256": "43a76fa8e26749fc94cf0f3faf394c5ebed27ed9558d92ebf9ae560b64cc2ab9"
+    "size": 29657040,
+    "sha256": "a189572732b3bc9c6ca5bfaef7a6aee69a119ae4fceb6c9553afcd3d03b28d81"
   },
   "web": {
     "path": "web-4.0/index.html",
-    "size": 45946431,
-    "sha256": "0b5a85b4568c6aa92083ab4797a7352f7fe08a6d1c5820941e62620235e12451"
+    "size": 45947931,
+    "sha256": "510afd4137e47161a0e9da500ef6749c3616f40782db3b60368dd7dd4e48e07f"
   },
   "blocks": {
     "path": "manju-kowai-blocks-4.0.sb3",
-    "size": 29881509,
-    "sha256": "ec793291835940be41ea332bf3b3ec97734900ed2422e92ef5787825c4abde81"
+    "size": 29882416,
+    "sha256": "718726f879b4017dd0638a4f103014eac858e40e79e4b833470b652c1c819890"
   },
   "blocksWeb": {
     "path": "web-blocks-4.0/index.html",
-    "size": 46928236,
-    "sha256": "11c8330a23b3261ae521c9a2c54f0fa3b921fddafce9df0c08295aec0f666207"
+    "size": 46929416,
+    "sha256": "42e375cf210044eead2e6fd4bb065ea6aee365d2810a6a50f8c0a029f24bfbf0"
   }
 }

@@ -5,6 +5,8 @@ import path from 'node:path';
 
 import {retainPreviousPages} from './retain-pages.ts';
 import {readThumbnailGallery} from './thumbnail-gallery.ts';
+import {publishPoseModels} from './publish-pose-models.ts';
+import {currentClassifier} from '../stories/manju-kowai/source/pose/classifier-release.mjs';
 import {projectRoot} from './app-dependency.ts';
 
 import {buildManjuKowai} from 'turbowarp-kamishibai-samples-manju-kowai';
@@ -40,12 +42,13 @@ const details = (await readFile(path.join(site, 'details.html'), 'utf8'))
   .replaceAll('{{thumbnailPath}}', thumbnails.href)
   .replaceAll('{{storyPath}}', `${publish.edition}/stories/${publish.story}/`)
   .replaceAll('{{encodedWorkUrl}}', encodedWorkUrl)
-  .replaceAll('{{appVersion}}', publish.appVersion);
+  .replaceAll('{{appVersion}}', publish.appVersion)
+  .replaceAll('{{classifierReleaseUrl}}', currentClassifier.releaseUrl.replace('/download/', '/tag/').replace(/\/$/u, ''));
 const storyHtml = (await readFile(path.join(site, 'story.html'), 'utf8'))
-  .replaceAll('{{encodedWorkUrl}}', encodedWorkUrl);
+  .replaceAll('{{encodedWorkUrl}}', encodedWorkUrl)
+  .replaceAll('{{appVersion}}', publish.appVersion);
 await rm(pages, {recursive: true, force: true});
-await thumbnails.publish(pages);
-await buildManjuKowai(story);
+await Promise.all([thumbnails.publish(pages), publishPoseModels(pages), buildManjuKowai(story)]);
 
 await Promise.all([
   writeFile(path.join(story, 'index.html'), storyHtml),

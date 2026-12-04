@@ -1,10 +1,44 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {parse} from 'yaml';
 import {prompts} from './gestures.mjs';
+import {classifierBrowserFiles, currentClassifier} from './classifier-release.mjs';
 
 const id = 'manjupose';
+const actors = Object.keys(prompts);
+const textInput = value => [1, [10, value]];
 
-export function installPoseSupport(project) {
+function poseOfferInputs() {
+  const story = parse(readFileSync(new URL('../manju-kowai.k4.yml', import.meta.url), 'utf8'));
+  const modelUrl = new URL(story.assets.PoseClassifier.source.url);
+  if (modelUrl.protocol !== 'https:' || modelUrl.username || modelUrl.password ||
+      modelUrl.search || modelUrl.hash || !modelUrl.pathname.endsWith('/')) {
+    throw new Error('PoseClassifier needs a public HTTPS model directory URL ending in a slash.');
+  }
+  const classes = [...actors, 'Other'].map(actor => story.variables['poseClass' + actor]);
+  if (new Set(classes).size !== 5 || classes.some(label => typeof label !== 'string' || !label.trim())) {
+    throw new Error('Expected four distinct pose classes and a fifth fallback class.');
+  }
+  if (modelUrl.href !== currentClassifier.releaseUrl) {
+    throw new Error('PoseClassifier must match the current release in classifier-releases.json.');
+  }
+  return {
+    MODEL_URL: textInput(modelUrl.href),
+    MODEL_FILES: textInput(JSON.stringify(classifierBrowserFiles(currentClassifier))),
+    CLASSES: textInput(JSON.stringify(classes)),
+  };
+}
+
+export function refreshPoseOfferInputs(project) {
+  installPoseExtension(project);
+  const stage = project.targets.find(target => target.isStage);
+  const offer = stage?.blocks.manjuPoseOfferAction;
+  if (offer?.opcode !== id + '_offer') {
+    throw new Error('Use a work SB3 with the pose participation controls installed.');
+  }
+  Object.assign(offer.inputs, poseOfferInputs());
+}
+
+function installPoseExtension(project) {
   project.extensionURLs ??= {};
   project.extensions ??= [];
   const bundledCode = new URL('./extension.bundle.js', import.meta.url);
@@ -12,26 +46,20 @@ export function installPoseSupport(project) {
     const bundle = readFileSync(bundledCode);
     project.extensionURLs[id] = 'data:text/javascript;base64,' + bundle.toString('base64');
   }
-  if (!project.extensionURLs[id]) {
-    throw new Error('Use the supplied story SB3 or run node pose/build.mjs first.');
+  const url = project.extensionURLs[id];
+  const prefix = 'data:text/javascript;base64,';
+  if (!url?.startsWith(prefix) || !Buffer.from(url.slice(prefix.length), 'base64')
+    .includes('// Kamishibai capability: verified-pose-classifier-v1')) {
+    throw new Error('Use a work SB3 with verified pose support or run node pose/build.mjs first.');
   }
   if (!project.extensions.includes(id)) project.extensions.push(id);
+}
 
-  const story = parse(readFileSync(new URL('../manju-kowai.k4.yml', import.meta.url), 'utf8'));
-  const modelUrl = new URL(story.assets.PoseClassifier.source.url);
-  if (modelUrl.protocol !== 'https:' || modelUrl.username || modelUrl.password ||
-      modelUrl.search || modelUrl.hash || !modelUrl.pathname.endsWith('/')) {
-    throw new Error('PoseClassifier needs a public HTTPS model directory URL ending in a slash.');
-  }
-  const actors = Object.keys(prompts);
-  const classes = [...actors, 'Other'].map(actor => story.variables['poseClass' + actor]);
-  if (new Set(classes).size !== 5 || classes.some(label => typeof label !== 'string' || !label.trim())) {
-    throw new Error('Expected four distinct pose classes and a fifth fallback class.');
-  }
+export function installPoseSupport(project) {
+  installPoseExtension(project);
   const stage = project.targets.find(target => target.isStage);
-  const textInput = value => [1, [10, value]];
   const actions = [
-    ['Offer', 'offer', {MODEL_URL: textInput(modelUrl.href), CLASSES: textInput(JSON.stringify(classes))}],
+    ['Offer', 'offer', poseOfferInputs()],
     ['CloseOffer', 'hideOffer', {}],
     ...actors.map(actor => [actor, 'gate', {ACTOR: textInput(actor)}]),
     ['Finish', 'stop', {}],

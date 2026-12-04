@@ -1,3 +1,4 @@
+import {currentClassifier} from './pose/classifier-release.mjs';
 import {execFileSync} from 'node:child_process';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
@@ -242,7 +243,7 @@ const assets = {
     delivery: 'remote',
     loading: 'lazy',
     retention: 'story',
-    source: {url: 'https://teachablemachine.withgoogle.com/models/j-sxs6FA-/'},
+    source: {url: currentClassifier.releaseUrl},
   },
   Intertitle: backdrop('assets/subtitles/intertitle.jpg'),
   Blackout: backdrop('assets/subtitles/blackout.png'),

@@ -1,4 +1,5 @@
 import {installReturnToTitle} from './install-return-to-title.mjs';
+import {refreshPoseOfferInputs} from './pose/install.mjs';
 import assert from 'node:assert/strict';
 import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -11,7 +12,7 @@ assert.notEqual(path.resolve(basePath), path.resolve(outputPath), 'Use a separat
 const app = pathToFileURL(path.resolve(appPath) + path.sep);
 const fromApp = module => import(new URL(module, app));
 const [{buildDsl4RuntimeComponent, createDsl4ProductionSourceFrontend},
-  {readSb3}, {resolveDsl4ProjectSource}, {dsl4CliDefaultLimits},
+  {readSb3, serializeSb3}, {resolveDsl4ProjectSource}, {dsl4CliDefaultLimits},
   {createDsl4PoseNetRemoteDescriptor}, {loadDsl4RuntimeComponent}] = await Promise.all([
   fromApp('dist/builder/index.js'),
   fromApp('dist/builder/sb3.js'),
@@ -21,8 +22,9 @@ const [{buildDsl4RuntimeComponent, createDsl4ProductionSourceFrontend},
   fromApp('dist/dsl4/runtime-artifact-loader.js'),
 ]);
 
-const baseSb3Bytes = installReturnToTitle(await readFile(basePath));
-const {project} = readSb3(baseSb3Bytes);
+const {archive, project} = readSb3(installReturnToTitle(await readFile(basePath)));
+refreshPoseOfferInputs(project);
+const baseSb3Bytes = serializeSb3(archive, project);
 const runtime = project.extensionURLs?.kubohiroyakamishibai4;
 const prefix = 'data:text/javascript;base64,';
 assert(runtime?.startsWith(prefix), 'Use the work SB3 with an embedded App runtime.');

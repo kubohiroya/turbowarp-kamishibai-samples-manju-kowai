@@ -46,5 +46,5 @@ await require('esbuild').build({
     __MANJU_POSE_GUIDE_IMAGES__: JSON.stringify(guideImages),
     'process.env.NODE_ENV': '"production"',
   },
-  banner: {js: '// Name: まんじゅうこわい ポーズ\n// ID: manjupose\n// Description: Optional on-device PoseNet gestures.'},
+  banner: {js: '// Name: まんじゅうこわい ポーズ\n// ID: manjupose\n// Description: Optional on-device PoseNet gestures.\n// Kamishibai capability: verified-pose-classifier-v1'},
 });
