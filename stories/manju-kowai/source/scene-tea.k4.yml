@@ -330,36 +330,54 @@ scenes:
                     then:
                       - include: { macro: hideTeaArtwork }
                       - stage: Intertitle
-                      - Caption.show:
-                          skin: CaptionBlank
-                          x: 0
-                          y: 0
-                          scale: { ref: cue.cardScale }
-                      - Caption.setText:
-                          text: { ref: cue.captionText }
-                          style: intertitle
-                      - include:
-                          macro: finishInlineCaption
-                          args:
-                            seconds: { ref: cue.cardSeconds }
+                      - if:
+                          condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                          then:
+                            - include:
+                                macro: showCardNarration
+                                args:
+                                  text: { ref: cue.captionText }
+                                  seconds: { ref: cue.cardSeconds }
+                          else:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: { ref: cue.cardScale }
+                            - Caption.setText:
+                                text: { ref: cue.captionText }
+                                style: intertitle
+                            - include:
+                                macro: finishInlineCaption
+                                args:
+                                  seconds: { ref: cue.cardSeconds }
                       - include: { macro: restoreTeaArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
-                            - Caption.show:
-                                skin: CaptionBlank
-                                x: 0
-                                y: -147
-                                scale: { ref: cue.bottomScale }
-                            - Caption.setText:
-                                text: { ref: cue.captionText }
-                                style: { ref: cue.kind }
-                            - include:
-                                macro: finishInlineCaption
-                                args:
-                                  seconds: { ref: cue.seconds }
+                            - if:
+                                condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                                then:
+                                  - include:
+                                      macro: showBottomNarration
+                                      args:
+                                        text: { ref: cue.captionText }
+                                        seconds: { ref: cue.seconds }
+                                else:
+                                  - Caption.show:
+                                      skin: CaptionBlank
+                                      x: 0
+                                      y: -147
+                                      scale: { ref: cue.bottomScale }
+                                  - Caption.setText:
+                                      text: { ref: cue.captionText }
+                                      style: { ref: cue.kind }
+                                  - include:
+                                      macro: finishInlineCaption
+                                      args:
+                                        seconds: { ref: cue.seconds }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -483,19 +501,12 @@ scenes:
               then:
                 - include: { macro: hideTeaAfterRevealArtwork }
                 - stage: Intertitle
-                - Caption.show:
-                    skin: CaptionBlank
-                    x: 0
-                    y: 0
-                    scale: 100
-                - Caption.setText:
-                    text: |-
-                      長屋に笑い声がひびいて、
-                      湯のみの湯気が、ほそくのぼりました。▼
-                    style: intertitle
                 - include:
-                    macro: finishInlineCaption
+                    macro: showCardNarration
                     args:
+                      text: |-
+                        長屋に笑い声がひびいて、
+                        湯のみの湯気が、ほそくのぼりました。▼
                       seconds: 3.4
                 - include: { macro: restoreTeaAfterRevealArtwork }
                 - wait: 4.6
@@ -503,19 +514,12 @@ scenes:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
-                      - Caption.show:
-                          skin: CaptionBlank
-                          x: 0
-                          y: -147
-                          scale: 100
-                      - Caption.setText:
-                          text: |-
-                            長屋に笑い声がひびいて、
-                            湯のみの湯気が、ほそくのぼりました。▼
-                          style: narration
                       - include:
-                          macro: finishInlineCaption
+                          macro: showBottomNarration
                           args:
+                            text: |-
+                              長屋に笑い声がひびいて、
+                              湯のみの湯気が、ほそくのぼりました。▼
                             seconds: 8
                     else:
                       - if:
