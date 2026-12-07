@@ -1,0 +1,143 @@
+{
+  "dsl": "4.0",
+  "app": {
+    "version": "4.0.78",
+    "tag": "v4.0.78",
+    "commit": "dba05e3c5b3fd7159193f30a7e39c850f1b87a30",
+    "sourceIdentity": "sha256:ad7857f1bafa239b7181dbbf4184a062cb97036404bc0bfc094260340b43fb59",
+    "releaseUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.78",
+    "publishedAt": "2026-12-04T10:18:51Z",
+    "baseSb3": {
+      "filename": "kamishibai-4.0.78.sb3",
+      "sha256": "d667a2b539fef5751b8b7fc13a0b1533673388e057ee4528ade1073da3c8bdd7",
+      "size": 1655475,
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.78/kamishibai-4.0.78.sb3"
+    },
+    "metadataSource": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.78/kamishibai-4.0.78.release-metadata.json",
+    "playbackRuntime": {
+      "profile": "playback",
+      "actionMacrosEnabled": true,
+      "size": 3470528,
+      "sha256": "c6b2186f84148e451627d196c11c0e397fedf8b4e16c79d12379890b1db22b64",
+      "generator": "scripts/sb3/dsl4-downloadable-release.ts#createDsl4RuntimeBundleSource"
+    },
+    "cli": {
+      "filename": "kubohiroya-turbowarp-kamishibai-app-4.0.78.tgz",
+      "sha256": "900206d602d0104bf8c83d90a21f236ec2b281fdcc2a365a07dabccfa65a6b22"
+    },
+    "blockAuthoringRuntime": {
+      "actionMacrosEnabled": true,
+      "size": 4006666,
+      "sha256": "6522d99178557f75367958c59bde36e77a77513b0146b16e134ac4702d9a8155"
+    }
+  },
+  "outputs": [
+    {
+      "path": "manju-kowai-4.0.sb3",
+      "size": 29676922,
+      "sha256": "e948fc7a11867e962441085234cbb247e83a006e6ccf3c469e60e462dad01c52"
+    },
+    {
+      "path": "web-4.0/index.html",
+      "size": 46060077,
+      "sha256": "93df7f2cd374fdd047db0764cc2dec6fd1581192879a9a9a1e4948912fddb4f3"
+    },
+    {
+      "path": "manju-kowai-blocks-4.0.sb3",
+      "size": 29901469,
+      "sha256": "e70a332219e550887c717a91d3546177295c65dc9a6d691950812b88656b9937"
+    },
+    {
+      "path": "web-blocks-4.0/index.html",
+      "size": 47044151,
+      "sha256": "a537feaf6037bca59b079b1e2876ab00eece9fa70d2f2ff324236fbd567afcb6"
+    }
+  ],
+  "layeredArtwork": {
+    "mode": "Bubble",
+    "backdrops": 6,
+    "characterPoses": 24,
+    "props": 10
+  },
+  "imaginationCuts": {
+    "scene": "frights",
+    "subjects": [
+      "snake",
+      "spider",
+      "raijin"
+    ],
+    "backdrop": "assets/imagination/gradient.jpg",
+    "distinctFrames": 9
+  },
+  "poseParticipation": {
+    "extensionId": "manjupose",
+    "sha256": "092910df82b3aa17453cb4c664bd69412ca8c4cd3ef1cc52df066596e99ac7f1",
+    "estimator": "PoseNet MobileNetV1 0.75 stride 16",
+    "modelSource": "GitHub Pages",
+    "enabledByDefault": false,
+    "gestures": [
+      "Kichi",
+      "Hachi",
+      "Kuma",
+      "Matsu"
+    ],
+    "modelManifest": "@kubohiroya/turbowarp-teachable-machine@4.4.0",
+    "modelFiles": [
+      {
+        "name": "model-stride16.json",
+        "url": "https://kubohiroya.github.io/turbowarp-teachable-machine/dist/posenet/mobilenet-v1-075-stride16/model-stride16.json",
+        "size": 49720,
+        "sha256": "dd63bf2d3b983e8c80020749f135164beda00a33374c8a7be230b9598f24f798"
+      },
+      {
+        "name": "group1-shard1of2.bin",
+        "url": "https://kubohiroya.github.io/turbowarp-teachable-machine/dist/posenet/mobilenet-v1-075-stride16/group1-shard1of2.bin",
+        "size": 4194304,
+        "sha256": "ce6afc62f89782d43139fab76c641b281a82dee2cd2759aa036c4b28aea16439"
+      },
+      {
+        "name": "group1-shard2of2.bin",
+        "url": "https://kubohiroya.github.io/turbowarp-teachable-machine/dist/posenet/mobilenet-v1-075-stride16/group1-shard2of2.bin",
+        "size": 838476,
+        "sha256": "2a35b8cfb86eb50928931e03dc30c0972fdd375f148b177ee40676b81a17692d"
+      }
+    ],
+    "classifier": {
+      "provider": "Teachable Machine",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai/releases/download/pose-y92zZkyj2-e0c839d010a4/",
+      "classes": [
+        "Kichi",
+        "Hachi",
+        "Kuma",
+        "Matsu",
+        "Other"
+      ],
+      "scoreThreshold": 0.6,
+      "verifiedFiles": [
+        {
+          "name": "metadata.json",
+          "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai/releases/download/pose-y92zZkyj2-e0c839d010a4/metadata.json",
+          "sha256": "3226e27b33a39e95e635a94a2add0444b16bf0c6638add609e24b862e12e85da",
+          "size": 359
+        },
+        {
+          "name": "model.json",
+          "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai/releases/download/pose-y92zZkyj2-e0c839d010a4/model.json",
+          "sha256": "f0f810dcf1e19d95832116316363e3f06038732c68f93bb3db2bd797182a1bd9",
+          "size": 1535
+        },
+        {
+          "name": "model.weights.bin",
+          "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai/releases/download/pose-y92zZkyj2-e0c839d010a4/model.weights.bin",
+          "sha256": "0632c8061fe087cd79ed604cd2931f5af47f00963f8ba51602da1ac9b984363e",
+          "size": 5898000
+        }
+      ],
+      "minimumHoldSeconds": 0.3,
+      "sourceUrl": "https://teachablemachine.withgoogle.com/models/y92zZkyj2/",
+      "browserUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/models/pose-y92zZkyj2-e0c839d010a4/",
+      "runtimeVerification": "sha256"
+    },
+    "timeoutSeconds": 45
+  }
+}
