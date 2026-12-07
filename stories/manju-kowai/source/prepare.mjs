@@ -2,6 +2,8 @@ import {currentClassifier} from './pose/classifier-release.mjs';
 import {execFileSync} from 'node:child_process';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
+import {UnicodeLineBreakProvider, wrapText} from '@kubohiroya/turbowarp-bubble/composition';
+import {createSvgTextLayoutComposition} from '@kubohiroya/turbowarp-svg-text/composition';
 import {Document, isMap, visit} from 'yaml';
 import musicCredit from './music-credit.json' with {type: 'json'};
 import {layerBackdropName, layerCostumeName, pngSize} from './install-layers.mjs';
@@ -59,14 +61,18 @@ function verticalCaption(text, file) {
   const step = Math.min(29, Math.floor(644 / longest));
   const size = Math.min(28, step);
   const args = ['-size','184x720','xc:none','-gravity','NorthWest'];
+  const top = Math.round((720 - longest * step) / 2);
   for (const [index, column] of columns.entries()) {
     const x = Math.round(92 - size / 2 + (columns.length / 2 - .5 - index) * 49);
-    const top = Math.round((720 - longest * step) / 2);
     for (const [row, glyph] of column.entries()) {
       if (glyph.trim()) args.push(...annotate(x, top + row * step, size, punctuation[glyph] ?? glyph));
     }
   }
   magick(...args, '-define','png:color-type=6','-strip', file);
+  return {
+    markerX: -192 - (columns.length - 1) * 49 / 4,
+    markerY: 180 - (top + columns.at(-1).length * step) / 2,
+  };
 }
 
 function prepareStaticImages() {
@@ -121,9 +127,13 @@ const showOverlay = (skin, initialTransparency) => [call('showTransitionOverlay'
 const fadeOverlay = (from, to, seconds) => transparency({from, to, seconds});
 
 const commonEffects = {
-  showBottomCaption: {
-    params: {text: 'string', style: 'string'},
-    actions: [show('Caption', 'CaptionBlank', 0, -146), setText(param('text'), param('style'))],
+  finishInlineCaption: {
+    params: {seconds: 'number'},
+    actions: [
+      // The text and its inline indicator are already drawn by Caption.setText.
+      {narration: {text: '\u2060', seconds: param('seconds'), styles: ['InlineCaptionAdvance'], waitFor: 'advance'}},
+      hide('Caption'),
+    ],
   },
   showNarration: {
     params: {text: 'string', seconds: 'number'},
@@ -133,15 +143,13 @@ const commonEffects = {
       hide('Caption'),
     ],
   },
-  finishCaption: {
-    params: {seconds: 'number'},
-    actions: [wait(param('seconds')), hide('Caption')],
-  },
-  showIntertitle: {
-    params: {text: 'string', seconds: 'number'},
+  waitForVerticalCaption: {
+    params: {x: 'number', y: 'number', seconds: 'number'},
     actions: [
-      stage('Intertitle'), show('Caption', 'CaptionBlank', 0, 0), setText(param('text'), 'intertitle'),
-      call('finishCaption', {seconds: param('seconds')}),
+      show('Voice', 'VoiceBlank', param('x'), param('y')),
+      // The text is already drawn in the vertical-caption costume.
+      {'Voice.say': {text: '・', seconds: param('seconds'), styles: ['VerticalMarker'], waitFor: 'advance'}},
+      hide('Voice'), hide('Caption'),
     ],
   },
   speak: {
@@ -182,24 +190,80 @@ const styles = {
   dialogue: {background: '#251B17', color: '#FFFBF3', font: 'sans-serif', size: 115, align: 'center'},
   bubble: {color: '#251B17', font: 'sans-serif', size: 95, align: 'center'},
   intertitle: {background: '#00000000', color: '#FFF1D8', font: 'serif', size: 135, align: 'center'},
+  captionAdvanceBlank: {background: '#00000000', color: '#00000000', font: 'sans-serif', size: 50},
   credits: {background: '#00000000', color: '#FFF1D8', font: 'sans-serif', size: 108, align: 'center'},
 };
 
+const nativeSize = [480, 360];
+const bottomBandHeight = nativeSize[1] - captionArtwork.Bottom.height / 2;
+const bottomCaptionY = (bottomBandHeight - nativeSize[1]) / 2;
+const bottomCaptionBox = {width: 460, height: bottomBandHeight};
+const intertitleCaptionBox = {width: 428, height: 300};
+const captionLayout = createSvgTextLayoutComposition();
+for (const name of ['narration', 'dialogue', 'intertitle']) {
+  const {background, color, font, size, align} = styles[name];
+  captionLayout.defineStyle({name, backgroundColor: background, textColor: color, font, fontPercent: size, alignment: align});
+}
+
+function inlineCaptionScale(text, styleName, box) {
+  const {width, height} = captionLayout.layoutText({text, styleName, nativeSize});
+  return 100 * Math.min(1, box.width / width, box.height / height);
+}
+
 const speakerIds = {松: 'Matsu', 吉: 'Kichi', 八: 'Hachi', 熊: 'Kuma'};
 const voiceStyleName = (scene, speaker) => scene.id + speakerIds[speaker];
+const continueMark = '▼';
+// Keep the marker with the preceding character when the bubble wraps Japanese text.
+const bubbleText = text => text.trimEnd() + '\u2060' + continueMark;
+const measureDialogueText = text => captionLayout.layoutText({text, styleName: 'default', nativeSize}).lines[0].width;
+const dialogueMarkerWidth = measureDialogueText(bubbleText(''));
+const dialogueLineBreaks = new UnicodeLineBreakProvider('ja');
+const dialogueGraphemes = new Intl.Segmenter('ja', {granularity: 'grapheme'});
+const minimumTextBeforeMarker = 3;
+
+function dialogueWithContinueMark(text, maxWidth) {
+  const body = text.trimEnd();
+  const markedText = bubbleText(body);
+  if (maxWidth === undefined) return markedText;
+  let tailStart = body.length;
+  let remaining = minimumTextBeforeMarker;
+  for (const {index, segment} of [...dialogueGraphemes.segment(body)].reverse()) {
+    tailStart = index;
+    if (!/^[\p{P}\s]+$/u.test(segment)) remaining--;
+    if (remaining === 0) break;
+  }
+  const width = maxWidth + dialogueMarkerWidth;
+  const layoutOptions = {text: markedText, maxWidth: width, measureText: measureDialogueText, locale: 'ja'};
+  const {lines} = wrapText(layoutOptions);
+  if (lines.at(-1).start <= tailStart || measureDialogueText(markedText.slice(tailStart)) > width) {
+    return markedText;
+  }
+  // Keep standard break opportunities everywhere except inside the closing phrase.
+  const lineBreakProvider = {
+    getBreakOpportunities: value => dialogueLineBreaks.getBreakOpportunities(value)
+      .filter(({position, required}) => required || position <= tailStart),
+  };
+  return wrapText({...layoutOptions, lineBreakProvider}).lines.map(line => line.text).join('\n');
+}
+
 const continueIndicator = {frames: ['DialogueNextA', 'DialogueNextB'], frameIntervalSeconds: 0.24};
 const bubbleStyles = {
-  NarrationAtTop: {placement: 'HEADER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration', continueIndicator},
+  NarrationAtTop: {placement: 'HEADER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration'},
+  InlineCaptionAdvance: {placement: 'CENTER', visualStyle: 'NO_BUBBLE', textStyle: 'captionAdvanceBlank'},
+  VerticalMarker: {
+    placement: 'down', distance: 0, tailLength: 1, visualStyle: 'NO_BUBBLE',
+    textStyle: 'captionAdvanceBlank', continueIndicator,
+  },
   Dialogue: {
     textStyle: 'bubble', textLocale: 'ja',
     reveal: {unit: 'CHARACTER', layout: 'RESERVED', intervalSeconds: 0.035},
-    continueIndicator,
   },
   ...Object.fromEntries(
     scenes.flatMap(scene => Object.entries(scene.voices).map(([speaker, voice]) => {
       const {placement, distance, tailLength, maxWidth, offset} = voice;
       return [voiceStyleName(scene, speaker), {
-        styles: ['Dialogue'], placement, distance, tailLength, maxWidth,
+        styles: ['Dialogue'], placement, distance, tailLength,
+        ...(maxWidth === undefined ? {} : {maxWidth: maxWidth + dialogueMarkerWidth}),
         ...(offset ? {offset} : {}),
       }];
     })),
@@ -219,8 +283,9 @@ function dialogueLines(scene, cue) {
   }
   return lines.map(line => {
     // Authored anchors use the illustration's top-left as the origin.
-    const [x, y] = scene.voices[line.name].anchor;
-    return {speaker: speakerIds[line.name], text: line.text.replaceAll('\n','').replace(/」$/u,''),
+    const {anchor: [x, y], maxWidth} = scene.voices[line.name];
+    const text = dialogueWithContinueMark(line.text.replaceAll('\n','').replace(/」$/u,''), maxWidth);
+    return {speaker: speakerIds[line.name], text,
       x: x - 240, y: 180 - y, seconds: cue.seconds / lines.length,
       style: voiceStyleName(scene, line.name)};
   });
@@ -234,7 +299,7 @@ function sayLine({x, y, text, seconds, style}, motion = []) {
 
 function speechActions(scene, cue, motion) {
   return cue.kind === 'narration'
-    ? narrationActions(cue.text, cue.seconds, motion)
+    ? narrationActions(bubbleText(cue.text), cue.seconds, motion)
     : dialogueLines(scene, cue).flatMap(line => sayLine(line, line.speaker === cue.reaction ? motion : []));
 }
 
@@ -434,19 +499,26 @@ function reactionActions(cue, layers, mode) {
 }
 
 function captionActions(cue, cardArtwork, speech, motions = {}) {
-  const {text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds} = cue;
+  const {captionText, kind, seconds, verticalSkin, markerX, markerY, cardSeconds, remainingSeconds} = cue;
   const {bottom = [], left = [], full = []} = motions;
-  const bottomCue = [call('showBottomCaption', {text, style: kind}), ...bottom];
-  const leftCue = [show('Caption',verticalSkin,-192,0), ...left];
+  const bottomCue = [
+    show('Caption', 'CaptionBlank', 0, bottomCaptionY, cue.bottomScale),
+    setText(captionText, kind), ...bottom,
+    call('finishInlineCaption', {seconds}),
+  ];
+  const leftCue = [
+    show('Caption', verticalSkin, -192, 0), ...left,
+    call('waitForVerticalCaption', {x: markerX, y: markerY, seconds}),
+  ];
   const intertitleCue = [
-    ...cardArtwork.hide, call('showIntertitle', {text, seconds: cardSeconds}),
+    ...cardArtwork.hide, stage('Intertitle'),
+    show('Caption', 'CaptionBlank', 0, 0, cue.cardScale), setText(captionText, 'intertitle'),
+    call('finishInlineCaption', {seconds: cardSeconds}),
     cardArtwork.restore, ...full, wait(remainingSeconds),
   ];
   return condition('Bubble', speech, [
     condition('Intertitle', intertitleCue, [
-      condition('Bottom', bottomCue, [condition('Left', leftCue, full)]),
-      wait(seconds),
-      conditional({any: ['Bottom', 'Left'].map(captionModeIs)}, [hide('Caption')]),
+      condition('Bottom', bottomCue, [condition('Left', leftCue, [...full, wait(seconds)])]),
     ]),
   ]);
 }
@@ -454,8 +526,12 @@ function captionActions(cue, cardArtwork, speech, motions = {}) {
 function sharedCaptions(scene, cues, cardArtwork) {
   const maxLines = Math.max(...cues.map(cue => cue.kind === 'dialogue' ? dialogueLines(scene, cue).length : 0));
   const cueRef = field => ref('cue', field);
+  const captionFields = [
+    'text', 'kind', 'captionText', 'seconds', 'verticalSkin', 'markerX', 'markerY', 'cardSeconds', 'remainingSeconds',
+    'bottomScale', 'cardScale',
+  ];
   const display = Object.fromEntries(
-    ['text', 'kind', 'seconds', 'verticalSkin', 'cardSeconds', 'remainingSeconds'].map(field => [field, cueRef(field)]),
+    captionFields.map(field => [field, cueRef(field)]),
   );
   const fields = ['text', 'x', 'y', 'seconds', 'style'];
   const bubble = Array.from({length: maxLines}, (_, index) => {
@@ -464,13 +540,14 @@ function sharedCaptions(scene, cues, cardArtwork) {
     return index === 0 ? actions : [conditional(cueRef(line + '_visible'), actions)];
   }).flat();
   const sampleSpeaker = Object.keys(scene.voices)[0];
-  const rows = cues.map(({text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds}) => {
-    const row = {text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds};
-    const lines = kind === 'dialogue' ? dialogueLines(scene, {text, seconds}) : [];
+  const rows = cues.map(cue => {
+    const row = Object.fromEntries(captionFields.map(field => [field, cue[field]]));
+    row.text = bubbleText(cue.text);
+    const lines = cue.kind === 'dialogue' ? dialogueLines(scene, cue) : [];
     for (let index = 0; index < maxLines; index++) {
       const prefix = 'line' + (index + 1) + '_';
       if (index > 0) row[prefix + 'visible'] = index < lines.length;
-      const line = lines[index] ?? {text, x: 0, y: 0, seconds, style: voiceStyleName(scene, sampleSpeaker)};
+      const line = lines[index] ?? {text: cue.text, x: 0, y: 0, seconds: cue.seconds, style: voiceStyleName(scene, sampleSpeaker)};
       for (const field of fields) row[prefix + field] = line[field];
     }
     return row;
@@ -581,10 +658,16 @@ for (const [index, scene] of scenes.entries()) {
     }
     const verticalSkin = `Vertical${index+1}Line${cueIndex+1}`;
     const image = `line-${index+1}-${cueIndex+1}.png`;
-    verticalCaption(cue.text, path.join(generated,image));
+    const marker = verticalCaption(cue.text, path.join(generated,image));
     assets[verticalSkin] = costume('Caption', 'assets/subtitles/'+image,2);
     const cardSeconds = Math.min(cue.seconds - 1.25, cue.text.length <= 25 ? 2.4 : 3.4);
-    const timedCue = {...cue, verticalSkin, cardSeconds, remainingSeconds: cue.seconds - cardSeconds};
+    const captionText = cue.text.trimEnd() + continueMark;
+    const bottomScale = inlineCaptionScale(captionText, cue.kind, bottomCaptionBox);
+    const cardScale = inlineCaptionScale(captionText, 'intertitle', intertitleCaptionBox);
+    const timedCue = {
+      ...cue, verticalSkin, ...marker, captionText, cardSeconds, remainingSeconds: cue.seconds - cardSeconds,
+      bottomScale, cardScale,
+    };
     if (!cue.revealProp && !cue.revealPoses && !cue.reaction && !cue.sandalHop && !cue.imagination) {
       captionRun.push(timedCue);
       continue;

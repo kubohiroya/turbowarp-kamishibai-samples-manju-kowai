@@ -76,5 +76,17 @@
     "ref": "legacy/pages-card-scenes-cb18d56cbb9bc2ae",
     "commit": "4cafc48a6cd44a9198d0b776155de79a518ce9d5",
     "edition": "media/card-scenes-cb18d56cbb9bc2ae"
+  },
+  {
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai.git",
+    "ref": "legacy/pages-app-4.0.78-adbe07b9",
+    "commit": "5c1b55f91e2248bb7899c5a54d35a2fab5c9f2c4",
+    "edition": "editions/app-4.0.78-adbe07b9"
+  },
+  {
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai.git",
+    "ref": "legacy/pages-card-scenes-4f9aa2fc19786e06",
+    "commit": "06985b1cdc11f2369afe32b069bba97ffe07b29c",
+    "edition": "media/card-scenes-4f9aa2fc19786e06"
   }
 ]

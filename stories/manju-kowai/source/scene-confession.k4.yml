@@ -231,30 +231,42 @@ scenes:
         items:
           - text: |-
               吉「じゃあ、松つぁんは何がこわい？」
-              松「ここだけの話だよ。おれは……」
+              松「ここだけの話だよ。おれは……」⁠▼
             kind: dialogue
+            captionText: |-
+              吉「じゃあ、松つぁんは何がこわい？」
+              松「ここだけの話だよ。おれは……」▼
             seconds: 6
             verticalSkin: Vertical3Line2
+            markerX: -204.25
+            markerY: -116
             cardSeconds: 3.4
             remainingSeconds: 2.6
-            line1_text: じゃあ、松つぁんは何がこわい？
+            bottomScale: 100
+            cardScale: 100
+            line1_text: じゃあ、松つぁんは何がこわい？⁠▼
             line1_x: -118
             line1_y: 11
             line1_seconds: 3
             line1_style: confessionKichi
             line2_visible: true
-            line2_text: ここだけの話だよ。おれは……
+            line2_text: ここだけの話だよ。おれは……⁠▼
             line2_x: 169
             line2_y: 70
             line2_seconds: 3
             line2_style: confessionMatsu
-          - text: 松「ま、ま、ま……」
+          - text: 松「ま、ま、ま……」⁠▼
             kind: dialogue
+            captionText: 松「ま、ま、ま……」▼
             seconds: 2
             verticalSkin: Vertical3Line3
+            markerX: -192
+            markerY: -72.5
             cardSeconds: 0.75
             remainingSeconds: 1.25
-            line1_text: ま、ま、ま……
+            bottomScale: 100
+            cardScale: 100
+            line1_text: ま、ま、ま……⁠▼
             line1_x: 169
             line1_y: 70
             line1_seconds: 2
@@ -302,10 +314,18 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hideConfessionArtwork }
+                      - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: 0
+                          scale: { ref: cue.cardScale }
+                      - Caption.setText:
+                          text: { ref: cue.captionText }
+                          style: intertitle
                       - include:
-                          macro: showIntertitle
+                          macro: finishInlineCaption
                           args:
-                            text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
                       - include: { macro: restoreConfessionArtwork }
                       - wait: { ref: cue.remainingSeconds }
@@ -313,11 +333,18 @@ scenes:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: -147
+                                scale: { ref: cue.bottomScale }
+                            - Caption.setText:
+                                text: { ref: cue.captionText }
+                                style: { ref: cue.kind }
                             - include:
-                                macro: showBottomCaption
+                                macro: finishInlineCaption
                                 args:
-                                  text: { ref: cue.text }
-                                  style: { ref: cue.kind }
+                                  seconds: { ref: cue.seconds }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -327,15 +354,14 @@ scenes:
                                       x: -192
                                       y: 0
                                       scale: 100
-                                else: []
-                      - wait: { ref: cue.seconds }
-                      - if:
-                          condition:
-                            any:
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                          then:
-                            - Caption.hide: {}
+                                  - include:
+                                      macro: waitForVerticalCaption
+                                      args:
+                                        x: { ref: cue.markerX }
+                                        y: { ref: cue.markerY }
+                                        seconds: { ref: cue.seconds }
+                                else:
+                                  - wait: { ref: cue.seconds }
     - WallShadows.setSkin: WallShadowsConfession
     - Matsu.setSkin: MatsuConfession
     - wait: 0.2
@@ -368,7 +394,7 @@ scenes:
           - include:
               macro: finishSpeech
               args:
-                text: まんじゅうが、こわい！
+                text: まんじゅうが、こわい！⁠▼
                 seconds: 4
                 style: confessionMatsu
         else:
@@ -376,10 +402,18 @@ scenes:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
                 - include: { macro: hideConfessionAfterRevealArtwork }
+                - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 0
+                    scale: 100
+                - Caption.setText:
+                    text: 松「まんじゅうが、こわい！」▼
+                    style: intertitle
                 - include:
-                    macro: showIntertitle
+                    macro: finishInlineCaption
                     args:
-                      text: 松「まんじゅうが、こわい！」
                       seconds: 2.4
                 - include: { macro: restoreConfessionAfterRevealArtwork }
                 - Matsu.animate:
@@ -405,11 +439,14 @@ scenes:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
-                      - include:
-                          macro: showBottomCaption
-                          args:
-                            text: 松「まんじゅうが、こわい！」
-                            style: dialogue
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: -147
+                          scale: 100
+                      - Caption.setText:
+                          text: 松「まんじゅうが、こわい！」▼
+                          style: dialogue
                       - Matsu.animate:
                           to:
                             x: 118.825
@@ -428,6 +465,10 @@ scenes:
                           alternate: true
                           background: true
                           delaySeconds: 0.07
+                      - include:
+                          macro: finishInlineCaption
+                          args:
+                            seconds: 4
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -455,6 +496,12 @@ scenes:
                                 alternate: true
                                 background: true
                                 delaySeconds: 0.07
+                            - include:
+                                macro: waitForVerticalCaption
+                                args:
+                                  x: -192
+                                  y: -101.5
+                                  seconds: 4
                           else:
                             - Matsu.animate:
                                 to:
@@ -474,52 +521,66 @@ scenes:
                                 alternate: true
                                 background: true
                                 delaySeconds: 0.07
-                - wait: 4
-                - if:
-                    condition:
-                      any:
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                    then:
-                      - Caption.hide: {}
+                            - wait: 4
     - broadcastMessageAndWait: manjuPoseMatsu
     - forEach:
         as: cue
         items:
           - text: |-
               熊「まんじゅう？　あの、丸くて、
-              中にあんこの入ったやつかい？」
+              中にあんこの入ったやつかい？」⁠▼
             kind: dialogue
+            captionText: |-
+              熊「まんじゅう？　あの、丸くて、
+              中にあんこの入ったやつかい？」▼
             seconds: 6
             verticalSkin: Vertical3Line5
+            markerX: -204.25
+            markerY: -101.5
             cardSeconds: 3.4
             remainingSeconds: 2.6
-            line1_text: まんじゅう？　あの、丸くて、中にあんこの入ったやつかい？
+            bottomScale: 100
+            cardScale: 100
+            line1_text: まんじゅう？　あの、丸くて、中にあんこの入ったやつかい？⁠▼
             line1_x: 0
             line1_y: -8
             line1_seconds: 6
             line1_style: confessionKuma
           - text: |-
               松「丸いって言うな！　思い出しちまう。
-              ああ、膝までがくがくしてきた」
+              ああ、膝までがくがくしてきた」⁠▼
             kind: dialogue
+            captionText: |-
+              松「丸いって言うな！　思い出しちまう。
+              ああ、膝までがくがくしてきた」▼
             seconds: 7
             verticalSkin: Vertical3Line6
+            markerX: -204.25
+            markerY: -80
             cardSeconds: 3.4
             remainingSeconds: 3.6
-            line1_text: 丸いって言うな！　思い出しちまう。ああ、膝までがくがくしてきた
+            bottomScale: 100
+            cardScale: 100
+            line1_text: 丸いって言うな！　思い出しちまう。ああ、膝までがくがくしてきた⁠▼
             line1_x: 169
             line1_y: 70
             line1_seconds: 7
             line1_style: confessionMatsu
           - text: |-
               松つぁんは袖で顔をかくして立ち上がり、
-              隣の自分の家へ帰ってしまいました。
+              隣の自分の家へ帰ってしまいました。⁠▼
             kind: narration
+            captionText: |-
+              松つぁんは袖で顔をかくして立ち上がり、
+              隣の自分の家へ帰ってしまいました。▼
             seconds: 7
             verticalSkin: Vertical3Line7
+            markerX: -204.25
+            markerY: -109
             cardSeconds: 3.4
             remainingSeconds: 3.6
+            bottomScale: 100
+            cardScale: 100
             line1_text: |-
               松つぁんは袖で顔をかくして立ち上がり、
               隣の自分の家へ帰ってしまいました。
@@ -553,10 +614,18 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hideConfessionAfterRevealArtwork }
+                      - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: 0
+                          scale: { ref: cue.cardScale }
+                      - Caption.setText:
+                          text: { ref: cue.captionText }
+                          style: intertitle
                       - include:
-                          macro: showIntertitle
+                          macro: finishInlineCaption
                           args:
-                            text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
                       - include: { macro: restoreConfessionAfterRevealArtwork }
                       - wait: { ref: cue.remainingSeconds }
@@ -564,11 +633,18 @@ scenes:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: -147
+                                scale: { ref: cue.bottomScale }
+                            - Caption.setText:
+                                text: { ref: cue.captionText }
+                                style: { ref: cue.kind }
                             - include:
-                                macro: showBottomCaption
+                                macro: finishInlineCaption
                                 args:
-                                  text: { ref: cue.text }
-                                  style: { ref: cue.kind }
+                                  seconds: { ref: cue.seconds }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -578,15 +654,14 @@ scenes:
                                       x: -192
                                       y: 0
                                       scale: 100
-                                else: []
-                      - wait: { ref: cue.seconds }
-                      - if:
-                          condition:
-                            any:
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                          then:
-                            - Caption.hide: {}
+                                  - include:
+                                      macro: waitForVerticalCaption
+                                      args:
+                                        x: { ref: cue.markerX }
+                                        y: { ref: cue.markerY }
+                                        seconds: { ref: cue.seconds }
+                                else:
+                                  - wait: { ref: cue.seconds }
     - include:
         macro: showTransitionOverlay
         args:
