@@ -391,7 +391,10 @@ function updatePoseFeedback({guide, result, meters, actor, name}, predictions, r
   else showPoseStatus(guide, result, 'matching', '判定中…');
 }
 
-const previewSurface = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1);';
+const previewFit = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;';
+// Only the video is mirrored for the performer. The bone overlay is not, because
+// its coordinates already come from the mirrored frame PoseNet reads.
+const previewSurface = previewFit + 'transform:scaleX(-1);';
 const poseBones = [
   ['leftEar', 'leftEye'], ['leftEye', 'nose'], ['nose', 'rightEye'], ['rightEye', 'rightEar'],
   ['leftShoulder', 'rightShoulder'], ['leftHip', 'rightHip'],
@@ -405,8 +408,9 @@ function drawPoseBones(canvas, video, pose) {
   if (!context) return;
   const {videoWidth, videoHeight} = video;
   if (videoWidth && videoHeight && (canvas.width !== videoWidth || canvas.height !== videoHeight)) {
-    // The canvas and video share the same fit and mirror. PoseNet returns
-    // source-pixel coordinates when estimatePose is called without flipping.
+    // The canvas and the video share the same fit and intrinsic size, so the
+    // mirrored-frame coordinates estimatePose returns land on the mirrored
+    // video without mirroring this canvas as well.
     canvas.width = videoWidth;
     canvas.height = videoHeight;
   }
@@ -438,6 +442,25 @@ function drawPoseBones(canvas, video, pose) {
     context.arc(x, y, weight * 1.35, 0, 2 * Math.PI);
     context.fill();
   }
+}
+
+// The classifier was trained on the mirrored view the performer sees, so the
+// frame PoseNet reads has to be mirrored too. estimatePose's flipHorizontal only
+// flips the keypoints it returns: posenetOutput, the classifier's own input, is
+// always computed from the sample as given. Mirroring the sample fixes both.
+function mirrorPoseFrame(canvas, video) {
+  const {videoWidth, videoHeight} = video;
+  if (!videoWidth || !videoHeight) return null;
+  const context = canvas.getContext('2d');
+  if (!context) return null;
+  if (canvas.width !== videoWidth || canvas.height !== videoHeight) {
+    canvas.width = videoWidth;
+    canvas.height = videoHeight;
+  }
+  // Resizing a canvas resets its transform, so set it on every frame.
+  context.setTransform(-1, 0, 0, 1, videoWidth, 0);
+  context.drawImage(video, 0, 0, videoWidth, videoHeight);
+  return canvas;
 }
 
 function waitForCameraFrames(video, signal) {
@@ -521,13 +544,15 @@ class ManjuPose {
     const bones = document.createElement('canvas');
     bones.dataset.manjuPoseBones = 'true';
     bones.setAttribute('aria-hidden', 'true');
-    bones.style.cssText = previewSurface + 'z-index:1;';
+    bones.style.cssText = previewFit + 'z-index:1;';
     camera.append(video, bones);
+    // Reused for every estimate: the mirrored copy of the video PoseNet reads.
+    const frame = document.createElement('canvas');
 
     const guide = element('div');
     guide.dataset.manjuPoseGuide = 'true';
     panel.append(element('style', guideStyles), guide, camera);
-    this.preview = {panel, video, bones, guide};
+    this.preview = {panel, video, bones, guide, frame};
     this.showPreviewPanel(false);
     parent.append(panel);
     return video;
@@ -685,7 +710,7 @@ class ManjuPose {
     try {
       if (!await duringStartup(this.ready) || signal.aborted) return;
       if (!this.preview) return;
-      const {panel, video, bones, guide} = this.preview;
+      const {panel, video, bones, guide, frame} = this.preview;
       panel.dataset.manjuPoseGate = actor;
       feedback = createPoseGuide(guide, actor, this.classifier.classes, () => abort.abort());
       this.showPreviewPanel(true);
@@ -701,14 +726,15 @@ class ManjuPose {
       clearTimeout(timer);
       timer = setTimeout(() => abort.abort(), poseTimeoutMs);
       while (!signal.aborted) {
-        // PoseNet reads the video element's width and height when scaling keypoints.
-        if (video.width !== video.videoWidth) video.width = video.videoWidth;
-        if (video.height !== video.videoHeight) video.height = video.videoHeight;
-        const frame = await Promise.race([model.estimatePose(video, false), stopped]);
-        if (!frame || signal.aborted) break;
-        drawPoseBones(bones, video, frame.pose);
+        // PoseNet scales keypoints with the sample's own width and height, which
+        // the mirrored canvas carries in pixels.
+        const sample = mirrorPoseFrame(frame, video);
+        if (!sample) throw new Error('The pose camera frame is unavailable.');
+        const estimate = await Promise.race([model.estimatePose(sample, false), stopped]);
+        if (!estimate || signal.aborted) break;
+        drawPoseBones(bones, video, estimate.pose);
         const now = performance.now();
-        const predictions = await Promise.race([model.predict(frame.posenetOutput), stopped]);
+        const predictions = await Promise.race([model.predict(estimate.posenetOutput), stopped]);
         if (!predictions || signal.aborted) break;
         const recognized = holdPose(predictions, now);
         updatePoseFeedback(feedback, predictions, recognized);
