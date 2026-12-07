@@ -315,11 +315,7 @@ scenes:
             markerY: -109
             cardSeconds: 3.4
             remainingSeconds: 2.6
-            bottomX: -144
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -167
-            cardY: 34
             cardScale: 100
             line1_text: ああ、こわい、こわい！こわいのを、ひとつ片づけよう
             line1_x: 107
@@ -347,11 +343,7 @@ scenes:
             markerY: -72.5
             cardSeconds: 3.4
             remainingSeconds: 2.6
-            bottomX: -141
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -163.5
-            cardY: 34
             cardScale: 100
             line1_text: むぐむぐ。ああ、まだこわい。もうひとつ。……むぐむぐ
             line1_x: 107
@@ -379,11 +371,7 @@ scenes:
             markerY: -138
             cardSeconds: 3.4
             remainingSeconds: 4.6
-            bottomX: -176
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -204.5
-            cardY: 34
             cardScale: 100
             line1_text: |-
               戸のすき間から、三人がのぞきます。
@@ -413,11 +401,7 @@ scenes:
             markerY: -130.5
             cardSeconds: 3.4
             remainingSeconds: 3.6
-            bottomX: -168
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -195
-            cardY: 34
             cardScale: 100
             line1_text: おい！　こわいって言ったろう！
             line1_x: -148
@@ -443,11 +427,7 @@ scenes:
             markerY: -36.5
             cardSeconds: 3.4
             remainingSeconds: 2.6
-            bottomX: -149
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -173
-            cardY: 34
             cardScale: 100
             line1_text: 松つぁん。本当にこわいものを、今度こそ、言ってみな
             line1_x: -84
@@ -502,8 +482,8 @@ scenes:
                       - stage: Intertitle
                       - Caption.show:
                           skin: CaptionBlank
-                          x: { ref: cue.cardX }
-                          y: { ref: cue.cardY }
+                          x: 0
+                          y: 0
                           scale: { ref: cue.cardScale }
                       - Caption.setText:
                           text: { ref: cue.captionText }
@@ -520,8 +500,8 @@ scenes:
                           then:
                             - Caption.show:
                                 skin: CaptionBlank
-                                x: { ref: cue.bottomX }
-                                y: { ref: cue.bottomY }
+                                x: 0
+                                y: -147
                                 scale: { ref: cue.bottomScale }
                             - Caption.setText:
                                 text: { ref: cue.captionText }

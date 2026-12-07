@@ -195,19 +195,18 @@ const styles = {
 
 const nativeSize = [480, 360];
 const bottomBandHeight = nativeSize[1] - captionArtwork.Bottom.height / 2;
-const bottomCaptionBox = {width: 460, height: bottomBandHeight, centerY: (bottomBandHeight - nativeSize[1]) / 2};
-const intertitleCaptionBox = {width: 428, height: 300, centerY: 0};
+const bottomCaptionY = (bottomBandHeight - nativeSize[1]) / 2;
+const bottomCaptionBox = {width: 460, height: bottomBandHeight};
+const intertitleCaptionBox = {width: 428, height: 300};
 const captionLayout = createSvgTextLayoutComposition();
 for (const name of ['narration', 'dialogue', 'intertitle']) {
   const {background, color, font, size, align} = styles[name];
   captionLayout.defineStyle({name, backgroundColor: background, textColor: color, font, fontPercent: size, alignment: align});
 }
 
-function inlineCaptionPlacement(text, styleName, box) {
+function inlineCaptionScale(text, styleName, box) {
   const {width, height} = captionLayout.layoutText({text, styleName, nativeSize});
-  const scale = Math.min(1, box.width / width, box.height / height);
-  // App's SVG text skin starts at the actor's top-left position.
-  return {x: -width * scale / 2, y: box.centerY + height * scale / 2, scale: scale * 100};
+  return 100 * Math.min(1, box.width / width, box.height / height);
 }
 
 const speakerIds = {松: 'Matsu', 吉: 'Kichi', 八: 'Hachi', 熊: 'Kuma'};
@@ -467,7 +466,7 @@ function captionActions(cue, cardArtwork, speech, motions = {}) {
   const {captionText, kind, seconds, verticalSkin, markerX, markerY, cardSeconds, remainingSeconds} = cue;
   const {bottom = [], left = [], full = []} = motions;
   const bottomCue = [
-    show('Caption', 'CaptionBlank', cue.bottomX, cue.bottomY, cue.bottomScale),
+    show('Caption', 'CaptionBlank', 0, bottomCaptionY, cue.bottomScale),
     setText(captionText, kind), ...bottom,
     call('finishInlineCaption', {seconds}),
   ];
@@ -477,7 +476,7 @@ function captionActions(cue, cardArtwork, speech, motions = {}) {
   ];
   const intertitleCue = [
     ...cardArtwork.hide, stage('Intertitle'),
-    show('Caption', 'CaptionBlank', cue.cardX, cue.cardY, cue.cardScale), setText(captionText, 'intertitle'),
+    show('Caption', 'CaptionBlank', 0, 0, cue.cardScale), setText(captionText, 'intertitle'),
     call('finishInlineCaption', {seconds: cardSeconds}),
     cardArtwork.restore, ...full, wait(remainingSeconds),
   ];
@@ -493,7 +492,7 @@ function sharedCaptions(scene, cues, cardArtwork) {
   const cueRef = field => ref('cue', field);
   const captionFields = [
     'text', 'kind', 'captionText', 'seconds', 'verticalSkin', 'markerX', 'markerY', 'cardSeconds', 'remainingSeconds',
-    'bottomX', 'bottomY', 'bottomScale', 'cardX', 'cardY', 'cardScale',
+    'bottomScale', 'cardScale',
   ];
   const display = Object.fromEntries(
     captionFields.map(field => [field, cueRef(field)]),
@@ -626,12 +625,11 @@ for (const [index, scene] of scenes.entries()) {
     assets[verticalSkin] = costume('Caption', 'assets/subtitles/'+image,2);
     const cardSeconds = Math.min(cue.seconds - 1.25, cue.text.length <= 25 ? 2.4 : 3.4);
     const captionText = cue.text.trimEnd() + ' ▼';
-    const bottomPlacement = inlineCaptionPlacement(captionText, cue.kind, bottomCaptionBox);
-    const cardPlacement = inlineCaptionPlacement(captionText, 'intertitle', intertitleCaptionBox);
+    const bottomScale = inlineCaptionScale(captionText, cue.kind, bottomCaptionBox);
+    const cardScale = inlineCaptionScale(captionText, 'intertitle', intertitleCaptionBox);
     const timedCue = {
       ...cue, verticalSkin, ...marker, captionText, cardSeconds, remainingSeconds: cue.seconds - cardSeconds,
-      bottomX: bottomPlacement.x, bottomY: bottomPlacement.y, bottomScale: bottomPlacement.scale,
-      cardX: cardPlacement.x, cardY: cardPlacement.y, cardScale: cardPlacement.scale,
+      bottomScale, cardScale,
     };
     if (!cue.revealProp && !cue.revealPoses && !cue.reaction && !cue.sandalHop && !cue.imagination) {
       captionRun.push(timedCue);

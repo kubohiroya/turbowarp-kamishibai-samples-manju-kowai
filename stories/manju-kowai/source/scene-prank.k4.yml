@@ -271,11 +271,7 @@ scenes:
             markerY: -123.5
             cardSeconds: 3.4
             remainingSeconds: 3.6
-            bottomX: -160
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -185.5
-            cardY: 34
             cardScale: 100
             line1_text: |-
               三人は小銭を出し合い、表通りで
@@ -305,11 +301,7 @@ scenes:
             markerY: -116
             cardSeconds: 3.4
             remainingSeconds: 3.6
-            bottomX: -152
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -176
-            cardY: 34
             cardScale: 100
             line1_text: 戸はそっと。畳も鳴らすなよ
             line1_x: -121
@@ -335,11 +327,7 @@ scenes:
             markerY: -138
             cardSeconds: 3.4
             remainingSeconds: 4.6
-            bottomX: -176
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -204.5
-            cardY: 34
             cardScale: 100
             line1_text: |-
               吉が、枕もとにお盆をすべらせます。
@@ -369,11 +357,7 @@ scenes:
             markerY: -109
             cardSeconds: 3.4
             remainingSeconds: 3.6
-            bottomX: -152
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -176
-            cardY: 34
             cardScale: 100
             line1_text: しめしめ。どんな顔をするかな
             line1_x: 142
@@ -426,8 +410,8 @@ scenes:
                       - stage: Intertitle
                       - Caption.show:
                           skin: CaptionBlank
-                          x: { ref: cue.cardX }
-                          y: { ref: cue.cardY }
+                          x: 0
+                          y: 0
                           scale: { ref: cue.cardScale }
                       - Caption.setText:
                           text: { ref: cue.captionText }
@@ -444,8 +428,8 @@ scenes:
                           then:
                             - Caption.show:
                                 skin: CaptionBlank
-                                x: { ref: cue.bottomX }
-                                y: { ref: cue.bottomY }
+                                x: 0
+                                y: -147
                                 scale: { ref: cue.bottomScale }
                             - Caption.setText:
                                 text: { ref: cue.captionText }

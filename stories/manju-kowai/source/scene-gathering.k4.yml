@@ -172,11 +172,7 @@ scenes:
             markerY: -145
             cardSeconds: 3.4
             remainingSeconds: 4.6
-            bottomX: -184
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -214
-            cardY: 34
             cardScale: 100
             line1_text: |-
               江戸、深川。仕事あがりの夕暮れ。
@@ -198,11 +194,7 @@ scenes:
             markerY: -123.5
             cardSeconds: 3.4
             remainingSeconds: 3.6
-            bottomX: -160
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -185.5
-            cardY: 34
             cardScale: 100
             line1_text: 松つぁん、こっちへお上がりよ。四畳半でも、膝を寄せりゃ座れるさ
             line1_x: -7
@@ -238,8 +230,8 @@ scenes:
                       - stage: Intertitle
                       - Caption.show:
                           skin: CaptionBlank
-                          x: { ref: cue.cardX }
-                          y: { ref: cue.cardY }
+                          x: 0
+                          y: 0
                           scale: { ref: cue.cardScale }
                       - Caption.setText:
                           text: { ref: cue.captionText }
@@ -256,8 +248,8 @@ scenes:
                           then:
                             - Caption.show:
                                 skin: CaptionBlank
-                                x: { ref: cue.bottomX }
-                                y: { ref: cue.bottomY }
+                                x: 0
+                                y: -147
                                 scale: { ref: cue.bottomScale }
                             - Caption.setText:
                                 text: { ref: cue.captionText }
@@ -325,8 +317,8 @@ scenes:
                 - stage: Intertitle
                 - Caption.show:
                     skin: CaptionBlank
-                    x: -176
-                    y: 34
+                    x: 0
+                    y: 0
                     scale: 100
                 - Caption.setText:
                     text: |-
@@ -369,8 +361,8 @@ scenes:
                     then:
                       - Caption.show:
                           skin: CaptionBlank
-                          x: -152
-                          y: -116.5
+                          x: 0
+                          y: -147
                           scale: 100
                       - Caption.setText:
                           text: |-
@@ -489,8 +481,8 @@ scenes:
                 - stage: Intertitle
                 - Caption.show:
                     skin: CaptionBlank
-                    x: -185.5
-                    y: 34
+                    x: 0
+                    y: 0
                     scale: 100
                 - Caption.setText:
                     text: |-
@@ -509,8 +501,8 @@ scenes:
                     then:
                       - Caption.show:
                           skin: CaptionBlank
-                          x: -160
-                          y: -116.5
+                          x: 0
+                          y: -147
                           scale: 100
                       - Caption.setText:
                           text: |-

@@ -242,11 +242,7 @@ scenes:
             markerY: -116
             cardSeconds: 3.4
             remainingSeconds: 2.6
-            bottomX: -160
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -185.5
-            cardY: 34
             cardScale: 100
             line1_text: じゃあ、松つぁんは何がこわい？
             line1_x: -118
@@ -268,11 +264,7 @@ scenes:
             markerY: -72.5
             cardSeconds: 0.75
             remainingSeconds: 1.25
-            bottomX: -103.5
-            bottomY: -125.5
             bottomScale: 100
-            cardX: -119.5
-            cardY: 23
             cardScale: 100
             line1_text: ま、ま、ま……
             line1_x: 169
@@ -325,8 +317,8 @@ scenes:
                       - stage: Intertitle
                       - Caption.show:
                           skin: CaptionBlank
-                          x: { ref: cue.cardX }
-                          y: { ref: cue.cardY }
+                          x: 0
+                          y: 0
                           scale: { ref: cue.cardScale }
                       - Caption.setText:
                           text: { ref: cue.captionText }
@@ -343,8 +335,8 @@ scenes:
                           then:
                             - Caption.show:
                                 skin: CaptionBlank
-                                x: { ref: cue.bottomX }
-                                y: { ref: cue.bottomY }
+                                x: 0
+                                y: -147
                                 scale: { ref: cue.bottomScale }
                             - Caption.setText:
                                 text: { ref: cue.captionText }
@@ -413,8 +405,8 @@ scenes:
                 - stage: Intertitle
                 - Caption.show:
                     skin: CaptionBlank
-                    x: -157.5
-                    y: 23
+                    x: 0
+                    y: 0
                     scale: 100
                 - Caption.setText:
                     text: 松「まんじゅうが、こわい！」 ▼
@@ -449,8 +441,8 @@ scenes:
                     then:
                       - Caption.show:
                           skin: CaptionBlank
-                          x: -136
-                          y: -125.5
+                          x: 0
+                          y: -147
                           scale: 100
                       - Caption.setText:
                           text: 松「まんじゅうが、こわい！」 ▼
@@ -547,11 +539,7 @@ scenes:
             markerY: -101.5
             cardSeconds: 3.4
             remainingSeconds: 2.6
-            bottomX: -144
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -167
-            cardY: 34
             cardScale: 100
             line1_text: まんじゅう？　あの、丸くて、中にあんこの入ったやつかい？
             line1_x: 0
@@ -571,11 +559,7 @@ scenes:
             markerY: -80
             cardSeconds: 3.4
             remainingSeconds: 3.6
-            bottomX: -160
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -185.5
-            cardY: 34
             cardScale: 100
             line1_text: 丸いって言うな！　思い出しちまう。ああ、膝までがくがくしてきた
             line1_x: 169
@@ -595,11 +579,7 @@ scenes:
             markerY: -109
             cardSeconds: 3.4
             remainingSeconds: 3.6
-            bottomX: -165
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -192
-            cardY: 34
             cardScale: 100
             line1_text: |-
               松つぁんは袖で顔をかくして立ち上がり、
@@ -637,8 +617,8 @@ scenes:
                       - stage: Intertitle
                       - Caption.show:
                           skin: CaptionBlank
-                          x: { ref: cue.cardX }
-                          y: { ref: cue.cardY }
+                          x: 0
+                          y: 0
                           scale: { ref: cue.cardScale }
                       - Caption.setText:
                           text: { ref: cue.captionText }
@@ -655,8 +635,8 @@ scenes:
                           then:
                             - Caption.show:
                                 skin: CaptionBlank
-                                x: { ref: cue.bottomX }
-                                y: { ref: cue.bottomY }
+                                x: 0
+                                y: -147
                                 scale: { ref: cue.bottomScale }
                             - Caption.setText:
                                 text: { ref: cue.captionText }

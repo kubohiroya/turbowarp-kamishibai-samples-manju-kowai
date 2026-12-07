@@ -278,11 +278,7 @@ scenes:
             markerY: -123.5
             cardSeconds: 3.4
             remainingSeconds: 4.6
-            bottomX: -168
-            bottomY: -116.5
             bottomScale: 100
-            cardX: -195
-            cardY: 34
             cardScale: 100
             line1_text: |-
               松つぁんは、口のはしのあんこをぬぐい、
@@ -300,11 +296,7 @@ scenes:
             markerY: -123.5
             cardSeconds: 2.4
             remainingSeconds: 2.6
-            bottomX: -160
-            bottomY: -125.5
             bottomScale: 100
-            cardX: -185.5
-            cardY: 23
             cardScale: 100
             line1_text: そうさなあ。今はここらで……
             line1_x: 52
@@ -340,8 +332,8 @@ scenes:
                       - stage: Intertitle
                       - Caption.show:
                           skin: CaptionBlank
-                          x: { ref: cue.cardX }
-                          y: { ref: cue.cardY }
+                          x: 0
+                          y: 0
                           scale: { ref: cue.cardScale }
                       - Caption.setText:
                           text: { ref: cue.captionText }
@@ -358,8 +350,8 @@ scenes:
                           then:
                             - Caption.show:
                                 skin: CaptionBlank
-                                x: { ref: cue.bottomX }
-                                y: { ref: cue.bottomY }
+                                x: 0
+                                y: -147
                                 scale: { ref: cue.bottomScale }
                             - Caption.setText:
                                 text: { ref: cue.captionText }
@@ -430,8 +422,8 @@ scenes:
                 - stage: Intertitle
                 - Caption.show:
                     skin: CaptionBlank
-                    x: -157.5
-                    y: 23
+                    x: 0
+                    y: 0
                     scale: 100
                 - Caption.setText:
                     text: 松「熱いお茶が、一杯こわい」 ▼
@@ -448,8 +440,8 @@ scenes:
                     then:
                       - Caption.show:
                           skin: CaptionBlank
-                          x: -136
-                          y: -125.5
+                          x: 0
+                          y: -147
                           scale: 100
                       - Caption.setText:
                           text: 松「熱いお茶が、一杯こわい」 ▼
@@ -493,8 +485,8 @@ scenes:
                 - stage: Intertitle
                 - Caption.show:
                     skin: CaptionBlank
-                    x: -195
-                    y: 34
+                    x: 0
+                    y: 0
                     scale: 100
                 - Caption.setText:
                     text: |-
@@ -513,8 +505,8 @@ scenes:
                     then:
                       - Caption.show:
                           skin: CaptionBlank
-                          x: -168
-                          y: -116.5
+                          x: 0
+                          y: -147
                           scale: 100
                       - Caption.setText:
                           text: |-
