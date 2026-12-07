@@ -673,11 +673,6 @@ bubbleStyles:
     placement: HEADER_LIKE
     visualStyle: NO_BUBBLE
     textStyle: narration
-    continueIndicator:
-      frames:
-        - DialogueNextA
-        - DialogueNextB
-      frameIntervalSeconds: 0.24
   InlineCaptionAdvance:
     placement: CENTER
     visualStyle: NO_BUBBLE
@@ -700,18 +695,13 @@ bubbleStyles:
       unit: CHARACTER
       layout: RESERVED
       intervalSeconds: 0.035
-    continueIndicator:
-      frames:
-        - DialogueNextA
-        - DialogueNextB
-      frameIntervalSeconds: 0.24
   gatheringKichi:
     styles:
       - Dialogue
     placement: 0
     distance: 14
     tailLength: 19
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - 0
       - 5
@@ -721,7 +711,7 @@ bubbleStyles:
     placement: 0
     distance: 7
     tailLength: 18
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - 0
       - 5
@@ -731,7 +721,7 @@ bubbleStyles:
     placement: 12
     distance: 25
     tailLength: 48
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - 46
       - 5
@@ -741,7 +731,7 @@ bubbleStyles:
     placement: 0
     distance: 18
     tailLength: 27
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - 0
       - 5
@@ -751,7 +741,7 @@ bubbleStyles:
     placement: 0
     distance: 23
     tailLength: 40
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - 0
       - 5
@@ -761,7 +751,7 @@ bubbleStyles:
     placement: 348
     distance: 17
     tailLength: 27
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - -75
       - 5
@@ -771,7 +761,7 @@ bubbleStyles:
     placement: 12
     distance: 28
     tailLength: 53
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - 4
       - 5
@@ -781,7 +771,7 @@ bubbleStyles:
     placement: 0
     distance: 46
     tailLength: 54
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - 0
       - 5
@@ -791,7 +781,7 @@ bubbleStyles:
     placement: 348
     distance: 7
     tailLength: 18
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - -68
       - 5
@@ -801,7 +791,7 @@ bubbleStyles:
     placement: 12
     distance: 7
     tailLength: 18
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - 20
       - 5
@@ -811,7 +801,7 @@ bubbleStyles:
     placement: 0
     distance: 20
     tailLength: 35
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - 0
       - 5
@@ -821,7 +811,7 @@ bubbleStyles:
     placement: 348
     distance: 23
     tailLength: 41
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - -32
       - 5
@@ -831,7 +821,7 @@ bubbleStyles:
     placement: 348
     distance: 7
     tailLength: 18
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - -6
       - 5
@@ -841,7 +831,7 @@ bubbleStyles:
     placement: 348
     distance: 25
     tailLength: 47
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - 16
       - 5
@@ -851,7 +841,7 @@ bubbleStyles:
     placement: 12
     distance: 14
     tailLength: 18
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - 19
       - 5
@@ -861,7 +851,7 @@ bubbleStyles:
     placement: 0
     distance: 22
     tailLength: 39
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - 0
       - 5
@@ -871,7 +861,7 @@ bubbleStyles:
     placement: 0
     distance: 8
     tailLength: 18
-    maxWidth: 235
+    maxWidth: 263
     offset:
       - 0
       - 5

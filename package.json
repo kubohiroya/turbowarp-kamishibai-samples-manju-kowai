@@ -26,6 +26,7 @@
   "devDependencies": {
     "@kubohiroya/turbowarp-kamishibai-site-navigation": "^0.4.0",
     "@kubohiroya/sb3-toolchain": "^0.28.0",
+    "@kubohiroya/turbowarp-bubble": "0.22.4",
     "@kubohiroya/turbowarp-sb3-save-format": "0.4.0",
     "@kubohiroya/turbowarp-svg-text": "0.17.0",
     "@turbowarp/packager": "3.13.0",

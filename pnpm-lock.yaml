@@ -18,6 +18,9 @@ importers:
       '@kubohiroya/sb3-toolchain':
         specifier: ^0.28.0
         version: 0.28.0
+      '@kubohiroya/turbowarp-bubble':
+        specifier: 0.22.4
+        version: 0.22.4
       '@kubohiroya/turbowarp-kamishibai-site-navigation':
         specifier: ^0.4.0
         version: 0.4.0
@@ -123,6 +126,21 @@ packages:
       '@kubohiroya/turbowarp-runtime-expression':
         optional: true
 
+  '@kubohiroya/turbowarp-bubble@0.22.4':
+    resolution: {integrity: sha512-sKoz+HmdKy8WHnf2BWgtVlIDH6lkCQs/libDnsQbPKKyVRncYYDggfbANQA0cufoaIci7E3mn/YJU4tQuSYakg==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      '@kubohiroya/turbowarp-asset-cache': ^0.10.1
+      '@kubohiroya/turbowarp-async-input': ^0.15.0
+      '@kubohiroya/turbowarp-runtime-expression': ^0.12.1
+    peerDependenciesMeta:
+      '@kubohiroya/turbowarp-asset-cache':
+        optional: true
+      '@kubohiroya/turbowarp-async-input':
+        optional: true
+      '@kubohiroya/turbowarp-runtime-expression':
+        optional: true
+
   '@kubohiroya/turbowarp-extension-loader@0.12.0':
     resolution: {integrity: sha512-mgt5y2oToh8DM9Sa9N8zV1CRMo6GC/zPO2RfLgCFC5gsgI58eP6/OHEX/OjFJGYteh4upBohgz35I2QrCFMZXg==}
     engines: {node: '>=26'}
@@ -147,6 +165,10 @@ packages:
 
   '@kubohiroya/turbowarp-svg-text@0.17.0':
     resolution: {integrity: sha512-oUBoYwz/lG+mLJOpYi9hJZ6xOn+Gy/wBrzUgzgnc8jSXNjmX03DljwJwSfueFUZpNt29e3NC7vBWL80gkhhJRw==}
+    engines: {node: '>=24'}
+
+  '@kubohiroya/turbowarp-svg-text@0.17.1':
+    resolution: {integrity: sha512-UWXOO8Mh5aE7xoriKclcPn8fyCuv23hur8XKCEV0IEuhRQy7XQsmeNAT5AW60Ewy13kodXL6a0CeIinCO98DeQ==}
     engines: {node: '>=24'}
 
   '@napi-rs/wasm-runtime@1.2.6':
@@ -996,6 +1018,11 @@ snapshots:
       '@cto.af/linebreak': 4.0.3
       '@kubohiroya/turbowarp-svg-text': 0.17.0
 
+  '@kubohiroya/turbowarp-bubble@0.22.4':
+    dependencies:
+      '@cto.af/linebreak': 4.0.3
+      '@kubohiroya/turbowarp-svg-text': 0.17.1
+
   '@kubohiroya/turbowarp-extension-loader@0.12.0': {}
 
   '@kubohiroya/turbowarp-kamishibai-app@3.2.5':
@@ -1016,6 +1043,8 @@ snapshots:
       '@turbowarp/jszip': 3.12.0
 
   '@kubohiroya/turbowarp-svg-text@0.17.0': {}
+
+  '@kubohiroya/turbowarp-svg-text@0.17.1': {}
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:

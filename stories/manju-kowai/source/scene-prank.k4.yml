@@ -260,11 +260,11 @@ scenes:
         items:
           - text: |-
               三人は小銭を出し合い、表通りで
-              蒸したてのまんじゅうを買いました。
+              蒸したてのまんじゅうを買いました。⁠▼
             kind: narration
             captionText: |-
               三人は小銭を出し合い、表通りで
-              蒸したてのまんじゅうを買いました。 ▼
+              蒸したてのまんじゅうを買いました。▼
             seconds: 7
             verticalSkin: Vertical4Line2
             markerX: -204.25
@@ -290,11 +290,11 @@ scenes:
             line2_style: prankHachi
           - text: |-
               八「戸はそっと。畳も鳴らすなよ」
-              熊「おい、おまえの腹が鳴ったぞ」
+              熊「おい、おまえの腹が鳴ったぞ」⁠▼
             kind: dialogue
             captionText: |-
               八「戸はそっと。畳も鳴らすなよ」
-              熊「おい、おまえの腹が鳴ったぞ」 ▼
+              熊「おい、おまえの腹が鳴ったぞ」▼
             seconds: 7
             verticalSkin: Vertical4Line3
             markerX: -204.25
@@ -303,24 +303,24 @@ scenes:
             remainingSeconds: 3.6
             bottomScale: 100
             cardScale: 100
-            line1_text: 戸はそっと。畳も鳴らすなよ
+            line1_text: 戸はそっと。畳も鳴らすなよ⁠▼
             line1_x: -121
             line1_y: 76
             line1_seconds: 3.5
             line1_style: prankHachi
             line2_visible: true
-            line2_text: おい、おまえの腹が鳴ったぞ
+            line2_text: おい、おまえの腹が鳴ったぞ⁠▼
             line2_x: -54
             line2_y: 37
             line2_seconds: 3.5
             line2_style: prankKuma
           - text: |-
               吉が、枕もとにお盆をすべらせます。
-              まんじゅうは、くずれそうなほど山盛り。
+              まんじゅうは、くずれそうなほど山盛り。⁠▼
             kind: narration
             captionText: |-
               吉が、枕もとにお盆をすべらせます。
-              まんじゅうは、くずれそうなほど山盛り。 ▼
+              まんじゅうは、くずれそうなほど山盛り。▼
             seconds: 8
             verticalSkin: Vertical4Line4
             markerX: -204.25
@@ -346,11 +346,11 @@ scenes:
             line2_style: prankHachi
           - text: |-
               吉「しめしめ。どんな顔をするかな」
-              熊「しっ。起きるぞ、耳をすませ」
+              熊「しっ。起きるぞ、耳をすませ」⁠▼
             kind: dialogue
             captionText: |-
               吉「しめしめ。どんな顔をするかな」
-              熊「しっ。起きるぞ、耳をすませ」 ▼
+              熊「しっ。起きるぞ、耳をすませ」▼
             seconds: 7
             verticalSkin: Vertical4Line5
             markerX: -204.25
@@ -359,13 +359,13 @@ scenes:
             remainingSeconds: 3.6
             bottomScale: 100
             cardScale: 100
-            line1_text: しめしめ。どんな顔をするかな
+            line1_text: しめしめ。どんな顔をするかな⁠▼
             line1_x: 142
             line1_y: 28
             line1_seconds: 3.5
             line1_style: prankKichi
             line2_visible: true
-            line2_text: しっ。起きるぞ、耳をすませ
+            line2_text: しっ。起きるぞ、耳をすませ⁠▼
             line2_x: -54
             line2_y: 37
             line2_seconds: 3.5

@@ -193,7 +193,7 @@ scenes:
           - include:
               macro: finishSpeech
               args:
-                text: よせよせ、蛇はごめんだ！ほら、こうやって曲がるだろ？
+                text: よせよせ、蛇はごめんだ！ほら、こうやって曲がるだろ？⁠▼
                 seconds: 6
                 style: frightsKichi
         else:
@@ -210,7 +210,7 @@ scenes:
                 - Caption.setText:
                     text: |-
                       吉「よせよせ、蛇はごめんだ！
-                      ほら、こうやって曲がるだろ？」 ▼
+                      ほら、こうやって曲がるだろ？」▼
                     style: intertitle
                 - include:
                     macro: finishInlineCaption
@@ -240,7 +240,7 @@ scenes:
                       - Caption.setText:
                           text: |-
                             吉「よせよせ、蛇はごめんだ！
-                            ほら、こうやって曲がるだろ？」 ▼
+                            ほら、こうやって曲がるだろ？」▼
                           style: dialogue
                       - Kichi.animate:
                           to:
@@ -348,7 +348,7 @@ scenes:
           - include:
               macro: finishSpeech
               args:
-                text: おれは蜘蛛だ。糸が一本、首にさわっただけでも、ひゃあっ！
+                text: おれは蜘蛛だ。糸が一本、首にさわっただけでも、ひゃあっ！⁠▼
                 seconds: 7
                 style: frightsHachi
         else:
@@ -365,7 +365,7 @@ scenes:
                 - Caption.setText:
                     text: |-
                       八「おれは蜘蛛だ。糸が一本、
-                      首にさわっただけでも、ひゃあっ！」 ▼
+                      首にさわっただけでも、ひゃあっ！」▼
                     style: intertitle
                 - include:
                     macro: finishInlineCaption
@@ -394,7 +394,7 @@ scenes:
                       - Caption.setText:
                           text: |-
                             八「おれは蜘蛛だ。糸が一本、
-                            首にさわっただけでも、ひゃあっ！」 ▼
+                            首にさわっただけでも、ひゃあっ！」▼
                           style: dialogue
                       - Hachi.animate:
                           to:
@@ -508,7 +508,7 @@ scenes:
           - include:
               macro: finishSpeech
               args:
-                text: お、おれは雷。鳴る前から、もうへそを押さえちまう
+                text: お、おれは雷。鳴る前から、もうへそを押さえちまう⁠▼
                 seconds: 6
                 style: frightsKuma
         else:
@@ -525,7 +525,7 @@ scenes:
                 - Caption.setText:
                     text: |-
                       熊「お、おれは雷。鳴る前から、
-                      もうへそを押さえちまう」 ▼
+                      もうへそを押さえちまう」▼
                     style: intertitle
                 - include:
                     macro: finishInlineCaption
@@ -563,7 +563,7 @@ scenes:
                       - Caption.setText:
                           text: |-
                             熊「お、おれは雷。鳴る前から、
-                            もうへそを押さえちまう」 ▼
+                            もうへそを押さえちまう」▼
                           style: dialogue
                       - Kuma.animate:
                           to:
@@ -680,11 +680,11 @@ scenes:
         items:
           - text: |-
               行灯の火がちらり。三人ともびくり。
-              松つぁんだけが、鼻で笑います。
+              松つぁんだけが、鼻で笑います。⁠▼
             kind: narration
             captionText: |-
               行灯の火がちらり。三人ともびくり。
-              松つぁんだけが、鼻で笑います。 ▼
+              松つぁんだけが、鼻で笑います。▼
             seconds: 7
             verticalSkin: Vertical2Line5
             markerX: -204.25
@@ -702,11 +702,11 @@ scenes:
             line1_style: frightsKichi
           - text: |-
               松「おもしろいねえ。こわいものってのは
-              人によって、ずいぶん違うもんだ」
+              人によって、ずいぶん違うもんだ」⁠▼
             kind: dialogue
             captionText: |-
               松「おもしろいねえ。こわいものってのは
-              人によって、ずいぶん違うもんだ」 ▼
+              人によって、ずいぶん違うもんだ」▼
             seconds: 7
             verticalSkin: Vertical2Line6
             markerX: -204.25
@@ -715,7 +715,7 @@ scenes:
             remainingSeconds: 3.6
             bottomScale: 100
             cardScale: 100
-            line1_text: おもしろいねえ。こわいものってのは人によって、ずいぶん違うもんだ
+            line1_text: おもしろいねえ。こわいものってのは人によって、ずいぶん違うもんだ⁠▼
             line1_x: 181
             line1_y: 48
             line1_seconds: 7

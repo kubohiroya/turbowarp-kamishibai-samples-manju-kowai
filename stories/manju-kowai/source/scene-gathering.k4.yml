@@ -161,11 +161,11 @@ scenes:
         items:
           - text: |-
               江戸、深川。仕事あがりの夕暮れ。
-              裏長屋の井戸ばたに、涼しい風が通ります。
+              裏長屋の井戸ばたに、涼しい風が通ります。⁠▼
             kind: narration
             captionText: |-
               江戸、深川。仕事あがりの夕暮れ。
-              裏長屋の井戸ばたに、涼しい風が通ります。 ▼
+              裏長屋の井戸ばたに、涼しい風が通ります。▼
             seconds: 8
             verticalSkin: Vertical1Line2
             markerX: -204.25
@@ -183,11 +183,11 @@ scenes:
             line1_style: gatheringKichi
           - text: |-
               吉「松つぁん、こっちへお上がりよ。
-              四畳半でも、膝を寄せりゃ座れるさ」
+              四畳半でも、膝を寄せりゃ座れるさ」⁠▼
             kind: dialogue
             captionText: |-
               吉「松つぁん、こっちへお上がりよ。
-              四畳半でも、膝を寄せりゃ座れるさ」 ▼
+              四畳半でも、膝を寄せりゃ座れるさ」▼
             seconds: 7
             verticalSkin: Vertical1Line3
             markerX: -204.25
@@ -196,7 +196,7 @@ scenes:
             remainingSeconds: 3.6
             bottomScale: 100
             cardScale: 100
-            line1_text: 松つぁん、こっちへお上がりよ。四畳半でも、膝を寄せりゃ座れるさ
+            line1_text: 松つぁん、こっちへお上がりよ。四畳半でも、膝を寄せりゃ座れるさ⁠▼
             line1_x: -7
             line1_y: 59
             line1_seconds: 7
@@ -307,7 +307,7 @@ scenes:
               args:
                 text: |-
                   松つぁんは土間で草鞋をぬぎ、
-                  三人の輪に、するりと入りました。
+                  三人の輪に、するりと入りました。⁠▼
                 seconds: 7
         else:
           - if:
@@ -323,7 +323,7 @@ scenes:
                 - Caption.setText:
                     text: |-
                       松つぁんは土間で草鞋をぬぎ、
-                      三人の輪に、するりと入りました。 ▼
+                      三人の輪に、するりと入りました。▼
                     style: intertitle
                 - include:
                     macro: finishInlineCaption
@@ -367,7 +367,7 @@ scenes:
                       - Caption.setText:
                           text: |-
                             松つぁんは土間で草鞋をぬぎ、
-                            三人の輪に、するりと入りました。 ▼
+                            三人の輪に、するりと入りました。▼
                           style: narration
                       - Matsu.animate:
                           to:
@@ -470,7 +470,7 @@ scenes:
               args:
                 x: 25
                 y: 79
-                text: 今日は井戸の桶を引いたらさ、縄の先から、するするっと蛇が……
+                text: 今日は井戸の桶を引いたらさ、縄の先から、するするっと蛇が……⁠▼
                 seconds: 7
                 style: gatheringHachi
         else:
@@ -487,7 +487,7 @@ scenes:
                 - Caption.setText:
                     text: |-
                       八「今日は井戸の桶を引いたらさ、
-                      縄の先から、するするっと蛇が……」 ▼
+                      縄の先から、するするっと蛇が……」▼
                     style: intertitle
                 - include:
                     macro: finishInlineCaption
@@ -507,7 +507,7 @@ scenes:
                       - Caption.setText:
                           text: |-
                             八「今日は井戸の桶を引いたらさ、
-                            縄の先から、するするっと蛇が……」 ▼
+                            縄の先から、するするっと蛇が……」▼
                           style: dialogue
                       - include:
                           macro: finishInlineCaption

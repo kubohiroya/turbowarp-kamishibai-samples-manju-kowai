@@ -2,6 +2,7 @@ import {currentClassifier} from './pose/classifier-release.mjs';
 import {execFileSync} from 'node:child_process';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
+import {UnicodeLineBreakProvider, wrapText} from '@kubohiroya/turbowarp-bubble/composition';
 import {createSvgTextLayoutComposition} from '@kubohiroya/turbowarp-svg-text/composition';
 import {Document, isMap, visit} from 'yaml';
 import musicCredit from './music-credit.json' with {type: 'json'};
@@ -211,9 +212,43 @@ function inlineCaptionScale(text, styleName, box) {
 
 const speakerIds = {松: 'Matsu', 吉: 'Kichi', 八: 'Hachi', 熊: 'Kuma'};
 const voiceStyleName = (scene, speaker) => scene.id + speakerIds[speaker];
+const continueMark = '▼';
+// Keep the marker with the preceding character when the bubble wraps Japanese text.
+const bubbleText = text => text.trimEnd() + '\u2060' + continueMark;
+const measureDialogueText = text => captionLayout.layoutText({text, styleName: 'default', nativeSize}).lines[0].width;
+const dialogueMarkerWidth = measureDialogueText(bubbleText(''));
+const dialogueLineBreaks = new UnicodeLineBreakProvider('ja');
+const dialogueGraphemes = new Intl.Segmenter('ja', {granularity: 'grapheme'});
+const minimumTextBeforeMarker = 3;
+
+function dialogueWithContinueMark(text, maxWidth) {
+  const body = text.trimEnd();
+  const markedText = bubbleText(body);
+  if (maxWidth === undefined) return markedText;
+  let tailStart = body.length;
+  let remaining = minimumTextBeforeMarker;
+  for (const {index, segment} of [...dialogueGraphemes.segment(body)].reverse()) {
+    tailStart = index;
+    if (!/^[\p{P}\s]+$/u.test(segment)) remaining--;
+    if (remaining === 0) break;
+  }
+  const width = maxWidth + dialogueMarkerWidth;
+  const layoutOptions = {text: markedText, maxWidth: width, measureText: measureDialogueText, locale: 'ja'};
+  const {lines} = wrapText(layoutOptions);
+  if (lines.at(-1).start <= tailStart || measureDialogueText(markedText.slice(tailStart)) > width) {
+    return markedText;
+  }
+  // Keep standard break opportunities everywhere except inside the closing phrase.
+  const lineBreakProvider = {
+    getBreakOpportunities: value => dialogueLineBreaks.getBreakOpportunities(value)
+      .filter(({position, required}) => required || position <= tailStart),
+  };
+  return wrapText({...layoutOptions, lineBreakProvider}).lines.map(line => line.text).join('\n');
+}
+
 const continueIndicator = {frames: ['DialogueNextA', 'DialogueNextB'], frameIntervalSeconds: 0.24};
 const bubbleStyles = {
-  NarrationAtTop: {placement: 'HEADER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration', continueIndicator},
+  NarrationAtTop: {placement: 'HEADER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration'},
   InlineCaptionAdvance: {placement: 'CENTER', visualStyle: 'NO_BUBBLE', textStyle: 'captionAdvanceBlank'},
   VerticalMarker: {
     placement: 'down', distance: 0, tailLength: 1, visualStyle: 'NO_BUBBLE',
@@ -222,13 +257,13 @@ const bubbleStyles = {
   Dialogue: {
     textStyle: 'bubble', textLocale: 'ja',
     reveal: {unit: 'CHARACTER', layout: 'RESERVED', intervalSeconds: 0.035},
-    continueIndicator,
   },
   ...Object.fromEntries(
     scenes.flatMap(scene => Object.entries(scene.voices).map(([speaker, voice]) => {
       const {placement, distance, tailLength, maxWidth, offset} = voice;
       return [voiceStyleName(scene, speaker), {
-        styles: ['Dialogue'], placement, distance, tailLength, maxWidth,
+        styles: ['Dialogue'], placement, distance, tailLength,
+        ...(maxWidth === undefined ? {} : {maxWidth: maxWidth + dialogueMarkerWidth}),
         ...(offset ? {offset} : {}),
       }];
     })),
@@ -248,8 +283,9 @@ function dialogueLines(scene, cue) {
   }
   return lines.map(line => {
     // Authored anchors use the illustration's top-left as the origin.
-    const [x, y] = scene.voices[line.name].anchor;
-    return {speaker: speakerIds[line.name], text: line.text.replaceAll('\n','').replace(/」$/u,''),
+    const {anchor: [x, y], maxWidth} = scene.voices[line.name];
+    const text = dialogueWithContinueMark(line.text.replaceAll('\n','').replace(/」$/u,''), maxWidth);
+    return {speaker: speakerIds[line.name], text,
       x: x - 240, y: 180 - y, seconds: cue.seconds / lines.length,
       style: voiceStyleName(scene, line.name)};
   });
@@ -263,7 +299,7 @@ function sayLine({x, y, text, seconds, style}, motion = []) {
 
 function speechActions(scene, cue, motion) {
   return cue.kind === 'narration'
-    ? narrationActions(cue.text, cue.seconds, motion)
+    ? narrationActions(bubbleText(cue.text), cue.seconds, motion)
     : dialogueLines(scene, cue).flatMap(line => sayLine(line, line.speaker === cue.reaction ? motion : []));
 }
 
@@ -506,6 +542,7 @@ function sharedCaptions(scene, cues, cardArtwork) {
   const sampleSpeaker = Object.keys(scene.voices)[0];
   const rows = cues.map(cue => {
     const row = Object.fromEntries(captionFields.map(field => [field, cue[field]]));
+    row.text = bubbleText(cue.text);
     const lines = cue.kind === 'dialogue' ? dialogueLines(scene, cue) : [];
     for (let index = 0; index < maxLines; index++) {
       const prefix = 'line' + (index + 1) + '_';
@@ -624,7 +661,7 @@ for (const [index, scene] of scenes.entries()) {
     const marker = verticalCaption(cue.text, path.join(generated,image));
     assets[verticalSkin] = costume('Caption', 'assets/subtitles/'+image,2);
     const cardSeconds = Math.min(cue.seconds - 1.25, cue.text.length <= 25 ? 2.4 : 3.4);
-    const captionText = cue.text.trimEnd() + ' ▼';
+    const captionText = cue.text.trimEnd() + continueMark;
     const bottomScale = inlineCaptionScale(captionText, cue.kind, bottomCaptionBox);
     const cardScale = inlineCaptionScale(captionText, 'intertitle', intertitleCaptionBox);
     const timedCue = {

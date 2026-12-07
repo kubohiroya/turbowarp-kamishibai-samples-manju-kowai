@@ -231,11 +231,11 @@ scenes:
         items:
           - text: |-
               吉「じゃあ、松つぁんは何がこわい？」
-              松「ここだけの話だよ。おれは……」
+              松「ここだけの話だよ。おれは……」⁠▼
             kind: dialogue
             captionText: |-
               吉「じゃあ、松つぁんは何がこわい？」
-              松「ここだけの話だよ。おれは……」 ▼
+              松「ここだけの話だよ。おれは……」▼
             seconds: 6
             verticalSkin: Vertical3Line2
             markerX: -204.25
@@ -244,20 +244,20 @@ scenes:
             remainingSeconds: 2.6
             bottomScale: 100
             cardScale: 100
-            line1_text: じゃあ、松つぁんは何がこわい？
+            line1_text: じゃあ、松つぁんは何がこわい？⁠▼
             line1_x: -118
             line1_y: 11
             line1_seconds: 3
             line1_style: confessionKichi
             line2_visible: true
-            line2_text: ここだけの話だよ。おれは……
+            line2_text: ここだけの話だよ。おれは……⁠▼
             line2_x: 169
             line2_y: 70
             line2_seconds: 3
             line2_style: confessionMatsu
-          - text: 松「ま、ま、ま……」
+          - text: 松「ま、ま、ま……」⁠▼
             kind: dialogue
-            captionText: 松「ま、ま、ま……」 ▼
+            captionText: 松「ま、ま、ま……」▼
             seconds: 2
             verticalSkin: Vertical3Line3
             markerX: -192
@@ -266,7 +266,7 @@ scenes:
             remainingSeconds: 1.25
             bottomScale: 100
             cardScale: 100
-            line1_text: ま、ま、ま……
+            line1_text: ま、ま、ま……⁠▼
             line1_x: 169
             line1_y: 70
             line1_seconds: 2
@@ -394,7 +394,7 @@ scenes:
           - include:
               macro: finishSpeech
               args:
-                text: まんじゅうが、こわい！
+                text: まんじゅうが、こわい！⁠▼
                 seconds: 4
                 style: confessionMatsu
         else:
@@ -409,7 +409,7 @@ scenes:
                     y: 0
                     scale: 100
                 - Caption.setText:
-                    text: 松「まんじゅうが、こわい！」 ▼
+                    text: 松「まんじゅうが、こわい！」▼
                     style: intertitle
                 - include:
                     macro: finishInlineCaption
@@ -445,7 +445,7 @@ scenes:
                           y: -147
                           scale: 100
                       - Caption.setText:
-                          text: 松「まんじゅうが、こわい！」 ▼
+                          text: 松「まんじゅうが、こわい！」▼
                           style: dialogue
                       - Matsu.animate:
                           to:
@@ -528,11 +528,11 @@ scenes:
         items:
           - text: |-
               熊「まんじゅう？　あの、丸くて、
-              中にあんこの入ったやつかい？」
+              中にあんこの入ったやつかい？」⁠▼
             kind: dialogue
             captionText: |-
               熊「まんじゅう？　あの、丸くて、
-              中にあんこの入ったやつかい？」 ▼
+              中にあんこの入ったやつかい？」▼
             seconds: 6
             verticalSkin: Vertical3Line5
             markerX: -204.25
@@ -541,18 +541,18 @@ scenes:
             remainingSeconds: 2.6
             bottomScale: 100
             cardScale: 100
-            line1_text: まんじゅう？　あの、丸くて、中にあんこの入ったやつかい？
+            line1_text: まんじゅう？　あの、丸くて、中にあんこの入ったやつかい？⁠▼
             line1_x: 0
             line1_y: -8
             line1_seconds: 6
             line1_style: confessionKuma
           - text: |-
               松「丸いって言うな！　思い出しちまう。
-              ああ、膝までがくがくしてきた」
+              ああ、膝までがくがくしてきた」⁠▼
             kind: dialogue
             captionText: |-
               松「丸いって言うな！　思い出しちまう。
-              ああ、膝までがくがくしてきた」 ▼
+              ああ、膝までがくがくしてきた」▼
             seconds: 7
             verticalSkin: Vertical3Line6
             markerX: -204.25
@@ -561,18 +561,18 @@ scenes:
             remainingSeconds: 3.6
             bottomScale: 100
             cardScale: 100
-            line1_text: 丸いって言うな！　思い出しちまう。ああ、膝までがくがくしてきた
+            line1_text: 丸いって言うな！　思い出しちまう。ああ、膝までがくがくしてきた⁠▼
             line1_x: 169
             line1_y: 70
             line1_seconds: 7
             line1_style: confessionMatsu
           - text: |-
               松つぁんは袖で顔をかくして立ち上がり、
-              隣の自分の家へ帰ってしまいました。
+              隣の自分の家へ帰ってしまいました。⁠▼
             kind: narration
             captionText: |-
               松つぁんは袖で顔をかくして立ち上がり、
-              隣の自分の家へ帰ってしまいました。 ▼
+              隣の自分の家へ帰ってしまいました。▼
             seconds: 7
             verticalSkin: Vertical3Line7
             markerX: -204.25

@@ -304,11 +304,11 @@ scenes:
         items:
           - text: |-
               松「ああ、こわい、こわい！
-              こわいのを、ひとつ片づけよう」
+              こわいのを、ひとつ片づけよう」⁠▼
             kind: dialogue
             captionText: |-
               松「ああ、こわい、こわい！
-              こわいのを、ひとつ片づけよう」 ▼
+              こわいのを、ひとつ片づけよう」▼
             seconds: 6
             verticalSkin: Vertical5Line2
             markerX: -204.25
@@ -317,7 +317,7 @@ scenes:
             remainingSeconds: 2.6
             bottomScale: 100
             cardScale: 100
-            line1_text: ああ、こわい、こわい！こわいのを、ひとつ片づけよう
+            line1_text: ああ、こわい、こわい！こわいのを、ひとつ片づけよう⁠▼
             line1_x: 107
             line1_y: 78
             line1_seconds: 6
@@ -332,11 +332,11 @@ scenes:
             line2_style: discoveryMatsu
           - text: |-
               松「むぐむぐ。ああ、まだこわい。
-              もうひとつ。……むぐむぐ」
+              もうひとつ。……むぐむぐ」⁠▼
             kind: dialogue
             captionText: |-
               松「むぐむぐ。ああ、まだこわい。
-              もうひとつ。……むぐむぐ」 ▼
+              もうひとつ。……むぐむぐ」▼
             seconds: 6
             verticalSkin: Vertical5Line3
             markerX: -204.25
@@ -345,7 +345,7 @@ scenes:
             remainingSeconds: 2.6
             bottomScale: 100
             cardScale: 100
-            line1_text: むぐむぐ。ああ、まだこわい。もうひとつ。……むぐむぐ
+            line1_text: むぐむぐ。ああ、まだこわい。もうひとつ。……むぐむぐ⁠▼
             line1_x: 107
             line1_y: 78
             line1_seconds: 6
@@ -360,11 +360,11 @@ scenes:
             line2_style: discoveryMatsu
           - text: |-
               戸のすき間から、三人がのぞきます。
-              お盆に残っていたのは、食べかすばかり。
+              お盆に残っていたのは、食べかすばかり。⁠▼
             kind: narration
             captionText: |-
               戸のすき間から、三人がのぞきます。
-              お盆に残っていたのは、食べかすばかり。 ▼
+              お盆に残っていたのは、食べかすばかり。▼
             seconds: 8
             verticalSkin: Vertical5Line4
             markerX: -204.25
@@ -390,11 +390,11 @@ scenes:
             line2_style: discoveryMatsu
           - text: |-
               吉「おい！　こわいって言ったろう！」
-              八「こりゃあ、こっちが一杯食ったな」
+              八「こりゃあ、こっちが一杯食ったな」⁠▼
             kind: dialogue
             captionText: |-
               吉「おい！　こわいって言ったろう！」
-              八「こりゃあ、こっちが一杯食ったな」 ▼
+              八「こりゃあ、こっちが一杯食ったな」▼
             seconds: 7
             verticalSkin: Vertical5Line5
             markerX: -204.25
@@ -403,24 +403,24 @@ scenes:
             remainingSeconds: 3.6
             bottomScale: 100
             cardScale: 100
-            line1_text: おい！　こわいって言ったろう！
+            line1_text: おい！　こわいって言ったろう！⁠▼
             line1_x: -148
             line1_y: 24
             line1_seconds: 3.5
             line1_style: discoveryKichi
             line2_visible: true
-            line2_text: こりゃあ、こっちが一杯食ったな
+            line2_text: こりゃあ、こっちが一杯食ったな⁠▼
             line2_x: -122
             line2_y: 60
             line2_seconds: 3.5
             line2_style: discoveryHachi
           - text: |-
               熊「松つぁん。本当にこわいものを、
-              今度こそ、言ってみな」
+              今度こそ、言ってみな」⁠▼
             kind: dialogue
             captionText: |-
               熊「松つぁん。本当にこわいものを、
-              今度こそ、言ってみな」 ▼
+              今度こそ、言ってみな」▼
             seconds: 6
             verticalSkin: Vertical5Line6
             markerX: -204.25
@@ -429,7 +429,7 @@ scenes:
             remainingSeconds: 2.6
             bottomScale: 100
             cardScale: 100
-            line1_text: 松つぁん。本当にこわいものを、今度こそ、言ってみな
+            line1_text: 松つぁん。本当にこわいものを、今度こそ、言ってみな⁠▼
             line1_x: -84
             line1_y: 31
             line1_seconds: 6
