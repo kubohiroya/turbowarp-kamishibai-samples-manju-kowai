@@ -233,13 +233,21 @@ scenes:
               吉「じゃあ、松つぁんは何がこわい？」
               松「ここだけの話だよ。おれは……」
             kind: dialogue
-            captionStyle: BottomDialogue
+            captionText: |-
+              吉「じゃあ、松つぁんは何がこわい？」
+              松「ここだけの話だよ。おれは……」 ▼
             seconds: 6
             verticalSkin: Vertical3Line2
             markerX: -204.25
             markerY: -116
             cardSeconds: 3.4
             remainingSeconds: 2.6
+            bottomX: -160
+            bottomY: -116.5
+            bottomScale: 100
+            cardX: -185.5
+            cardY: 34
+            cardScale: 100
             line1_text: じゃあ、松つぁんは何がこわい？
             line1_x: -118
             line1_y: 11
@@ -253,13 +261,19 @@ scenes:
             line2_style: confessionMatsu
           - text: 松「ま、ま、ま……」
             kind: dialogue
-            captionStyle: BottomDialogue
+            captionText: 松「ま、ま、ま……」 ▼
             seconds: 2
             verticalSkin: Vertical3Line3
             markerX: -192
             markerY: -72.5
             cardSeconds: 0.75
             remainingSeconds: 1.25
+            bottomX: -103.5
+            bottomY: -125.5
+            bottomScale: 100
+            cardX: -119.5
+            cardY: 23
+            cardScale: 100
             line1_text: ま、ま、ま……
             line1_x: 169
             line1_y: 70
@@ -309,24 +323,36 @@ scenes:
                     then:
                       - include: { macro: hideConfessionArtwork }
                       - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: { ref: cue.cardX }
+                          y: { ref: cue.cardY }
+                          scale: { ref: cue.cardScale }
+                      - Caption.setText:
+                          text: { ref: cue.captionText }
+                          style: intertitle
                       - include:
-                          macro: showCaption
+                          macro: finishInlineCaption
                           args:
-                            text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
-                            style: IntertitleCaption
                       - include: { macro: restoreConfessionArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: { ref: cue.bottomX }
+                                y: { ref: cue.bottomY }
+                                scale: { ref: cue.bottomScale }
+                            - Caption.setText:
+                                text: { ref: cue.captionText }
+                                style: { ref: cue.kind }
                             - include:
-                                macro: showCaption
+                                macro: finishInlineCaption
                                 args:
-                                  text: { ref: cue.text }
                                   seconds: { ref: cue.seconds }
-                                  style: { ref: cue.captionStyle }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -385,12 +411,18 @@ scenes:
               then:
                 - include: { macro: hideConfessionAfterRevealArtwork }
                 - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: -157.5
+                    y: 23
+                    scale: 100
+                - Caption.setText:
+                    text: 松「まんじゅうが、こわい！」 ▼
+                    style: intertitle
                 - include:
-                    macro: showCaption
+                    macro: finishInlineCaption
                     args:
-                      text: 松「まんじゅうが、こわい！」
                       seconds: 2.4
-                      style: IntertitleCaption
                 - include: { macro: restoreConfessionAfterRevealArtwork }
                 - Matsu.animate:
                     to:
@@ -415,6 +447,14 @@ scenes:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: -136
+                          y: -125.5
+                          scale: 100
+                      - Caption.setText:
+                          text: 松「まんじゅうが、こわい！」 ▼
+                          style: dialogue
                       - Matsu.animate:
                           to:
                             x: 118.825
@@ -434,11 +474,9 @@ scenes:
                           background: true
                           delaySeconds: 0.07
                       - include:
-                          macro: showCaption
+                          macro: finishInlineCaption
                           args:
-                            text: 松「まんじゅうが、こわい！」
                             seconds: 4
-                            style: BottomDialogue
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -500,13 +538,21 @@ scenes:
               熊「まんじゅう？　あの、丸くて、
               中にあんこの入ったやつかい？」
             kind: dialogue
-            captionStyle: BottomDialogue
+            captionText: |-
+              熊「まんじゅう？　あの、丸くて、
+              中にあんこの入ったやつかい？」 ▼
             seconds: 6
             verticalSkin: Vertical3Line5
             markerX: -204.25
             markerY: -101.5
             cardSeconds: 3.4
             remainingSeconds: 2.6
+            bottomX: -144
+            bottomY: -116.5
+            bottomScale: 100
+            cardX: -167
+            cardY: 34
+            cardScale: 100
             line1_text: まんじゅう？　あの、丸くて、中にあんこの入ったやつかい？
             line1_x: 0
             line1_y: -8
@@ -516,13 +562,21 @@ scenes:
               松「丸いって言うな！　思い出しちまう。
               ああ、膝までがくがくしてきた」
             kind: dialogue
-            captionStyle: BottomDialogue
+            captionText: |-
+              松「丸いって言うな！　思い出しちまう。
+              ああ、膝までがくがくしてきた」 ▼
             seconds: 7
             verticalSkin: Vertical3Line6
             markerX: -204.25
             markerY: -80
             cardSeconds: 3.4
             remainingSeconds: 3.6
+            bottomX: -160
+            bottomY: -116.5
+            bottomScale: 100
+            cardX: -185.5
+            cardY: 34
+            cardScale: 100
             line1_text: 丸いって言うな！　思い出しちまう。ああ、膝までがくがくしてきた
             line1_x: 169
             line1_y: 70
@@ -532,13 +586,21 @@ scenes:
               松つぁんは袖で顔をかくして立ち上がり、
               隣の自分の家へ帰ってしまいました。
             kind: narration
-            captionStyle: BottomNarration
+            captionText: |-
+              松つぁんは袖で顔をかくして立ち上がり、
+              隣の自分の家へ帰ってしまいました。 ▼
             seconds: 7
             verticalSkin: Vertical3Line7
             markerX: -204.25
             markerY: -109
             cardSeconds: 3.4
             remainingSeconds: 3.6
+            bottomX: -165
+            bottomY: -116.5
+            bottomScale: 100
+            cardX: -192
+            cardY: 34
+            cardScale: 100
             line1_text: |-
               松つぁんは袖で顔をかくして立ち上がり、
               隣の自分の家へ帰ってしまいました。
@@ -573,24 +635,36 @@ scenes:
                     then:
                       - include: { macro: hideConfessionAfterRevealArtwork }
                       - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: { ref: cue.cardX }
+                          y: { ref: cue.cardY }
+                          scale: { ref: cue.cardScale }
+                      - Caption.setText:
+                          text: { ref: cue.captionText }
+                          style: intertitle
                       - include:
-                          macro: showCaption
+                          macro: finishInlineCaption
                           args:
-                            text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
-                            style: IntertitleCaption
                       - include: { macro: restoreConfessionAfterRevealArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: { ref: cue.bottomX }
+                                y: { ref: cue.bottomY }
+                                scale: { ref: cue.bottomScale }
+                            - Caption.setText:
+                                text: { ref: cue.captionText }
+                                style: { ref: cue.kind }
                             - include:
-                                macro: showCaption
+                                macro: finishInlineCaption
                                 args:
-                                  text: { ref: cue.text }
                                   seconds: { ref: cue.seconds }
-                                  style: { ref: cue.captionStyle }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }

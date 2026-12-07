@@ -1,17 +1,16 @@
 # Generated from story-text.json by prepare.mjs.
 macros:
-  showCaption:
+  finishInlineCaption:
     params:
-      text: string
       seconds: number
-      style: string
     actions:
       - narration:
-          text: { param: text }
+          text: ⁠
           seconds: { param: seconds }
           styles:
-            - { param: style }
+            - InlineCaptionAdvance
           waitFor: advance
+      - Caption.hide: {}
   showNarration:
     params:
       text: string

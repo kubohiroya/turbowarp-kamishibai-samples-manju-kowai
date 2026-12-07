@@ -2,6 +2,7 @@ import {currentClassifier} from './pose/classifier-release.mjs';
 import {execFileSync} from 'node:child_process';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
+import {createSvgTextLayoutComposition} from '@kubohiroya/turbowarp-svg-text/composition';
 import {Document, isMap, visit} from 'yaml';
 import musicCredit from './music-credit.json' with {type: 'json'};
 import {layerBackdropName, layerCostumeName, pngSize} from './install-layers.mjs';
@@ -125,9 +126,13 @@ const showOverlay = (skin, initialTransparency) => [call('showTransitionOverlay'
 const fadeOverlay = (from, to, seconds) => transparency({from, to, seconds});
 
 const commonEffects = {
-  showCaption: {
-    params: {text: 'string', seconds: 'number', style: 'string'},
-    actions: [{narration: {text: param('text'), seconds: param('seconds'), styles: [param('style')], waitFor: 'advance'}}],
+  finishInlineCaption: {
+    params: {seconds: 'number'},
+    actions: [
+      // The text and its inline indicator are already drawn by Caption.setText.
+      {narration: {text: '\u2060', seconds: param('seconds'), styles: ['InlineCaptionAdvance'], waitFor: 'advance'}},
+      hide('Caption'),
+    ],
   },
   showNarration: {
     params: {text: 'string', seconds: 'number'},
@@ -184,21 +189,36 @@ const styles = {
   dialogue: {background: '#251B17', color: '#FFFBF3', font: 'sans-serif', size: 115, align: 'center'},
   bubble: {color: '#251B17', font: 'sans-serif', size: 95, align: 'center'},
   intertitle: {background: '#00000000', color: '#FFF1D8', font: 'serif', size: 135, align: 'center'},
-  verticalMarker: {background: '#00000000', color: '#00000000', font: 'sans-serif', size: 50},
+  captionAdvanceBlank: {background: '#00000000', color: '#00000000', font: 'sans-serif', size: 50},
   credits: {background: '#00000000', color: '#FFF1D8', font: 'sans-serif', size: 108, align: 'center'},
 };
+
+const nativeSize = [480, 360];
+const bottomBandHeight = nativeSize[1] - captionArtwork.Bottom.height / 2;
+const bottomCaptionBox = {width: 460, height: bottomBandHeight, centerY: (bottomBandHeight - nativeSize[1]) / 2};
+const intertitleCaptionBox = {width: 428, height: 300, centerY: 0};
+const captionLayout = createSvgTextLayoutComposition();
+for (const name of ['narration', 'dialogue', 'intertitle']) {
+  const {background, color, font, size, align} = styles[name];
+  captionLayout.defineStyle({name, backgroundColor: background, textColor: color, font, fontPercent: size, alignment: align});
+}
+
+function inlineCaptionPlacement(text, styleName, box) {
+  const {width, height} = captionLayout.layoutText({text, styleName, nativeSize});
+  const scale = Math.min(1, box.width / width, box.height / height);
+  // App's SVG text skin starts at the actor's top-left position.
+  return {x: -width * scale / 2, y: box.centerY + height * scale / 2, scale: scale * 100};
+}
 
 const speakerIds = {松: 'Matsu', 吉: 'Kichi', 八: 'Hachi', 熊: 'Kuma'};
 const voiceStyleName = (scene, speaker) => scene.id + speakerIds[speaker];
 const continueIndicator = {frames: ['DialogueNextA', 'DialogueNextB'], frameIntervalSeconds: 0.24};
 const bubbleStyles = {
   NarrationAtTop: {placement: 'HEADER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration', continueIndicator},
-  BottomNarration: {placement: 'FOOTER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration', maxWidth: 440, continueIndicator},
-  BottomDialogue: {styles: ['BottomNarration'], textStyle: 'dialogue'},
-  IntertitleCaption: {placement: 'CENTER', visualStyle: 'NO_BUBBLE', textStyle: 'intertitle', maxWidth: 414, continueIndicator},
+  InlineCaptionAdvance: {placement: 'CENTER', visualStyle: 'NO_BUBBLE', textStyle: 'captionAdvanceBlank'},
   VerticalMarker: {
     placement: 'down', distance: 0, tailLength: 1, visualStyle: 'NO_BUBBLE',
-    textStyle: 'verticalMarker', continueIndicator,
+    textStyle: 'captionAdvanceBlank', continueIndicator,
   },
   Dialogue: {
     textStyle: 'bubble', textLocale: 'ja',
@@ -444,16 +464,21 @@ function reactionActions(cue, layers, mode) {
 }
 
 function captionActions(cue, cardArtwork, speech, motions = {}) {
-  const {text, captionStyle, seconds, verticalSkin, markerX, markerY, cardSeconds, remainingSeconds} = cue;
+  const {captionText, kind, seconds, verticalSkin, markerX, markerY, cardSeconds, remainingSeconds} = cue;
   const {bottom = [], left = [], full = []} = motions;
-  const bottomCue = [...bottom, call('showCaption', {text, seconds, style: captionStyle})];
+  const bottomCue = [
+    show('Caption', 'CaptionBlank', cue.bottomX, cue.bottomY, cue.bottomScale),
+    setText(captionText, kind), ...bottom,
+    call('finishInlineCaption', {seconds}),
+  ];
   const leftCue = [
     show('Caption', verticalSkin, -192, 0), ...left,
     call('waitForVerticalCaption', {x: markerX, y: markerY, seconds}),
   ];
   const intertitleCue = [
     ...cardArtwork.hide, stage('Intertitle'),
-    call('showCaption', {text, seconds: cardSeconds, style: 'IntertitleCaption'}),
+    show('Caption', 'CaptionBlank', cue.cardX, cue.cardY, cue.cardScale), setText(captionText, 'intertitle'),
+    call('finishInlineCaption', {seconds: cardSeconds}),
     cardArtwork.restore, ...full, wait(remainingSeconds),
   ];
   return condition('Bubble', speech, [
@@ -466,7 +491,10 @@ function captionActions(cue, cardArtwork, speech, motions = {}) {
 function sharedCaptions(scene, cues, cardArtwork) {
   const maxLines = Math.max(...cues.map(cue => cue.kind === 'dialogue' ? dialogueLines(scene, cue).length : 0));
   const cueRef = field => ref('cue', field);
-  const captionFields = ['text', 'kind', 'captionStyle', 'seconds', 'verticalSkin', 'markerX', 'markerY', 'cardSeconds', 'remainingSeconds'];
+  const captionFields = [
+    'text', 'kind', 'captionText', 'seconds', 'verticalSkin', 'markerX', 'markerY', 'cardSeconds', 'remainingSeconds',
+    'bottomX', 'bottomY', 'bottomScale', 'cardX', 'cardY', 'cardScale',
+  ];
   const display = Object.fromEntries(
     captionFields.map(field => [field, cueRef(field)]),
   );
@@ -597,8 +625,14 @@ for (const [index, scene] of scenes.entries()) {
     const marker = verticalCaption(cue.text, path.join(generated,image));
     assets[verticalSkin] = costume('Caption', 'assets/subtitles/'+image,2);
     const cardSeconds = Math.min(cue.seconds - 1.25, cue.text.length <= 25 ? 2.4 : 3.4);
-    const captionStyle = cue.kind === 'narration' ? 'BottomNarration' : 'BottomDialogue';
-    const timedCue = {...cue, verticalSkin, ...marker, captionStyle, cardSeconds, remainingSeconds: cue.seconds - cardSeconds};
+    const captionText = cue.text.trimEnd() + ' ▼';
+    const bottomPlacement = inlineCaptionPlacement(captionText, cue.kind, bottomCaptionBox);
+    const cardPlacement = inlineCaptionPlacement(captionText, 'intertitle', intertitleCaptionBox);
+    const timedCue = {
+      ...cue, verticalSkin, ...marker, captionText, cardSeconds, remainingSeconds: cue.seconds - cardSeconds,
+      bottomX: bottomPlacement.x, bottomY: bottomPlacement.y, bottomScale: bottomPlacement.scale,
+      cardX: cardPlacement.x, cardY: cardPlacement.y, cardScale: cardPlacement.scale,
+    };
     if (!cue.revealProp && !cue.revealPoses && !cue.reaction && !cue.sandalHop && !cue.imagination) {
       captionRun.push(timedCue);
       continue;

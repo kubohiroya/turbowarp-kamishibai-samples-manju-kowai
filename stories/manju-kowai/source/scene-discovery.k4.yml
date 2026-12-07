@@ -306,13 +306,21 @@ scenes:
               松「ああ、こわい、こわい！
               こわいのを、ひとつ片づけよう」
             kind: dialogue
-            captionStyle: BottomDialogue
+            captionText: |-
+              松「ああ、こわい、こわい！
+              こわいのを、ひとつ片づけよう」 ▼
             seconds: 6
             verticalSkin: Vertical5Line2
             markerX: -204.25
             markerY: -109
             cardSeconds: 3.4
             remainingSeconds: 2.6
+            bottomX: -144
+            bottomY: -116.5
+            bottomScale: 100
+            cardX: -167
+            cardY: 34
+            cardScale: 100
             line1_text: ああ、こわい、こわい！こわいのを、ひとつ片づけよう
             line1_x: 107
             line1_y: 78
@@ -330,13 +338,21 @@ scenes:
               松「むぐむぐ。ああ、まだこわい。
               もうひとつ。……むぐむぐ」
             kind: dialogue
-            captionStyle: BottomDialogue
+            captionText: |-
+              松「むぐむぐ。ああ、まだこわい。
+              もうひとつ。……むぐむぐ」 ▼
             seconds: 6
             verticalSkin: Vertical5Line3
             markerX: -204.25
             markerY: -72.5
             cardSeconds: 3.4
             remainingSeconds: 2.6
+            bottomX: -141
+            bottomY: -116.5
+            bottomScale: 100
+            cardX: -163.5
+            cardY: 34
+            cardScale: 100
             line1_text: むぐむぐ。ああ、まだこわい。もうひとつ。……むぐむぐ
             line1_x: 107
             line1_y: 78
@@ -354,13 +370,21 @@ scenes:
               戸のすき間から、三人がのぞきます。
               お盆に残っていたのは、食べかすばかり。
             kind: narration
-            captionStyle: BottomNarration
+            captionText: |-
+              戸のすき間から、三人がのぞきます。
+              お盆に残っていたのは、食べかすばかり。 ▼
             seconds: 8
             verticalSkin: Vertical5Line4
             markerX: -204.25
             markerY: -138
             cardSeconds: 3.4
             remainingSeconds: 4.6
+            bottomX: -176
+            bottomY: -116.5
+            bottomScale: 100
+            cardX: -204.5
+            cardY: 34
+            cardScale: 100
             line1_text: |-
               戸のすき間から、三人がのぞきます。
               お盆に残っていたのは、食べかすばかり。
@@ -380,13 +404,21 @@ scenes:
               吉「おい！　こわいって言ったろう！」
               八「こりゃあ、こっちが一杯食ったな」
             kind: dialogue
-            captionStyle: BottomDialogue
+            captionText: |-
+              吉「おい！　こわいって言ったろう！」
+              八「こりゃあ、こっちが一杯食ったな」 ▼
             seconds: 7
             verticalSkin: Vertical5Line5
             markerX: -204.25
             markerY: -130.5
             cardSeconds: 3.4
             remainingSeconds: 3.6
+            bottomX: -168
+            bottomY: -116.5
+            bottomScale: 100
+            cardX: -195
+            cardY: 34
+            cardScale: 100
             line1_text: おい！　こわいって言ったろう！
             line1_x: -148
             line1_y: 24
@@ -402,13 +434,21 @@ scenes:
               熊「松つぁん。本当にこわいものを、
               今度こそ、言ってみな」
             kind: dialogue
-            captionStyle: BottomDialogue
+            captionText: |-
+              熊「松つぁん。本当にこわいものを、
+              今度こそ、言ってみな」 ▼
             seconds: 6
             verticalSkin: Vertical5Line6
             markerX: -204.25
             markerY: -36.5
             cardSeconds: 3.4
             remainingSeconds: 2.6
+            bottomX: -149
+            bottomY: -116.5
+            bottomScale: 100
+            cardX: -173
+            cardY: 34
+            cardScale: 100
             line1_text: 松つぁん。本当にこわいものを、今度こそ、言ってみな
             line1_x: -84
             line1_y: 31
@@ -460,24 +500,36 @@ scenes:
                     then:
                       - include: { macro: hideDiscoveryArtwork }
                       - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: { ref: cue.cardX }
+                          y: { ref: cue.cardY }
+                          scale: { ref: cue.cardScale }
+                      - Caption.setText:
+                          text: { ref: cue.captionText }
+                          style: intertitle
                       - include:
-                          macro: showCaption
+                          macro: finishInlineCaption
                           args:
-                            text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
-                            style: IntertitleCaption
                       - include: { macro: restoreDiscoveryArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: { ref: cue.bottomX }
+                                y: { ref: cue.bottomY }
+                                scale: { ref: cue.bottomScale }
+                            - Caption.setText:
+                                text: { ref: cue.captionText }
+                                style: { ref: cue.kind }
                             - include:
-                                macro: showCaption
+                                macro: finishInlineCaption
                                 args:
-                                  text: { ref: cue.text }
                                   seconds: { ref: cue.seconds }
-                                  style: { ref: cue.captionStyle }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }

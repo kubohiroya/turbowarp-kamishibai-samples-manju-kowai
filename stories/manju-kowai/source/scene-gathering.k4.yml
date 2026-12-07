@@ -163,13 +163,21 @@ scenes:
               江戸、深川。仕事あがりの夕暮れ。
               裏長屋の井戸ばたに、涼しい風が通ります。
             kind: narration
-            captionStyle: BottomNarration
+            captionText: |-
+              江戸、深川。仕事あがりの夕暮れ。
+              裏長屋の井戸ばたに、涼しい風が通ります。 ▼
             seconds: 8
             verticalSkin: Vertical1Line2
             markerX: -204.25
             markerY: -145
             cardSeconds: 3.4
             remainingSeconds: 4.6
+            bottomX: -184
+            bottomY: -116.5
+            bottomScale: 100
+            cardX: -214
+            cardY: 34
+            cardScale: 100
             line1_text: |-
               江戸、深川。仕事あがりの夕暮れ。
               裏長屋の井戸ばたに、涼しい風が通ります。
@@ -181,13 +189,21 @@ scenes:
               吉「松つぁん、こっちへお上がりよ。
               四畳半でも、膝を寄せりゃ座れるさ」
             kind: dialogue
-            captionStyle: BottomDialogue
+            captionText: |-
+              吉「松つぁん、こっちへお上がりよ。
+              四畳半でも、膝を寄せりゃ座れるさ」 ▼
             seconds: 7
             verticalSkin: Vertical1Line3
             markerX: -204.25
             markerY: -123.5
             cardSeconds: 3.4
             remainingSeconds: 3.6
+            bottomX: -160
+            bottomY: -116.5
+            bottomScale: 100
+            cardX: -185.5
+            cardY: 34
+            cardScale: 100
             line1_text: 松つぁん、こっちへお上がりよ。四畳半でも、膝を寄せりゃ座れるさ
             line1_x: -7
             line1_y: 59
@@ -220,24 +236,36 @@ scenes:
                     then:
                       - include: { macro: hideGatheringArtwork }
                       - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: { ref: cue.cardX }
+                          y: { ref: cue.cardY }
+                          scale: { ref: cue.cardScale }
+                      - Caption.setText:
+                          text: { ref: cue.captionText }
+                          style: intertitle
                       - include:
-                          macro: showCaption
+                          macro: finishInlineCaption
                           args:
-                            text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
-                            style: IntertitleCaption
                       - include: { macro: restoreGatheringArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: { ref: cue.bottomX }
+                                y: { ref: cue.bottomY }
+                                scale: { ref: cue.bottomScale }
+                            - Caption.setText:
+                                text: { ref: cue.captionText }
+                                style: { ref: cue.kind }
                             - include:
-                                macro: showCaption
+                                macro: finishInlineCaption
                                 args:
-                                  text: { ref: cue.text }
                                   seconds: { ref: cue.seconds }
-                                  style: { ref: cue.captionStyle }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -295,14 +323,20 @@ scenes:
               then:
                 - include: { macro: hideGatheringArtwork }
                 - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: -176
+                    y: 34
+                    scale: 100
+                - Caption.setText:
+                    text: |-
+                      松つぁんは土間で草鞋をぬぎ、
+                      三人の輪に、するりと入りました。 ▼
+                    style: intertitle
                 - include:
-                    macro: showCaption
+                    macro: finishInlineCaption
                     args:
-                      text: |-
-                        松つぁんは土間で草鞋をぬぎ、
-                        三人の輪に、するりと入りました。
                       seconds: 3.4
-                      style: IntertitleCaption
                 - include: { macro: restoreGatheringArtwork }
                 - Matsu.animate:
                     to:
@@ -333,6 +367,16 @@ scenes:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: -152
+                          y: -116.5
+                          scale: 100
+                      - Caption.setText:
+                          text: |-
+                            松つぁんは土間で草鞋をぬぎ、
+                            三人の輪に、するりと入りました。 ▼
+                          style: narration
                       - Matsu.animate:
                           to:
                             y: 18.708333333333336
@@ -358,13 +402,9 @@ scenes:
                           alternate: true
                           background: true
                       - include:
-                          macro: showCaption
+                          macro: finishInlineCaption
                           args:
-                            text: |-
-                              松つぁんは土間で草鞋をぬぎ、
-                              三人の輪に、するりと入りました。
                             seconds: 7
-                            style: BottomNarration
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -447,28 +487,40 @@ scenes:
               then:
                 - include: { macro: hideGatheringArtwork }
                 - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: -185.5
+                    y: 34
+                    scale: 100
+                - Caption.setText:
+                    text: |-
+                      八「今日は井戸の桶を引いたらさ、
+                      縄の先から、するするっと蛇が……」 ▼
+                    style: intertitle
                 - include:
-                    macro: showCaption
+                    macro: finishInlineCaption
                     args:
-                      text: |-
-                        八「今日は井戸の桶を引いたらさ、
-                        縄の先から、するするっと蛇が……」
                       seconds: 3.4
-                      style: IntertitleCaption
                 - include: { macro: restoreGatheringArtwork }
                 - wait: 3.6
               else:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: -160
+                          y: -116.5
+                          scale: 100
+                      - Caption.setText:
+                          text: |-
+                            八「今日は井戸の桶を引いたらさ、
+                            縄の先から、するするっと蛇が……」 ▼
+                          style: dialogue
                       - include:
-                          macro: showCaption
+                          macro: finishInlineCaption
                           args:
-                            text: |-
-                              八「今日は井戸の桶を引いたらさ、
-                              縄の先から、するするっと蛇が……」
                             seconds: 7
-                            style: BottomDialogue
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
