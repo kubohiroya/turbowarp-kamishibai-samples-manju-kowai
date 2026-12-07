@@ -97,6 +97,7 @@ function prepareStaticImages() {
 
 const stage = backdrop => ({stage: backdrop});
 const wait = seconds => ({wait: seconds});
+const narrationCue = (text, seconds, style) => ({text, seconds, styles: [style]});
 const show = (actor, skin, x, y, scale = 100) => ({[`${actor}.show`]: {skin, x, y, scale}});
 const bringToFront = actor => ({[`${actor}.setLayer`]: 'front'});
 const hide = actor => ({[`${actor}.hide`]: {}});
@@ -120,6 +121,13 @@ const transparency = value => ({[`${overlayActor}.setTransparency`]: value});
 const showOverlay = (skin, initialTransparency) => [call('showTransitionOverlay', {skin, initialTransparency})];
 const fadeOverlay = (from, to, seconds) => transparency({from, to, seconds});
 
+function panelNarration(narration, y, scale = 100) {
+  return [
+    show('Caption', 'NarrationPanel', 0, y, scale), bringToFront('Caption'),
+    {narration}, hide('Caption'),
+  ];
+}
+
 const commonEffects = {
   showBottomCaption: {
     params: {text: 'string', style: 'string'},
@@ -127,11 +135,9 @@ const commonEffects = {
   },
   showNarration: {
     params: {text: 'string', seconds: 'number'},
-    actions: [
-      show('Caption', 'NarrationPanel', 0, 128), bringToFront('Caption'),
-      {narration: {text: param('text'), seconds: param('seconds'), styles: ['NarrationAtTop'], waitFor: 'advance'}},
-      hide('Caption'),
-    ],
+    actions: panelNarration({
+      ...narrationCue(param('text'), param('seconds'), 'NarrationAtTop'), waitFor: 'advance',
+    }, 128),
   },
   finishCaption: {
     params: {seconds: 'number'},
@@ -190,6 +196,8 @@ const voiceStyleName = (scene, speaker) => scene.id + speakerIds[speaker];
 const continueIndicator = {frames: ['DialogueNextA', 'DialogueNextB'], frameIntervalSeconds: 0.24};
 const bubbleStyles = {
   NarrationAtTop: {placement: 'HEADER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration', continueIndicator},
+  NarrationAtBottom: {placement: 'FOOTER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration', maxWidth: 440},
+  NarrationOnCard: {placement: 'CENTER', visualStyle: 'NO_BUBBLE', textStyle: 'intertitle', maxWidth: 420},
   Dialogue: {
     textStyle: 'bubble', textLocale: 'ja',
     reveal: {unit: 'CHARACTER', layout: 'RESERVED', intervalSeconds: 0.035},
@@ -433,20 +441,31 @@ function reactionActions(cue, layers, mode) {
   });
 }
 
+function byCueKind(kind, narration, dialogue) {
+  if (typeof kind === 'string') return kind === 'narration' ? narration : dialogue;
+  return [conditional({compare: {left: kind, operator: '==', right: 'narration'}}, narration, dialogue)];
+}
+
 function captionActions(cue, cardArtwork, speech, motions = {}) {
   const {text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds} = cue;
   const {bottom = [], left = [], full = []} = motions;
-  const bottomCue = [call('showBottomCaption', {text, style: kind}), ...bottom];
-  const leftCue = [show('Caption',verticalSkin,-192,0), ...left];
+  // Timed captions use the scene's playback keys. The panel fits in the reserved footer.
+  const bottomCue = byCueKind(kind,
+    [...bottom, ...panelNarration(narrationCue(text, seconds, 'NarrationAtBottom'), -147, 80)],
+    [call('showBottomCaption', {text, style: kind}), ...bottom, wait(seconds), hide('Caption')],
+  );
+  const leftCue = [show('Caption', verticalSkin, -192, 0), ...left, wait(seconds), hide('Caption')];
   const intertitleCue = [
-    ...cardArtwork.hide, call('showIntertitle', {text, seconds: cardSeconds}),
+    ...cardArtwork.hide,
+    ...byCueKind(kind,
+      [stage('Intertitle'), ...panelNarration(narrationCue(text, cardSeconds, 'NarrationOnCard'), 0)],
+      [call('showIntertitle', {text, seconds: cardSeconds})],
+    ),
     cardArtwork.restore, ...full, wait(remainingSeconds),
   ];
   return condition('Bubble', speech, [
     condition('Intertitle', intertitleCue, [
-      condition('Bottom', bottomCue, [condition('Left', leftCue, full)]),
-      wait(seconds),
-      conditional({any: ['Bottom', 'Left'].map(captionModeIs)}, [hide('Caption')]),
+      condition('Bottom', bottomCue, [condition('Left', leftCue, [...full, wait(seconds)])]),
     ]),
   ]);
 }
@@ -475,10 +494,9 @@ function sharedCaptions(scene, cues, cardArtwork) {
     }
     return row;
   });
-  return each('cue', rows, [captionActions(display, cardArtwork, [
-    conditional({compare: {left: display.kind, operator: '==', right: 'narration'}},
-      narrationActions(display.text, display.seconds), bubble),
-  ])]);
+  return each('cue', rows, [captionActions(display, cardArtwork,
+    byCueKind(display.kind, narrationActions(display.text, display.seconds), bubble),
+  )]);
 }
 
 for (const [mode,,,y] of modes) {

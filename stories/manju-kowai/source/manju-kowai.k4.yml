@@ -673,6 +673,16 @@ bubbleStyles:
         - DialogueNextA
         - DialogueNextB
       frameIntervalSeconds: 0.24
+  NarrationAtBottom:
+    placement: FOOTER_LIKE
+    visualStyle: NO_BUBBLE
+    textStyle: narration
+    maxWidth: 440
+  NarrationOnCard:
+    placement: CENTER
+    visualStyle: NO_BUBBLE
+    textStyle: intertitle
+    maxWidth: 420
   Dialogue:
     textStyle: bubble
     textLocale: ja

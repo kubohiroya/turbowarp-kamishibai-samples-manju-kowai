@@ -302,22 +302,57 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hideConfessionArtwork }
-                      - include:
-                          macro: showIntertitle
-                          args:
-                            text: { ref: cue.text }
-                            seconds: { ref: cue.cardSeconds }
+                      - if:
+                          condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: NarrationPanel
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setLayer: front
+                            - narration:
+                                text: { ref: cue.text }
+                                seconds: { ref: cue.cardSeconds }
+                                styles:
+                                  - NarrationOnCard
+                            - Caption.hide: {}
+                          else:
+                            - include:
+                                macro: showIntertitle
+                                args:
+                                  text: { ref: cue.text }
+                                  seconds: { ref: cue.cardSeconds }
                       - include: { macro: restoreConfessionArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
-                            - include:
-                                macro: showBottomCaption
-                                args:
-                                  text: { ref: cue.text }
-                                  style: { ref: cue.kind }
+                            - if:
+                                condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                                then:
+                                  - Caption.show:
+                                      skin: NarrationPanel
+                                      x: 0
+                                      y: -147
+                                      scale: 80
+                                  - Caption.setLayer: front
+                                  - narration:
+                                      text: { ref: cue.text }
+                                      seconds: { ref: cue.seconds }
+                                      styles:
+                                        - NarrationAtBottom
+                                  - Caption.hide: {}
+                                else:
+                                  - include:
+                                      macro: showBottomCaption
+                                      args:
+                                        text: { ref: cue.text }
+                                        style: { ref: cue.kind }
+                                  - wait: { ref: cue.seconds }
+                                  - Caption.hide: {}
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -327,15 +362,10 @@ scenes:
                                       x: -192
                                       y: 0
                                       scale: 100
-                                else: []
-                      - wait: { ref: cue.seconds }
-                      - if:
-                          condition:
-                            any:
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                          then:
-                            - Caption.hide: {}
+                                  - wait: { ref: cue.seconds }
+                                  - Caption.hide: {}
+                                else:
+                                  - wait: { ref: cue.seconds }
     - WallShadows.setSkin: WallShadowsConfession
     - Matsu.setSkin: MatsuConfession
     - wait: 0.2
@@ -428,6 +458,8 @@ scenes:
                           alternate: true
                           background: true
                           delaySeconds: 0.07
+                      - wait: 4
+                      - Caption.hide: {}
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -455,6 +487,8 @@ scenes:
                                 alternate: true
                                 background: true
                                 delaySeconds: 0.07
+                            - wait: 4
+                            - Caption.hide: {}
                           else:
                             - Matsu.animate:
                                 to:
@@ -474,14 +508,7 @@ scenes:
                                 alternate: true
                                 background: true
                                 delaySeconds: 0.07
-                - wait: 4
-                - if:
-                    condition:
-                      any:
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                    then:
-                      - Caption.hide: {}
+                            - wait: 4
     - broadcastMessageAndWait: manjuPoseMatsu
     - forEach:
         as: cue
@@ -553,22 +580,57 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hideConfessionAfterRevealArtwork }
-                      - include:
-                          macro: showIntertitle
-                          args:
-                            text: { ref: cue.text }
-                            seconds: { ref: cue.cardSeconds }
+                      - if:
+                          condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: NarrationPanel
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setLayer: front
+                            - narration:
+                                text: { ref: cue.text }
+                                seconds: { ref: cue.cardSeconds }
+                                styles:
+                                  - NarrationOnCard
+                            - Caption.hide: {}
+                          else:
+                            - include:
+                                macro: showIntertitle
+                                args:
+                                  text: { ref: cue.text }
+                                  seconds: { ref: cue.cardSeconds }
                       - include: { macro: restoreConfessionAfterRevealArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
-                            - include:
-                                macro: showBottomCaption
-                                args:
-                                  text: { ref: cue.text }
-                                  style: { ref: cue.kind }
+                            - if:
+                                condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                                then:
+                                  - Caption.show:
+                                      skin: NarrationPanel
+                                      x: 0
+                                      y: -147
+                                      scale: 80
+                                  - Caption.setLayer: front
+                                  - narration:
+                                      text: { ref: cue.text }
+                                      seconds: { ref: cue.seconds }
+                                      styles:
+                                        - NarrationAtBottom
+                                  - Caption.hide: {}
+                                else:
+                                  - include:
+                                      macro: showBottomCaption
+                                      args:
+                                        text: { ref: cue.text }
+                                        style: { ref: cue.kind }
+                                  - wait: { ref: cue.seconds }
+                                  - Caption.hide: {}
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -578,15 +640,10 @@ scenes:
                                       x: -192
                                       y: 0
                                       scale: 100
-                                else: []
-                      - wait: { ref: cue.seconds }
-                      - if:
-                          condition:
-                            any:
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                          then:
-                            - Caption.hide: {}
+                                  - wait: { ref: cue.seconds }
+                                  - Caption.hide: {}
+                                else:
+                                  - wait: { ref: cue.seconds }
     - include:
         macro: showTransitionOverlay
         args:

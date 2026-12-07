@@ -241,6 +241,8 @@ scenes:
                           repeat: 5
                           alternate: true
                           background: true
+                      - wait: 6
+                      - Caption.hide: {}
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -260,6 +262,8 @@ scenes:
                                 repeat: 5
                                 alternate: true
                                 background: true
+                            - wait: 6
+                            - Caption.hide: {}
                           else:
                             - Kichi.animate:
                                 to:
@@ -271,14 +275,7 @@ scenes:
                                 repeat: 5
                                 alternate: true
                                 background: true
-                - wait: 6
-                - if:
-                    condition:
-                      any:
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                    then:
-                      - Caption.hide: {}
+                            - wait: 6
     - broadcastMessageAndWait: manjuPoseKichi
     - ImagineBackdrop.show:
         skin: ImagineGradient
@@ -380,6 +377,8 @@ scenes:
                           repeat: 5
                           alternate: true
                           background: true
+                      - wait: 7
+                      - Caption.hide: {}
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -398,6 +397,8 @@ scenes:
                                 repeat: 5
                                 alternate: true
                                 background: true
+                            - wait: 7
+                            - Caption.hide: {}
                           else:
                             - Hachi.animate:
                                 to:
@@ -408,14 +409,7 @@ scenes:
                                 repeat: 5
                                 alternate: true
                                 background: true
-                - wait: 7
-                - if:
-                    condition:
-                      any:
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                    then:
-                      - Caption.hide: {}
+                            - wait: 7
     - broadcastMessageAndWait: manjuPoseHachi
     - ImagineBackdrop.show:
         skin: ImagineGradient
@@ -544,6 +538,8 @@ scenes:
                           alternate: true
                           background: true
                           delaySeconds: 0.11
+                      - wait: 6
+                      - Caption.hide: {}
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -571,6 +567,8 @@ scenes:
                                 alternate: true
                                 background: true
                                 delaySeconds: 0.11
+                            - wait: 6
+                            - Caption.hide: {}
                           else:
                             - Kuma.animate:
                                 to:
@@ -590,14 +588,7 @@ scenes:
                                 alternate: true
                                 background: true
                                 delaySeconds: 0.11
-                - wait: 6
-                - if:
-                    condition:
-                      any:
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                    then:
-                      - Caption.hide: {}
+                            - wait: 6
     - broadcastMessageAndWait: manjuPoseKuma
     - ImagineBackdrop.show:
         skin: ImagineGradient
@@ -690,22 +681,57 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hideFrightsArtwork }
-                      - include:
-                          macro: showIntertitle
-                          args:
-                            text: { ref: cue.text }
-                            seconds: { ref: cue.cardSeconds }
+                      - if:
+                          condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                          then:
+                            - stage: Intertitle
+                            - Caption.show:
+                                skin: NarrationPanel
+                                x: 0
+                                y: 0
+                                scale: 100
+                            - Caption.setLayer: front
+                            - narration:
+                                text: { ref: cue.text }
+                                seconds: { ref: cue.cardSeconds }
+                                styles:
+                                  - NarrationOnCard
+                            - Caption.hide: {}
+                          else:
+                            - include:
+                                macro: showIntertitle
+                                args:
+                                  text: { ref: cue.text }
+                                  seconds: { ref: cue.cardSeconds }
                       - include: { macro: restoreFrightsArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
-                            - include:
-                                macro: showBottomCaption
-                                args:
-                                  text: { ref: cue.text }
-                                  style: { ref: cue.kind }
+                            - if:
+                                condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                                then:
+                                  - Caption.show:
+                                      skin: NarrationPanel
+                                      x: 0
+                                      y: -147
+                                      scale: 80
+                                  - Caption.setLayer: front
+                                  - narration:
+                                      text: { ref: cue.text }
+                                      seconds: { ref: cue.seconds }
+                                      styles:
+                                        - NarrationAtBottom
+                                  - Caption.hide: {}
+                                else:
+                                  - include:
+                                      macro: showBottomCaption
+                                      args:
+                                        text: { ref: cue.text }
+                                        style: { ref: cue.kind }
+                                  - wait: { ref: cue.seconds }
+                                  - Caption.hide: {}
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -715,12 +741,7 @@ scenes:
                                       x: -192
                                       y: 0
                                       scale: 100
-                                else: []
-                      - wait: { ref: cue.seconds }
-                      - if:
-                          condition:
-                            any:
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                          then:
-                            - Caption.hide: {}
+                                  - wait: { ref: cue.seconds }
+                                  - Caption.hide: {}
+                                else:
+                                  - wait: { ref: cue.seconds }
