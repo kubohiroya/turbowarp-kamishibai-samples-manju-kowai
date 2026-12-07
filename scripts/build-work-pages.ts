@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
-import {retainPreviousPages} from './retain-pages.ts';
+import {readPreviousEditions} from './previous-pages.ts';
 import {readThumbnailGallery} from './thumbnail-gallery.ts';
 import {publishPoseModels} from './publish-pose-models.ts';
 import {currentClassifier} from '../stories/manju-kowai/source/pose/classifier-release.mjs';
@@ -32,6 +32,14 @@ assert.equal(publish.edition, `editions/app-${publish.appVersion}-${identity}`);
 assert.equal(new URL(publish.publicUrl).pathname,
   `/turbowarp-kamishibai-samples-manju-kowai/${publish.edition}/stories/${publish.story}/`);
 
+const previousEditions = await readPreviousEditions(projectRoot);
+const previousEditionItems = [...previousEditions].reverse().map(({edition, archive}) => {
+  assert(archive, `${edition} has no published archive; run pnpm previous-pages:publish.`);
+  const megabytes = Math.round(archive.size / 1e6);
+  return `<li><a href="${archive.url}">${path.posix.basename(edition)}</a>`
+    + `<span class="work-formats__note">ZIP ${megabytes} MB・sha256 ${archive.sha256.slice(0, 12)}…</span></li>`;
+}).join('\n          ');
+
 const thumbnails = await readThumbnailGallery(projectRoot);
 const pages = path.join(projectRoot, 'dist/pages');
 const edition = path.join(pages, publish.edition);
@@ -43,6 +51,7 @@ const details = (await readFile(path.join(site, 'details.html'), 'utf8'))
   .replaceAll('{{storyPath}}', `${publish.edition}/stories/${publish.story}/`)
   .replaceAll('{{encodedWorkUrl}}', encodedWorkUrl)
   .replaceAll('{{appVersion}}', publish.appVersion)
+  .replaceAll('{{previousEditions}}', previousEditionItems)
   .replaceAll('{{classifierReleaseUrl}}', currentClassifier.releaseUrl.replace('/download/', '/tag/').replace(/\/$/u, ''));
 const storyHtml = (await readFile(path.join(site, 'story.html'), 'utf8'))
   .replaceAll('{{encodedWorkUrl}}', encodedWorkUrl)
@@ -55,6 +64,7 @@ await Promise.all([
   copyFile(path.join(site, 'site-shell.css'), path.join(edition, 'site-shell.css')),
   copyFile(path.join(site, 'favicon.png'), path.join(edition, 'favicon.png')),
   copyFile(path.join(site, 'publication.json'), path.join(edition, 'publication.json')),
+  copyFile(path.join(site, 'previous-pages.json'), path.join(edition, 'previous-pages.json')),
   copyFile(path.join(projectRoot, 'LICENSE'), path.join(edition, 'LICENSE')),
   writeFile(path.join(pages, '.nojekyll'), ''),
   writeFile(path.join(pages, 'index.html'), details),
@@ -67,5 +77,3 @@ for (const [html, directory] of [[storyHtml, story], [details, pages]] as const)
     assert((await stat(target)).isFile(), `Missing public file ${relative}`);
   }
 }
-
-await retainPreviousPages(projectRoot, pages);

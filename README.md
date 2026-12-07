@@ -16,4 +16,11 @@ pnpm fetch:inputs
 TURBOWARP_KAMISHIBAI_APP_ROOT=/path/to/verified-app pnpm build
 ```
 
-`dist/pages/` が公開成果物です。移行時の版付きパスは `site/publication.json` にあります。公開済みのパスを参照する利用者のため、新版に切り替えるときは旧版も配信します。
+`dist/pages/` が公開成果物です。公開中の版付きパスは `site/publication.json` にあります。
+
+GitHub Pages で配信するのは最新版のみです。退役した版は `legacy/pages-*` ブランチの検証済みスナップショットから ZIP を作り、GitHub Release の資産として公開して `site/previous-pages.json` に名前・サイズ・SHA-256・URL を記録します。
+
+```sh
+pnpm previous-pages:status
+pnpm previous-pages:publish
+```
