@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
   "capturedAt": "2026-12-08",
-  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.78-f35ce095/stories/manju-kowai/web-blocks-4.0/",
+  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.81-bf45e4fd/stories/manju-kowai/web-blocks-4.0/",
   "captureProjectUrl": null,
-  "sourceCommit": "08746d05256542f53ddde8249652657797094024",
-  "method": "鏡像認識と字幕送りを修正した App 4.0.78 の分割ブロック版で、カメラを使わず台本に基づく4場面を再撮影。",
+  "sourceCommit": "39343f548df82f6fef719a8c3f79e130fa51fa12",
+  "method": "鏡像認識と字幕送りを修正した App 4.0.81 の分割ブロック版で、カメラを使わず台本に基づく4場面を再撮影。",
   "frames": [
     {
       "stage": "GatheringLayered",
@@ -228,8 +228,8 @@
     "gif": "400x300, 1600ms/frame, 64 colors, no dithering, loop"
   },
   "sourceFiles": {
-    "app-release.json": "a5da7368ec235e70ea29a5b5ce5aa16b114d71f90ce76d52333f58215fc6ee4d",
-    "stories/manju-kowai/dsl4-artifacts.lock.json": "a4a39afad70e5f08a77f9effd22c1b7cead3f646f948d511e856c2df5f1cc214",
+    "app-release.json": "ac5bc83b7898131b3ee1121587aa3aacd8d48882ba2ddcfabc71d7c420d43bdf",
+    "stories/manju-kowai/dsl4-artifacts.lock.json": "3704c2d8cba87baa3be9d9148a6c1f97a594e11f9a2be782369d63b016d3e741",
     "stories/manju-kowai/source/assets/01-gathering.jpg": "d20f5324b4cd7ab74e8c3c11e180a0b4f9e6128823665b013a0a514c6524431b",
     "stories/manju-kowai/source/assets/02-frights.jpg": "8b99577836765f0b5f088e1c38c2717c08c6e7e00a903f4043e9d4ab8f439636",
     "stories/manju-kowai/source/assets/03-confession.jpg": "9d2f5c5fcd311d073ee5eeffb8f040da5df5f570e444d5d1be7e7dc06e778c25",
