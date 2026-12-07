@@ -260,12 +260,19 @@ scenes:
         items:
           - text: |-
               三人は小銭を出し合い、表通りで
-              蒸したてのまんじゅうを買いました。
+              蒸したてのまんじゅうを買いました。⁠▼
             kind: narration
+            captionText: |-
+              三人は小銭を出し合い、表通りで
+              蒸したてのまんじゅうを買いました。▼
             seconds: 7
             verticalSkin: Vertical4Line2
+            markerX: -204.25
+            markerY: -123.5
             cardSeconds: 3.4
             remainingSeconds: 3.6
+            bottomScale: 100
+            cardScale: 100
             line1_text: |-
               三人は小銭を出し合い、表通りで
               蒸したてのまんじゅうを買いました。
@@ -283,31 +290,45 @@ scenes:
             line2_style: prankHachi
           - text: |-
               八「戸はそっと。畳も鳴らすなよ」
-              熊「おい、おまえの腹が鳴ったぞ」
+              熊「おい、おまえの腹が鳴ったぞ」⁠▼
             kind: dialogue
+            captionText: |-
+              八「戸はそっと。畳も鳴らすなよ」
+              熊「おい、おまえの腹が鳴ったぞ」▼
             seconds: 7
             verticalSkin: Vertical4Line3
+            markerX: -204.25
+            markerY: -116
             cardSeconds: 3.4
             remainingSeconds: 3.6
-            line1_text: 戸はそっと。畳も鳴らすなよ
+            bottomScale: 100
+            cardScale: 100
+            line1_text: 戸はそっと。畳も鳴らすなよ⁠▼
             line1_x: -121
             line1_y: 76
             line1_seconds: 3.5
             line1_style: prankHachi
             line2_visible: true
-            line2_text: おい、おまえの腹が鳴ったぞ
+            line2_text: おい、おまえの腹が鳴ったぞ⁠▼
             line2_x: -54
             line2_y: 37
             line2_seconds: 3.5
             line2_style: prankKuma
           - text: |-
               吉が、枕もとにお盆をすべらせます。
-              まんじゅうは、くずれそうなほど山盛り。
+              まんじゅうは、くずれそうなほど山盛り。⁠▼
             kind: narration
+            captionText: |-
+              吉が、枕もとにお盆をすべらせます。
+              まんじゅうは、くずれそうなほど山盛り。▼
             seconds: 8
             verticalSkin: Vertical4Line4
+            markerX: -204.25
+            markerY: -138
             cardSeconds: 3.4
             remainingSeconds: 4.6
+            bottomScale: 100
+            cardScale: 100
             line1_text: |-
               吉が、枕もとにお盆をすべらせます。
               まんじゅうは、くずれそうなほど山盛り。
@@ -325,19 +346,26 @@ scenes:
             line2_style: prankHachi
           - text: |-
               吉「しめしめ。どんな顔をするかな」
-              熊「しっ。起きるぞ、耳をすませ」
+              熊「しっ。起きるぞ、耳をすませ」⁠▼
             kind: dialogue
+            captionText: |-
+              吉「しめしめ。どんな顔をするかな」
+              熊「しっ。起きるぞ、耳をすませ」▼
             seconds: 7
             verticalSkin: Vertical4Line5
+            markerX: -204.25
+            markerY: -109
             cardSeconds: 3.4
             remainingSeconds: 3.6
-            line1_text: しめしめ。どんな顔をするかな
+            bottomScale: 100
+            cardScale: 100
+            line1_text: しめしめ。どんな顔をするかな⁠▼
             line1_x: 142
             line1_y: 28
             line1_seconds: 3.5
             line1_style: prankKichi
             line2_visible: true
-            line2_text: しっ。起きるぞ、耳をすませ
+            line2_text: しっ。起きるぞ、耳をすませ⁠▼
             line2_x: -54
             line2_y: 37
             line2_seconds: 3.5
@@ -379,57 +407,37 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hidePrankArtwork }
-                      - if:
-                          condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
-                          then:
-                            - stage: Intertitle
-                            - Caption.show:
-                                skin: NarrationPanel
-                                x: 0
-                                y: 0
-                                scale: 100
-                            - Caption.setLayer: front
-                            - narration:
-                                text: { ref: cue.text }
-                                seconds: { ref: cue.cardSeconds }
-                                styles:
-                                  - NarrationOnCard
-                            - Caption.hide: {}
-                          else:
-                            - include:
-                                macro: showIntertitle
-                                args:
-                                  text: { ref: cue.text }
-                                  seconds: { ref: cue.cardSeconds }
+                      - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: 0
+                          scale: { ref: cue.cardScale }
+                      - Caption.setText:
+                          text: { ref: cue.captionText }
+                          style: intertitle
+                      - include:
+                          macro: finishInlineCaption
+                          args:
+                            seconds: { ref: cue.cardSeconds }
                       - include: { macro: restorePrankArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
-                            - if:
-                                condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
-                                then:
-                                  - Caption.show:
-                                      skin: NarrationPanel
-                                      x: 0
-                                      y: -147
-                                      scale: 80
-                                  - Caption.setLayer: front
-                                  - narration:
-                                      text: { ref: cue.text }
-                                      seconds: { ref: cue.seconds }
-                                      styles:
-                                        - NarrationAtBottom
-                                  - Caption.hide: {}
-                                else:
-                                  - include:
-                                      macro: showBottomCaption
-                                      args:
-                                        text: { ref: cue.text }
-                                        style: { ref: cue.kind }
-                                  - wait: { ref: cue.seconds }
-                                  - Caption.hide: {}
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: -147
+                                scale: { ref: cue.bottomScale }
+                            - Caption.setText:
+                                text: { ref: cue.captionText }
+                                style: { ref: cue.kind }
+                            - include:
+                                macro: finishInlineCaption
+                                args:
+                                  seconds: { ref: cue.seconds }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -439,8 +447,12 @@ scenes:
                                       x: -192
                                       y: 0
                                       scale: 100
-                                  - wait: { ref: cue.seconds }
-                                  - Caption.hide: {}
+                                  - include:
+                                      macro: waitForVerticalCaption
+                                      args:
+                                        x: { ref: cue.markerX }
+                                        y: { ref: cue.markerY }
+                                        seconds: { ref: cue.seconds }
                                 else:
                                   - wait: { ref: cue.seconds }
     - wait: 3
