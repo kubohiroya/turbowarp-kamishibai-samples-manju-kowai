@@ -306,8 +306,11 @@ scenes:
               松「ああ、こわい、こわい！
               こわいのを、ひとつ片づけよう」
             kind: dialogue
+            captionStyle: BottomDialogue
             seconds: 6
             verticalSkin: Vertical5Line2
+            markerX: -204.25
+            markerY: -109
             cardSeconds: 3.4
             remainingSeconds: 2.6
             line1_text: ああ、こわい、こわい！こわいのを、ひとつ片づけよう
@@ -327,8 +330,11 @@ scenes:
               松「むぐむぐ。ああ、まだこわい。
               もうひとつ。……むぐむぐ」
             kind: dialogue
+            captionStyle: BottomDialogue
             seconds: 6
             verticalSkin: Vertical5Line3
+            markerX: -204.25
+            markerY: -72.5
             cardSeconds: 3.4
             remainingSeconds: 2.6
             line1_text: むぐむぐ。ああ、まだこわい。もうひとつ。……むぐむぐ
@@ -348,8 +354,11 @@ scenes:
               戸のすき間から、三人がのぞきます。
               お盆に残っていたのは、食べかすばかり。
             kind: narration
+            captionStyle: BottomNarration
             seconds: 8
             verticalSkin: Vertical5Line4
+            markerX: -204.25
+            markerY: -138
             cardSeconds: 3.4
             remainingSeconds: 4.6
             line1_text: |-
@@ -371,8 +380,11 @@ scenes:
               吉「おい！　こわいって言ったろう！」
               八「こりゃあ、こっちが一杯食ったな」
             kind: dialogue
+            captionStyle: BottomDialogue
             seconds: 7
             verticalSkin: Vertical5Line5
+            markerX: -204.25
+            markerY: -130.5
             cardSeconds: 3.4
             remainingSeconds: 3.6
             line1_text: おい！　こわいって言ったろう！
@@ -390,8 +402,11 @@ scenes:
               熊「松つぁん。本当にこわいものを、
               今度こそ、言ってみな」
             kind: dialogue
+            captionStyle: BottomDialogue
             seconds: 6
             verticalSkin: Vertical5Line6
+            markerX: -204.25
+            markerY: -36.5
             cardSeconds: 3.4
             remainingSeconds: 2.6
             line1_text: 松つぁん。本当にこわいものを、今度こそ、言ってみな
@@ -444,11 +459,13 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hideDiscoveryArtwork }
+                      - stage: Intertitle
                       - include:
-                          macro: showIntertitle
+                          macro: showCaption
                           args:
                             text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
+                            style: IntertitleCaption
                       - include: { macro: restoreDiscoveryArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
@@ -456,10 +473,11 @@ scenes:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
                             - include:
-                                macro: showBottomCaption
+                                macro: showCaption
                                 args:
                                   text: { ref: cue.text }
-                                  style: { ref: cue.kind }
+                                  seconds: { ref: cue.seconds }
+                                  style: { ref: cue.captionStyle }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -469,12 +487,11 @@ scenes:
                                       x: -192
                                       y: 0
                                       scale: 100
-                                else: []
-                      - wait: { ref: cue.seconds }
-                      - if:
-                          condition:
-                            any:
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                          then:
-                            - Caption.hide: {}
+                                  - include:
+                                      macro: waitForVerticalCaption
+                                      args:
+                                        x: { ref: cue.markerX }
+                                        y: { ref: cue.markerY }
+                                        seconds: { ref: cue.seconds }
+                                else:
+                                  - wait: { ref: cue.seconds }

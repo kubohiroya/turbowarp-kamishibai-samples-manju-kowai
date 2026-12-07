@@ -59,14 +59,18 @@ function verticalCaption(text, file) {
   const step = Math.min(29, Math.floor(644 / longest));
   const size = Math.min(28, step);
   const args = ['-size','184x720','xc:none','-gravity','NorthWest'];
+  const top = Math.round((720 - longest * step) / 2);
   for (const [index, column] of columns.entries()) {
     const x = Math.round(92 - size / 2 + (columns.length / 2 - .5 - index) * 49);
-    const top = Math.round((720 - longest * step) / 2);
     for (const [row, glyph] of column.entries()) {
       if (glyph.trim()) args.push(...annotate(x, top + row * step, size, punctuation[glyph] ?? glyph));
     }
   }
   magick(...args, '-define','png:color-type=6','-strip', file);
+  return {
+    markerX: -192 - (columns.length - 1) * 49 / 4,
+    markerY: 180 - (top + columns.at(-1).length * step) / 2,
+  };
 }
 
 function prepareStaticImages() {
@@ -121,9 +125,9 @@ const showOverlay = (skin, initialTransparency) => [call('showTransitionOverlay'
 const fadeOverlay = (from, to, seconds) => transparency({from, to, seconds});
 
 const commonEffects = {
-  showBottomCaption: {
-    params: {text: 'string', style: 'string'},
-    actions: [show('Caption', 'CaptionBlank', 0, -146), setText(param('text'), param('style'))],
+  showCaption: {
+    params: {text: 'string', seconds: 'number', style: 'string'},
+    actions: [{narration: {text: param('text'), seconds: param('seconds'), styles: [param('style')], waitFor: 'advance'}}],
   },
   showNarration: {
     params: {text: 'string', seconds: 'number'},
@@ -133,15 +137,13 @@ const commonEffects = {
       hide('Caption'),
     ],
   },
-  finishCaption: {
-    params: {seconds: 'number'},
-    actions: [wait(param('seconds')), hide('Caption')],
-  },
-  showIntertitle: {
-    params: {text: 'string', seconds: 'number'},
+  waitForVerticalCaption: {
+    params: {x: 'number', y: 'number', seconds: 'number'},
     actions: [
-      stage('Intertitle'), show('Caption', 'CaptionBlank', 0, 0), setText(param('text'), 'intertitle'),
-      call('finishCaption', {seconds: param('seconds')}),
+      show('Voice', 'VoiceBlank', param('x'), param('y')),
+      // The text is already drawn in the vertical-caption costume.
+      {'Voice.say': {text: '・', seconds: param('seconds'), styles: ['VerticalMarker'], waitFor: 'advance'}},
+      hide('Voice'), hide('Caption'),
     ],
   },
   speak: {
@@ -182,6 +184,7 @@ const styles = {
   dialogue: {background: '#251B17', color: '#FFFBF3', font: 'sans-serif', size: 115, align: 'center'},
   bubble: {color: '#251B17', font: 'sans-serif', size: 95, align: 'center'},
   intertitle: {background: '#00000000', color: '#FFF1D8', font: 'serif', size: 135, align: 'center'},
+  verticalMarker: {background: '#00000000', color: '#00000000', font: 'sans-serif', size: 50},
   credits: {background: '#00000000', color: '#FFF1D8', font: 'sans-serif', size: 108, align: 'center'},
 };
 
@@ -190,6 +193,13 @@ const voiceStyleName = (scene, speaker) => scene.id + speakerIds[speaker];
 const continueIndicator = {frames: ['DialogueNextA', 'DialogueNextB'], frameIntervalSeconds: 0.24};
 const bubbleStyles = {
   NarrationAtTop: {placement: 'HEADER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration', continueIndicator},
+  BottomNarration: {placement: 'FOOTER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration', maxWidth: 440, continueIndicator},
+  BottomDialogue: {styles: ['BottomNarration'], textStyle: 'dialogue'},
+  IntertitleCaption: {placement: 'CENTER', visualStyle: 'NO_BUBBLE', textStyle: 'intertitle', maxWidth: 414, continueIndicator},
+  VerticalMarker: {
+    placement: 'down', distance: 0, tailLength: 1, visualStyle: 'NO_BUBBLE',
+    textStyle: 'verticalMarker', continueIndicator,
+  },
   Dialogue: {
     textStyle: 'bubble', textLocale: 'ja',
     reveal: {unit: 'CHARACTER', layout: 'RESERVED', intervalSeconds: 0.035},
@@ -434,19 +444,21 @@ function reactionActions(cue, layers, mode) {
 }
 
 function captionActions(cue, cardArtwork, speech, motions = {}) {
-  const {text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds} = cue;
+  const {text, captionStyle, seconds, verticalSkin, markerX, markerY, cardSeconds, remainingSeconds} = cue;
   const {bottom = [], left = [], full = []} = motions;
-  const bottomCue = [call('showBottomCaption', {text, style: kind}), ...bottom];
-  const leftCue = [show('Caption',verticalSkin,-192,0), ...left];
+  const bottomCue = [...bottom, call('showCaption', {text, seconds, style: captionStyle})];
+  const leftCue = [
+    show('Caption', verticalSkin, -192, 0), ...left,
+    call('waitForVerticalCaption', {x: markerX, y: markerY, seconds}),
+  ];
   const intertitleCue = [
-    ...cardArtwork.hide, call('showIntertitle', {text, seconds: cardSeconds}),
+    ...cardArtwork.hide, stage('Intertitle'),
+    call('showCaption', {text, seconds: cardSeconds, style: 'IntertitleCaption'}),
     cardArtwork.restore, ...full, wait(remainingSeconds),
   ];
   return condition('Bubble', speech, [
     condition('Intertitle', intertitleCue, [
-      condition('Bottom', bottomCue, [condition('Left', leftCue, full)]),
-      wait(seconds),
-      conditional({any: ['Bottom', 'Left'].map(captionModeIs)}, [hide('Caption')]),
+      condition('Bottom', bottomCue, [condition('Left', leftCue, [...full, wait(seconds)])]),
     ]),
   ]);
 }
@@ -454,8 +466,9 @@ function captionActions(cue, cardArtwork, speech, motions = {}) {
 function sharedCaptions(scene, cues, cardArtwork) {
   const maxLines = Math.max(...cues.map(cue => cue.kind === 'dialogue' ? dialogueLines(scene, cue).length : 0));
   const cueRef = field => ref('cue', field);
+  const captionFields = ['text', 'kind', 'captionStyle', 'seconds', 'verticalSkin', 'markerX', 'markerY', 'cardSeconds', 'remainingSeconds'];
   const display = Object.fromEntries(
-    ['text', 'kind', 'seconds', 'verticalSkin', 'cardSeconds', 'remainingSeconds'].map(field => [field, cueRef(field)]),
+    captionFields.map(field => [field, cueRef(field)]),
   );
   const fields = ['text', 'x', 'y', 'seconds', 'style'];
   const bubble = Array.from({length: maxLines}, (_, index) => {
@@ -464,13 +477,13 @@ function sharedCaptions(scene, cues, cardArtwork) {
     return index === 0 ? actions : [conditional(cueRef(line + '_visible'), actions)];
   }).flat();
   const sampleSpeaker = Object.keys(scene.voices)[0];
-  const rows = cues.map(({text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds}) => {
-    const row = {text, kind, seconds, verticalSkin, cardSeconds, remainingSeconds};
-    const lines = kind === 'dialogue' ? dialogueLines(scene, {text, seconds}) : [];
+  const rows = cues.map(cue => {
+    const row = Object.fromEntries(captionFields.map(field => [field, cue[field]]));
+    const lines = cue.kind === 'dialogue' ? dialogueLines(scene, cue) : [];
     for (let index = 0; index < maxLines; index++) {
       const prefix = 'line' + (index + 1) + '_';
       if (index > 0) row[prefix + 'visible'] = index < lines.length;
-      const line = lines[index] ?? {text, x: 0, y: 0, seconds, style: voiceStyleName(scene, sampleSpeaker)};
+      const line = lines[index] ?? {text: cue.text, x: 0, y: 0, seconds: cue.seconds, style: voiceStyleName(scene, sampleSpeaker)};
       for (const field of fields) row[prefix + field] = line[field];
     }
     return row;
@@ -581,10 +594,11 @@ for (const [index, scene] of scenes.entries()) {
     }
     const verticalSkin = `Vertical${index+1}Line${cueIndex+1}`;
     const image = `line-${index+1}-${cueIndex+1}.png`;
-    verticalCaption(cue.text, path.join(generated,image));
+    const marker = verticalCaption(cue.text, path.join(generated,image));
     assets[verticalSkin] = costume('Caption', 'assets/subtitles/'+image,2);
     const cardSeconds = Math.min(cue.seconds - 1.25, cue.text.length <= 25 ? 2.4 : 3.4);
-    const timedCue = {...cue, verticalSkin, cardSeconds, remainingSeconds: cue.seconds - cardSeconds};
+    const captionStyle = cue.kind === 'narration' ? 'BottomNarration' : 'BottomDialogue';
+    const timedCue = {...cue, verticalSkin, ...marker, captionStyle, cardSeconds, remainingSeconds: cue.seconds - cardSeconds};
     if (!cue.revealProp && !cue.revealPoses && !cue.reaction && !cue.sandalHop && !cue.imagination) {
       captionRun.push(timedCue);
       continue;

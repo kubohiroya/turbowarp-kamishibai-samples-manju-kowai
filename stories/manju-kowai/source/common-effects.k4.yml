@@ -1,18 +1,17 @@
 # Generated from story-text.json by prepare.mjs.
 macros:
-  showBottomCaption:
+  showCaption:
     params:
       text: string
+      seconds: number
       style: string
     actions:
-      - Caption.show:
-          skin: CaptionBlank
-          x: 0
-          y: -146
-          scale: 100
-      - Caption.setText:
+      - narration:
           text: { param: text }
-          style: { param: style }
+          seconds: { param: seconds }
+          styles:
+            - { param: style }
+          waitFor: advance
   showNarration:
     params:
       text: string
@@ -31,30 +30,25 @@ macros:
             - NarrationAtTop
           waitFor: advance
       - Caption.hide: {}
-  finishCaption:
+  waitForVerticalCaption:
     params:
+      x: number
+      y: number
       seconds: number
     actions:
-      - wait: { param: seconds }
-      - Caption.hide: {}
-  showIntertitle:
-    params:
-      text: string
-      seconds: number
-    actions:
-      - stage: Intertitle
-      - Caption.show:
-          skin: CaptionBlank
-          x: 0
-          y: 0
+      - Voice.show:
+          skin: VoiceBlank
+          x: { param: x }
+          y: { param: y }
           scale: 100
-      - Caption.setText:
-          text: { param: text }
-          style: intertitle
-      - include:
-          macro: finishCaption
-          args:
-            seconds: { param: seconds }
+      - Voice.say:
+          text: ・
+          seconds: { param: seconds }
+          styles:
+            - VerticalMarker
+          waitFor: advance
+      - Voice.hide: {}
+      - Caption.hide: {}
   speak:
     params:
       x: number

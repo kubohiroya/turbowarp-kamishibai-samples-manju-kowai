@@ -657,6 +657,11 @@ textStyles:
     font: serif
     size: 135
     align: center
+  verticalMarker:
+    background: "#00000000"
+    color: "#00000000"
+    font: sans-serif
+    size: 50
   credits:
     background: "#00000000"
     color: "#FFF1D8"
@@ -668,6 +673,41 @@ bubbleStyles:
     placement: HEADER_LIKE
     visualStyle: NO_BUBBLE
     textStyle: narration
+    continueIndicator:
+      frames:
+        - DialogueNextA
+        - DialogueNextB
+      frameIntervalSeconds: 0.24
+  BottomNarration:
+    placement: FOOTER_LIKE
+    visualStyle: NO_BUBBLE
+    textStyle: narration
+    maxWidth: 440
+    continueIndicator:
+      frames:
+        - DialogueNextA
+        - DialogueNextB
+      frameIntervalSeconds: 0.24
+  BottomDialogue:
+    styles:
+      - BottomNarration
+    textStyle: dialogue
+  IntertitleCaption:
+    placement: CENTER
+    visualStyle: NO_BUBBLE
+    textStyle: intertitle
+    maxWidth: 414
+    continueIndicator:
+      frames:
+        - DialogueNextA
+        - DialogueNextB
+      frameIntervalSeconds: 0.24
+  VerticalMarker:
+    placement: down
+    distance: 0
+    tailLength: 1
+    visualStyle: NO_BUBBLE
+    textStyle: verticalMarker
     continueIndicator:
       frames:
         - DialogueNextA

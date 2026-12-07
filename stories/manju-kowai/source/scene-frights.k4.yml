@@ -201,13 +201,15 @@ scenes:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
                 - include: { macro: hideFrightsArtwork }
+                - stage: Intertitle
                 - include:
-                    macro: showIntertitle
+                    macro: showCaption
                     args:
                       text: |-
                         吉「よせよせ、蛇はごめんだ！
                         ほら、こうやって曲がるだろ？」
                       seconds: 3.4
+                      style: IntertitleCaption
                 - include: { macro: restoreFrightsArtwork }
                 - Kichi.animate:
                     to:
@@ -224,13 +226,6 @@ scenes:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
-                      - include:
-                          macro: showBottomCaption
-                          args:
-                            text: |-
-                              吉「よせよせ、蛇はごめんだ！
-                              ほら、こうやって曲がるだろ？」
-                            style: dialogue
                       - Kichi.animate:
                           to:
                             x: -122.09166666666667
@@ -241,6 +236,14 @@ scenes:
                           repeat: 5
                           alternate: true
                           background: true
+                      - include:
+                          macro: showCaption
+                          args:
+                            text: |-
+                              吉「よせよせ、蛇はごめんだ！
+                              ほら、こうやって曲がるだろ？」
+                            seconds: 6
+                            style: BottomDialogue
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -260,6 +263,12 @@ scenes:
                                 repeat: 5
                                 alternate: true
                                 background: true
+                            - include:
+                                macro: waitForVerticalCaption
+                                args:
+                                  x: -204.25
+                                  y: -109
+                                  seconds: 6
                           else:
                             - Kichi.animate:
                                 to:
@@ -271,14 +280,7 @@ scenes:
                                 repeat: 5
                                 alternate: true
                                 background: true
-                - wait: 6
-                - if:
-                    condition:
-                      any:
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                    then:
-                      - Caption.hide: {}
+                            - wait: 6
     - broadcastMessageAndWait: manjuPoseKichi
     - ImagineBackdrop.show:
         skin: ImagineGradient
@@ -342,13 +344,15 @@ scenes:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
                 - include: { macro: hideFrightsArtwork }
+                - stage: Intertitle
                 - include:
-                    macro: showIntertitle
+                    macro: showCaption
                     args:
                       text: |-
                         八「おれは蜘蛛だ。糸が一本、
                         首にさわっただけでも、ひゃあっ！」
                       seconds: 3.4
+                      style: IntertitleCaption
                 - include: { macro: restoreFrightsArtwork }
                 - Hachi.animate:
                     to:
@@ -364,13 +368,6 @@ scenes:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
-                      - include:
-                          macro: showBottomCaption
-                          args:
-                            text: |-
-                              八「おれは蜘蛛だ。糸が一本、
-                              首にさわっただけでも、ひゃあっ！」
-                            style: dialogue
                       - Hachi.animate:
                           to:
                             y: 6.73570898292502
@@ -380,6 +377,14 @@ scenes:
                           repeat: 5
                           alternate: true
                           background: true
+                      - include:
+                          macro: showCaption
+                          args:
+                            text: |-
+                              八「おれは蜘蛛だ。糸が一本、
+                              首にさわっただけでも、ひゃあっ！」
+                            seconds: 7
+                            style: BottomDialogue
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -398,6 +403,12 @@ scenes:
                                 repeat: 5
                                 alternate: true
                                 background: true
+                            - include:
+                                macro: waitForVerticalCaption
+                                args:
+                                  x: -204.25
+                                  y: -123.5
+                                  seconds: 7
                           else:
                             - Hachi.animate:
                                 to:
@@ -408,14 +419,7 @@ scenes:
                                 repeat: 5
                                 alternate: true
                                 background: true
-                - wait: 7
-                - if:
-                    condition:
-                      any:
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                    then:
-                      - Caption.hide: {}
+                            - wait: 7
     - broadcastMessageAndWait: manjuPoseHachi
     - ImagineBackdrop.show:
         skin: ImagineGradient
@@ -488,13 +492,15 @@ scenes:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
                 - include: { macro: hideFrightsArtwork }
+                - stage: Intertitle
                 - include:
-                    macro: showIntertitle
+                    macro: showCaption
                     args:
                       text: |-
                         熊「お、おれは雷。鳴る前から、
                         もうへそを押さえちまう」
                       seconds: 3.4
+                      style: IntertitleCaption
                 - include: { macro: restoreFrightsArtwork }
                 - Kuma.animate:
                     to:
@@ -519,13 +525,6 @@ scenes:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
-                      - include:
-                          macro: showBottomCaption
-                          args:
-                            text: |-
-                              熊「お、おれは雷。鳴る前から、
-                              もうへそを押さえちまう」
-                            style: dialogue
                       - Kuma.animate:
                           to:
                             x: 43.28333333333333
@@ -544,6 +543,14 @@ scenes:
                           alternate: true
                           background: true
                           delaySeconds: 0.11
+                      - include:
+                          macro: showCaption
+                          args:
+                            text: |-
+                              熊「お、おれは雷。鳴る前から、
+                              もうへそを押さえちまう」
+                            seconds: 6
+                            style: BottomDialogue
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -571,6 +578,12 @@ scenes:
                                 alternate: true
                                 background: true
                                 delaySeconds: 0.11
+                            - include:
+                                macro: waitForVerticalCaption
+                                args:
+                                  x: -204.25
+                                  y: -65.5
+                                  seconds: 6
                           else:
                             - Kuma.animate:
                                 to:
@@ -590,14 +603,7 @@ scenes:
                                 alternate: true
                                 background: true
                                 delaySeconds: 0.11
-                - wait: 6
-                - if:
-                    condition:
-                      any:
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                    then:
-                      - Caption.hide: {}
+                            - wait: 6
     - broadcastMessageAndWait: manjuPoseKuma
     - ImagineBackdrop.show:
         skin: ImagineGradient
@@ -640,8 +646,11 @@ scenes:
               行灯の火がちらり。三人ともびくり。
               松つぁんだけが、鼻で笑います。
             kind: narration
+            captionStyle: BottomNarration
             seconds: 7
             verticalSkin: Vertical2Line5
+            markerX: -204.25
+            markerY: -94.5
             cardSeconds: 3.4
             remainingSeconds: 3.6
             line1_text: |-
@@ -655,8 +664,11 @@ scenes:
               松「おもしろいねえ。こわいものってのは
               人によって、ずいぶん違うもんだ」
             kind: dialogue
+            captionStyle: BottomDialogue
             seconds: 7
             verticalSkin: Vertical2Line6
+            markerX: -204.25
+            markerY: -94.5
             cardSeconds: 3.4
             remainingSeconds: 3.6
             line1_text: おもしろいねえ。こわいものってのは人によって、ずいぶん違うもんだ
@@ -690,11 +702,13 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hideFrightsArtwork }
+                      - stage: Intertitle
                       - include:
-                          macro: showIntertitle
+                          macro: showCaption
                           args:
                             text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
+                            style: IntertitleCaption
                       - include: { macro: restoreFrightsArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
@@ -702,10 +716,11 @@ scenes:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
                             - include:
-                                macro: showBottomCaption
+                                macro: showCaption
                                 args:
                                   text: { ref: cue.text }
-                                  style: { ref: cue.kind }
+                                  seconds: { ref: cue.seconds }
+                                  style: { ref: cue.captionStyle }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -715,12 +730,11 @@ scenes:
                                       x: -192
                                       y: 0
                                       scale: 100
-                                else: []
-                      - wait: { ref: cue.seconds }
-                      - if:
-                          condition:
-                            any:
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                          then:
-                            - Caption.hide: {}
+                                  - include:
+                                      macro: waitForVerticalCaption
+                                      args:
+                                        x: { ref: cue.markerX }
+                                        y: { ref: cue.markerY }
+                                        seconds: { ref: cue.seconds }
+                                else:
+                                  - wait: { ref: cue.seconds }

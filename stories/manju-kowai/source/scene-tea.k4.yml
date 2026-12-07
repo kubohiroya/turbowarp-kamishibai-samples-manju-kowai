@@ -269,8 +269,11 @@ scenes:
               松つぁんは、口のはしのあんこをぬぐい、
               いかにも困った顔で、両手を広げます。
             kind: narration
+            captionStyle: BottomNarration
             seconds: 8
             verticalSkin: Vertical6Line2
+            markerX: -204.25
+            markerY: -123.5
             cardSeconds: 3.4
             remainingSeconds: 4.6
             line1_text: |-
@@ -282,8 +285,11 @@ scenes:
             line1_style: teaMatsu
           - text: 松「そうさなあ。今はここらで……」
             kind: dialogue
+            captionStyle: BottomDialogue
             seconds: 5
             verticalSkin: Vertical6Line3
+            markerX: -192
+            markerY: -123.5
             cardSeconds: 2.4
             remainingSeconds: 2.6
             line1_text: そうさなあ。今はここらで……
@@ -317,11 +323,13 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hideTeaArtwork }
+                      - stage: Intertitle
                       - include:
-                          macro: showIntertitle
+                          macro: showCaption
                           args:
                             text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
+                            style: IntertitleCaption
                       - include: { macro: restoreTeaArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
@@ -329,10 +337,11 @@ scenes:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
                             - include:
-                                macro: showBottomCaption
+                                macro: showCaption
                                 args:
                                   text: { ref: cue.text }
-                                  style: { ref: cue.kind }
+                                  seconds: { ref: cue.seconds }
+                                  style: { ref: cue.captionStyle }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -342,15 +351,14 @@ scenes:
                                       x: -192
                                       y: 0
                                       scale: 100
-                                else: []
-                      - wait: { ref: cue.seconds }
-                      - if:
-                          condition:
-                            any:
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                          then:
-                            - Caption.hide: {}
+                                  - include:
+                                      macro: waitForVerticalCaption
+                                      args:
+                                        x: { ref: cue.markerX }
+                                        y: { ref: cue.markerY }
+                                        seconds: { ref: cue.seconds }
+                                else:
+                                  - wait: { ref: cue.seconds }
     - forEach:
         as: layout
         items:
@@ -393,11 +401,13 @@ scenes:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
                 - include: { macro: hideTeaAfterRevealArtwork }
+                - stage: Intertitle
                 - include:
-                    macro: showIntertitle
+                    macro: showCaption
                     args:
                       text: 松「熱いお茶が、一杯こわい」
                       seconds: 2.4
+                      style: IntertitleCaption
                 - include: { macro: restoreTeaAfterRevealArtwork }
                 - wait: 5.6
               else:
@@ -405,10 +415,11 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
                       - include:
-                          macro: showBottomCaption
+                          macro: showCaption
                           args:
                             text: 松「熱いお茶が、一杯こわい」
-                            style: dialogue
+                            seconds: 8
+                            style: BottomDialogue
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -418,15 +429,14 @@ scenes:
                                 x: -192
                                 y: 0
                                 scale: 100
-                          else: []
-                - wait: 8
-                - if:
-                    condition:
-                      any:
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                    then:
-                      - Caption.hide: {}
+                            - include:
+                                macro: waitForVerticalCaption
+                                args:
+                                  x: -192
+                                  y: -101.5
+                                  seconds: 8
+                          else:
+                            - wait: 8
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
         then:
@@ -442,13 +452,15 @@ scenes:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
                 - include: { macro: hideTeaAfterRevealArtwork }
+                - stage: Intertitle
                 - include:
-                    macro: showIntertitle
+                    macro: showCaption
                     args:
                       text: |-
                         長屋に笑い声がひびいて、
                         湯のみの湯気が、ほそくのぼりました。
                       seconds: 3.4
+                      style: IntertitleCaption
                 - include: { macro: restoreTeaAfterRevealArtwork }
                 - wait: 4.6
               else:
@@ -456,12 +468,13 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
                       - include:
-                          macro: showBottomCaption
+                          macro: showCaption
                           args:
                             text: |-
                               長屋に笑い声がひびいて、
                               湯のみの湯気が、ほそくのぼりました。
-                            style: narration
+                            seconds: 8
+                            style: BottomNarration
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -471,15 +484,14 @@ scenes:
                                 x: -192
                                 y: 0
                                 scale: 100
-                          else: []
-                - wait: 8
-                - if:
-                    condition:
-                      any:
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                        - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                    then:
-                      - Caption.hide: {}
+                            - include:
+                                macro: waitForVerticalCaption
+                                args:
+                                  x: -204.25
+                                  y: -130.5
+                                  seconds: 8
+                          else:
+                            - wait: 8
     - wait: 3
     - broadcastMessageAndWait: manjuPoseFinish
     - WallShadows.hide: {}
@@ -505,6 +517,5 @@ scenes:
     - wait: 3.2
     - broadcastMessageAndWait: manjuMusicFinish
     - Caption.hide: {}
-
   return-to-title:
     - broadcastMessageAndWait: kamishibaiReturnToTitle

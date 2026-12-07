@@ -262,8 +262,11 @@ scenes:
               三人は小銭を出し合い、表通りで
               蒸したてのまんじゅうを買いました。
             kind: narration
+            captionStyle: BottomNarration
             seconds: 7
             verticalSkin: Vertical4Line2
+            markerX: -204.25
+            markerY: -123.5
             cardSeconds: 3.4
             remainingSeconds: 3.6
             line1_text: |-
@@ -285,8 +288,11 @@ scenes:
               八「戸はそっと。畳も鳴らすなよ」
               熊「おい、おまえの腹が鳴ったぞ」
             kind: dialogue
+            captionStyle: BottomDialogue
             seconds: 7
             verticalSkin: Vertical4Line3
+            markerX: -204.25
+            markerY: -116
             cardSeconds: 3.4
             remainingSeconds: 3.6
             line1_text: 戸はそっと。畳も鳴らすなよ
@@ -304,8 +310,11 @@ scenes:
               吉が、枕もとにお盆をすべらせます。
               まんじゅうは、くずれそうなほど山盛り。
             kind: narration
+            captionStyle: BottomNarration
             seconds: 8
             verticalSkin: Vertical4Line4
+            markerX: -204.25
+            markerY: -138
             cardSeconds: 3.4
             remainingSeconds: 4.6
             line1_text: |-
@@ -327,8 +336,11 @@ scenes:
               吉「しめしめ。どんな顔をするかな」
               熊「しっ。起きるぞ、耳をすませ」
             kind: dialogue
+            captionStyle: BottomDialogue
             seconds: 7
             verticalSkin: Vertical4Line5
+            markerX: -204.25
+            markerY: -109
             cardSeconds: 3.4
             remainingSeconds: 3.6
             line1_text: しめしめ。どんな顔をするかな
@@ -379,11 +391,13 @@ scenes:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
                     then:
                       - include: { macro: hidePrankArtwork }
+                      - stage: Intertitle
                       - include:
-                          macro: showIntertitle
+                          macro: showCaption
                           args:
                             text: { ref: cue.text }
                             seconds: { ref: cue.cardSeconds }
+                            style: IntertitleCaption
                       - include: { macro: restorePrankArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
@@ -391,10 +405,11 @@ scenes:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
                             - include:
-                                macro: showBottomCaption
+                                macro: showCaption
                                 args:
                                   text: { ref: cue.text }
-                                  style: { ref: cue.kind }
+                                  seconds: { ref: cue.seconds }
+                                  style: { ref: cue.captionStyle }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -404,13 +419,12 @@ scenes:
                                       x: -192
                                       y: 0
                                       scale: 100
-                                else: []
-                      - wait: { ref: cue.seconds }
-                      - if:
-                          condition:
-                            any:
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
-                              - { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                          then:
-                            - Caption.hide: {}
+                                  - include:
+                                      macro: waitForVerticalCaption
+                                      args:
+                                        x: { ref: cue.markerX }
+                                        y: { ref: cue.markerY }
+                                        seconds: { ref: cue.seconds }
+                                else:
+                                  - wait: { ref: cue.seconds }
     - wait: 3
