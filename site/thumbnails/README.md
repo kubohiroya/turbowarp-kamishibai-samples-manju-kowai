@@ -4,6 +4,8 @@
 
 `node --test scripts/thumbnail-gallery.test.ts`で配信と鮮度検査を検証する。Pages生成時に元の絵・配置・App参照の変更を検出した場合は画像を再撮影し、manifestを更新する。ハッシュだけを更新して再撮影済みとして扱わない。
 
+鮮度検査が見るのは、絵素材と `app-release.json`・`stories/manju-kowai/dsl4-artifacts.lock.json` である。画像は公開済みの成果物から撮るので、台本の `*.k4.yml` を直した時点では、その変更はまだどの画像にも入っていない。台本の変更が成果物に入って公開されると lock のハッシュが変わり、そこで再撮影を求める。台本のハッシュ自体を見ると公開前の編集で発火し、「新しい台本の公開版からしか撮れないのに、撮らないと公開できない」状態になる。
+
 画像はmanifestの内容ハッシュを含む`media/card-scenes-<hash>/`へ配信し、作品詳細ページから参照する。版付きSB3・Web・既存のcard-scenes URLは保持する。一覧側は同じmedia URLへ追従する。
 
 切戻しは本変更をrevertし、以前の画像参照とPages生成へ戻す。App・npm公開は不要。
