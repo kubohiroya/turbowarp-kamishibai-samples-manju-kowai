@@ -126,6 +126,25 @@ const transparency = value => ({[`${overlayActor}.setTransparency`]: value});
 const showOverlay = (skin, initialTransparency) => [call('showTransitionOverlay', {skin, initialTransparency})];
 const fadeOverlay = (from, to, seconds) => transparency({from, to, seconds});
 
+const nativeSize = [480, 360];
+const bottomBandHeight = nativeSize[1] - captionArtwork.Bottom.height / 2;
+const bottomCaptionY = (bottomBandHeight - nativeSize[1]) / 2;
+const bottomCaptionBox = {width: 460, height: bottomBandHeight};
+const intertitleCaptionBox = {width: 428, height: 300};
+
+/**
+ * One narration on the narration panel, waiting for the same advance as a caption.
+ *
+ * The panel carries the text and the ▼ the script already ends it with, so a line of 地の文 is
+ * sent on exactly like a line of dialogue; the panel's own style wraps it to the panel's width,
+ * which is why these macros take no scale from the cue.
+ */
+const panelNarration = (style, y, scale = 100) => [
+  show('Caption', 'NarrationPanel', 0, y, scale), bringToFront('Caption'),
+  {narration: {text: param('text'), seconds: param('seconds'), styles: [style], waitFor: 'advance'}},
+  hide('Caption'),
+];
+
 const commonEffects = {
   finishInlineCaption: {
     params: {seconds: 'number'},
@@ -137,11 +156,16 @@ const commonEffects = {
   },
   showNarration: {
     params: {text: 'string', seconds: 'number'},
-    actions: [
-      show('Caption', 'NarrationPanel', 0, 128), bringToFront('Caption'),
-      {narration: {text: param('text'), seconds: param('seconds'), styles: ['NarrationAtTop'], waitFor: 'advance'}},
-      hide('Caption'),
-    ],
+    actions: panelNarration('NarrationAtTop', 128),
+  },
+  showBottomNarration: {
+    params: {text: 'string', seconds: 'number'},
+    // The panel sits where the bottom caption sits, scaled to stay inside the band's artwork.
+    actions: panelNarration('NarrationAtBottom', bottomCaptionY, 80),
+  },
+  showCardNarration: {
+    params: {text: 'string', seconds: 'number'},
+    actions: panelNarration('NarrationOnCard', 0),
   },
   waitForVerticalCaption: {
     params: {x: 'number', y: 'number', seconds: 'number'},
@@ -194,11 +218,6 @@ const styles = {
   credits: {background: '#00000000', color: '#FFF1D8', font: 'sans-serif', size: 108, align: 'center'},
 };
 
-const nativeSize = [480, 360];
-const bottomBandHeight = nativeSize[1] - captionArtwork.Bottom.height / 2;
-const bottomCaptionY = (bottomBandHeight - nativeSize[1]) / 2;
-const bottomCaptionBox = {width: 460, height: bottomBandHeight};
-const intertitleCaptionBox = {width: 428, height: 300};
 const captionLayout = createSvgTextLayoutComposition();
 for (const name of ['narration', 'dialogue', 'intertitle']) {
   const {background, color, font, size, align} = styles[name];
@@ -249,6 +268,8 @@ function dialogueWithContinueMark(text, maxWidth) {
 const continueIndicator = {frames: ['DialogueNextA', 'DialogueNextB'], frameIntervalSeconds: 0.24};
 const bubbleStyles = {
   NarrationAtTop: {placement: 'HEADER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration'},
+  NarrationAtBottom: {placement: 'FOOTER_LIKE', visualStyle: 'NO_BUBBLE', textStyle: 'narration', maxWidth: 440},
+  NarrationOnCard: {placement: 'CENTER', visualStyle: 'NO_BUBBLE', textStyle: 'intertitle', maxWidth: 420},
   InlineCaptionAdvance: {placement: 'CENTER', visualStyle: 'NO_BUBBLE', textStyle: 'captionAdvanceBlank'},
   VerticalMarker: {
     placement: 'down', distance: 0, tailLength: 1, visualStyle: 'NO_BUBBLE',
@@ -498,22 +519,41 @@ function reactionActions(cue, layers, mode) {
   });
 }
 
+/**
+ * Pick by the cue's kind, whether it is known here or only at playback.
+ *
+ * The per-cue callers pass the kind itself, so they get the one branch they need; the shared
+ * caption loop passes a reference into its row, so it gets the choice as a condition.
+ */
+function byCueKind(kind, narration, dialogue) {
+  if (typeof kind === 'string') return kind === 'narration' ? narration : dialogue;
+  return [conditional({compare: {left: kind, operator: '==', right: 'narration'}}, narration, dialogue)];
+}
+
 function captionActions(cue, cardArtwork, speech, motions = {}) {
   const {captionText, kind, seconds, verticalSkin, markerX, markerY, cardSeconds, remainingSeconds} = cue;
   const {bottom = [], left = [], full = []} = motions;
-  const bottomCue = [
-    show('Caption', 'CaptionBlank', 0, bottomCaptionY, cue.bottomScale),
-    setText(captionText, kind), ...bottom,
-    call('finishInlineCaption', {seconds}),
-  ];
+  const bottomCue = byCueKind(kind,
+    [...bottom, call('showBottomNarration', {text: captionText, seconds})],
+    [
+      show('Caption', 'CaptionBlank', 0, bottomCaptionY, cue.bottomScale),
+      setText(captionText, kind), ...bottom,
+      call('finishInlineCaption', {seconds}),
+    ],
+  );
   const leftCue = [
     show('Caption', verticalSkin, -192, 0), ...left,
     call('waitForVerticalCaption', {x: markerX, y: markerY, seconds}),
   ];
   const intertitleCue = [
     ...cardArtwork.hide, stage('Intertitle'),
-    show('Caption', 'CaptionBlank', 0, 0, cue.cardScale), setText(captionText, 'intertitle'),
-    call('finishInlineCaption', {seconds: cardSeconds}),
+    ...byCueKind(kind,
+      [call('showCardNarration', {text: captionText, seconds: cardSeconds})],
+      [
+        show('Caption', 'CaptionBlank', 0, 0, cue.cardScale), setText(captionText, 'intertitle'),
+        call('finishInlineCaption', {seconds: cardSeconds}),
+      ],
+    ),
     cardArtwork.restore, ...full, wait(remainingSeconds),
   ];
   return condition('Bubble', speech, [

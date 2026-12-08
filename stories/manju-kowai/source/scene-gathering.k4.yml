@@ -228,36 +228,54 @@ scenes:
                     then:
                       - include: { macro: hideGatheringArtwork }
                       - stage: Intertitle
-                      - Caption.show:
-                          skin: CaptionBlank
-                          x: 0
-                          y: 0
-                          scale: { ref: cue.cardScale }
-                      - Caption.setText:
-                          text: { ref: cue.captionText }
-                          style: intertitle
-                      - include:
-                          macro: finishInlineCaption
-                          args:
-                            seconds: { ref: cue.cardSeconds }
+                      - if:
+                          condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                          then:
+                            - include:
+                                macro: showCardNarration
+                                args:
+                                  text: { ref: cue.captionText }
+                                  seconds: { ref: cue.cardSeconds }
+                          else:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: { ref: cue.cardScale }
+                            - Caption.setText:
+                                text: { ref: cue.captionText }
+                                style: intertitle
+                            - include:
+                                macro: finishInlineCaption
+                                args:
+                                  seconds: { ref: cue.cardSeconds }
                       - include: { macro: restoreGatheringArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
-                            - Caption.show:
-                                skin: CaptionBlank
-                                x: 0
-                                y: -147
-                                scale: { ref: cue.bottomScale }
-                            - Caption.setText:
-                                text: { ref: cue.captionText }
-                                style: { ref: cue.kind }
-                            - include:
-                                macro: finishInlineCaption
-                                args:
-                                  seconds: { ref: cue.seconds }
+                            - if:
+                                condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                                then:
+                                  - include:
+                                      macro: showBottomNarration
+                                      args:
+                                        text: { ref: cue.captionText }
+                                        seconds: { ref: cue.seconds }
+                                else:
+                                  - Caption.show:
+                                      skin: CaptionBlank
+                                      x: 0
+                                      y: -147
+                                      scale: { ref: cue.bottomScale }
+                                  - Caption.setText:
+                                      text: { ref: cue.captionText }
+                                      style: { ref: cue.kind }
+                                  - include:
+                                      macro: finishInlineCaption
+                                      args:
+                                        seconds: { ref: cue.seconds }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -315,19 +333,12 @@ scenes:
               then:
                 - include: { macro: hideGatheringArtwork }
                 - stage: Intertitle
-                - Caption.show:
-                    skin: CaptionBlank
-                    x: 0
-                    y: 0
-                    scale: 100
-                - Caption.setText:
-                    text: |-
-                      松つぁんは土間で草鞋をぬぎ、
-                      三人の輪に、するりと入りました。▼
-                    style: intertitle
                 - include:
-                    macro: finishInlineCaption
+                    macro: showCardNarration
                     args:
+                      text: |-
+                        松つぁんは土間で草鞋をぬぎ、
+                        三人の輪に、するりと入りました。▼
                       seconds: 3.4
                 - include: { macro: restoreGatheringArtwork }
                 - Matsu.animate:
@@ -359,16 +370,6 @@ scenes:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
-                      - Caption.show:
-                          skin: CaptionBlank
-                          x: 0
-                          y: -147
-                          scale: 100
-                      - Caption.setText:
-                          text: |-
-                            松つぁんは土間で草鞋をぬぎ、
-                            三人の輪に、するりと入りました。▼
-                          style: narration
                       - Matsu.animate:
                           to:
                             y: 18.708333333333336
@@ -394,8 +395,11 @@ scenes:
                           alternate: true
                           background: true
                       - include:
-                          macro: finishInlineCaption
+                          macro: showBottomNarration
                           args:
+                            text: |-
+                              松つぁんは土間で草鞋をぬぎ、
+                              三人の輪に、するりと入りました。▼
                             seconds: 7
                     else:
                       - if:

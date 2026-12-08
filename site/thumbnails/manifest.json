@@ -4,7 +4,7 @@
   "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.81-ddb3d8d5/stories/manju-kowai/web-blocks-4.0/",
   "captureProjectUrl": null,
   "sourceCommit": "3d44a9df422cc98bc5e07277eeafb1d48e02cb83",
-  "method": "鏡像認識と字幕送りを修正した App 4.0.81 の分割ブロック版で、カメラを使わず台本に基づく4場面を再撮影。",
+  "method": "鏡像認識と字幕送りを修正した App 4.0.81 の分割ブロック版で、カメラを使わず台本に基づく4場面を再撮影。鮮度検査が見るのは、絵素材と、画像の出どころである公開成果物を固定する dsl4-artifacts.lock.json・app-release.json。",
   "frames": [
     {
       "stage": "GatheringLayered",
@@ -348,17 +348,7 @@
     "stories/manju-kowai/source/assets/subtitles/mode-intertitle.png": "7ff0a563a98d749d6c28a61b85430924d567be79810a548497f1b2c47c238b27",
     "stories/manju-kowai/source/assets/subtitles/mode-left.png": "a52745113dfee7b78449d2a861c38023606383dab28eadd07d960c1b01055710",
     "stories/manju-kowai/source/assets/subtitles/settings.jpg": "5ec665ca005b16e87443268b1b8025f7db095d8e0a2eb530d91d3b5475fa1668",
-    "stories/manju-kowai/source/assets/subtitles/whiteout.png": "d23d28b13a88b7c3dab8164f7009f785db8919d65ab4d914a1e6ce95d7cb949f",
-    "stories/manju-kowai/source/common-effects.k4.yml": "544c026155f133afbf2d07ddfe0b0e449bafba3b3b3a400245b8f6aa8c1fb84c",
-    "stories/manju-kowai/source/manju-kowai.k4.yml": "bc22f45d56979687953f388851b44a0b4feb2957f1a16462f5b08cb622d03f2f",
-    "stories/manju-kowai/source/scene-confession.k4.yml": "292ab7662e418cd7d343f4af2708186815a5dad5245a47d3ac0180a0ba899331",
-    "stories/manju-kowai/source/scene-discovery.k4.yml": "92be45707e1d37de1a433b600c4eaaf199663993dd1c5a6ee7030a650137ad30",
-    "stories/manju-kowai/source/scene-frights.k4.yml": "4e0b0c96c40d7e77dc0aa989e0010a02b3ef7b699972500a07c29dae326e4de1",
-    "stories/manju-kowai/source/scene-gathering.k4.yml": "6d8c90704e64fe79bf6e27b55b59cee34a434d9d9d12c566845c82b4b5369d1d",
-    "stories/manju-kowai/source/scene-opening.k4.yml": "6822b67e84393492edc47b11e153d5018af32910c8e8255cd86584b71831d667",
-    "stories/manju-kowai/source/scene-prank.k4.yml": "156116e13ae7d7c58a3937d4dc53a11d6cdbc4ee949ddc609eb827a71f8afff8",
-    "stories/manju-kowai/source/scene-settings.k4.yml": "4eb4e27ef1d32735b3de2ef0ab899a2381be9ce24502f96d031514e0673216b9",
-    "stories/manju-kowai/source/scene-tea.k4.yml": "d621bc401a592ab1dd2d3cd2021a1d5fdd238bc40526e0df84157c34dbb5631b"
+    "stories/manju-kowai/source/assets/subtitles/whiteout.png": "d23d28b13a88b7c3dab8164f7009f785db8919d65ab4d914a1e6ce95d7cb949f"
   },
   "files": {
     "card-scenes.gif": "6dd725a72cce6afd4d035bf1880faab9c60cb30c44b12250597a3502e8288474",

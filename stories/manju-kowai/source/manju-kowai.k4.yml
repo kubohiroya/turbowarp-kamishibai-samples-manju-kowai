@@ -673,6 +673,16 @@ bubbleStyles:
     placement: HEADER_LIKE
     visualStyle: NO_BUBBLE
     textStyle: narration
+  NarrationAtBottom:
+    placement: FOOTER_LIKE
+    visualStyle: NO_BUBBLE
+    textStyle: narration
+    maxWidth: 440
+  NarrationOnCard:
+    placement: CENTER
+    visualStyle: NO_BUBBLE
+    textStyle: intertitle
+    maxWidth: 420
   InlineCaptionAdvance:
     placement: CENTER
     visualStyle: NO_BUBBLE

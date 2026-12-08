@@ -29,6 +29,42 @@ macros:
             - NarrationAtTop
           waitFor: advance
       - Caption.hide: {}
+  showBottomNarration:
+    params:
+      text: string
+      seconds: number
+    actions:
+      - Caption.show:
+          skin: NarrationPanel
+          x: 0
+          y: -147
+          scale: 80
+      - Caption.setLayer: front
+      - narration:
+          text: { param: text }
+          seconds: { param: seconds }
+          styles:
+            - NarrationAtBottom
+          waitFor: advance
+      - Caption.hide: {}
+  showCardNarration:
+    params:
+      text: string
+      seconds: number
+    actions:
+      - Caption.show:
+          skin: NarrationPanel
+          x: 0
+          y: 0
+          scale: 100
+      - Caption.setLayer: front
+      - narration:
+          text: { param: text }
+          seconds: { param: seconds }
+          styles:
+            - NarrationOnCard
+          waitFor: advance
+      - Caption.hide: {}
   waitForVerticalCaption:
     params:
       x: number

@@ -315,36 +315,54 @@ scenes:
                     then:
                       - include: { macro: hideConfessionArtwork }
                       - stage: Intertitle
-                      - Caption.show:
-                          skin: CaptionBlank
-                          x: 0
-                          y: 0
-                          scale: { ref: cue.cardScale }
-                      - Caption.setText:
-                          text: { ref: cue.captionText }
-                          style: intertitle
-                      - include:
-                          macro: finishInlineCaption
-                          args:
-                            seconds: { ref: cue.cardSeconds }
+                      - if:
+                          condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                          then:
+                            - include:
+                                macro: showCardNarration
+                                args:
+                                  text: { ref: cue.captionText }
+                                  seconds: { ref: cue.cardSeconds }
+                          else:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: { ref: cue.cardScale }
+                            - Caption.setText:
+                                text: { ref: cue.captionText }
+                                style: intertitle
+                            - include:
+                                macro: finishInlineCaption
+                                args:
+                                  seconds: { ref: cue.cardSeconds }
                       - include: { macro: restoreConfessionArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
-                            - Caption.show:
-                                skin: CaptionBlank
-                                x: 0
-                                y: -147
-                                scale: { ref: cue.bottomScale }
-                            - Caption.setText:
-                                text: { ref: cue.captionText }
-                                style: { ref: cue.kind }
-                            - include:
-                                macro: finishInlineCaption
-                                args:
-                                  seconds: { ref: cue.seconds }
+                            - if:
+                                condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                                then:
+                                  - include:
+                                      macro: showBottomNarration
+                                      args:
+                                        text: { ref: cue.captionText }
+                                        seconds: { ref: cue.seconds }
+                                else:
+                                  - Caption.show:
+                                      skin: CaptionBlank
+                                      x: 0
+                                      y: -147
+                                      scale: { ref: cue.bottomScale }
+                                  - Caption.setText:
+                                      text: { ref: cue.captionText }
+                                      style: { ref: cue.kind }
+                                  - include:
+                                      macro: finishInlineCaption
+                                      args:
+                                        seconds: { ref: cue.seconds }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
@@ -615,36 +633,54 @@ scenes:
                     then:
                       - include: { macro: hideConfessionAfterRevealArtwork }
                       - stage: Intertitle
-                      - Caption.show:
-                          skin: CaptionBlank
-                          x: 0
-                          y: 0
-                          scale: { ref: cue.cardScale }
-                      - Caption.setText:
-                          text: { ref: cue.captionText }
-                          style: intertitle
-                      - include:
-                          macro: finishInlineCaption
-                          args:
-                            seconds: { ref: cue.cardSeconds }
+                      - if:
+                          condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                          then:
+                            - include:
+                                macro: showCardNarration
+                                args:
+                                  text: { ref: cue.captionText }
+                                  seconds: { ref: cue.cardSeconds }
+                          else:
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: 0
+                                y: 0
+                                scale: { ref: cue.cardScale }
+                            - Caption.setText:
+                                text: { ref: cue.captionText }
+                                style: intertitle
+                            - include:
+                                macro: finishInlineCaption
+                                args:
+                                  seconds: { ref: cue.cardSeconds }
                       - include: { macro: restoreConfessionAfterRevealArtwork }
                       - wait: { ref: cue.remainingSeconds }
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                           then:
-                            - Caption.show:
-                                skin: CaptionBlank
-                                x: 0
-                                y: -147
-                                scale: { ref: cue.bottomScale }
-                            - Caption.setText:
-                                text: { ref: cue.captionText }
-                                style: { ref: cue.kind }
-                            - include:
-                                macro: finishInlineCaption
-                                args:
-                                  seconds: { ref: cue.seconds }
+                            - if:
+                                condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                                then:
+                                  - include:
+                                      macro: showBottomNarration
+                                      args:
+                                        text: { ref: cue.captionText }
+                                        seconds: { ref: cue.seconds }
+                                else:
+                                  - Caption.show:
+                                      skin: CaptionBlank
+                                      x: 0
+                                      y: -147
+                                      scale: { ref: cue.bottomScale }
+                                  - Caption.setText:
+                                      text: { ref: cue.captionText }
+                                      style: { ref: cue.kind }
+                                  - include:
+                                      macro: finishInlineCaption
+                                      args:
+                                        seconds: { ref: cue.seconds }
                           else:
                             - if:
                                 condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
