@@ -1,14 +1,20 @@
 import * as tf from '@tensorflow/tfjs';
 import {MobileNet, PoseNet} from '@tensorflow-models/posenet';
 import {CustomPoseNet} from '@teachablemachine/pose';
-import {bestPosePrediction, createPoseHold, poseKeypointConfidence, poseScoreThreshold, prompts} from './gestures.mjs';
+import {createPoseCharge, poseKeypointConfidence, poseScoreThreshold, poseTimeoutSeconds, prompts} from './gestures.mjs';
 import {watchStageMarginNavigation} from './stage-margins.mjs';
 
 const modelAssets = __MANJU_POSENET_ASSETS__;
 const guideImages = __MANJU_POSE_GUIDE_IMAGES__;
 const size = 257;
 const previewOpacity = 0.2;
-const poseTimeoutMs = 45_000;
+const poseTimeoutMs = poseTimeoutSeconds * 1000;
+const poseDimmer = 50;
+const dialogueFillStyle = `
+  :has(> style[data-manju-dialogue-fill]) [data-bubble-surface] > [data-bubble-layer="body"] > path {
+    fill-opacity: 0.85;
+  }
+`;
 
 async function fetchModelAsset(asset, signal) {
   const response = await fetch(asset.url, {signal, credentials: 'omit'});
@@ -121,15 +127,11 @@ function trackSubtitleHover(renderer, runtime) {
   };
 }
 
-function createCameraToggle() {
-  const control = button('');
-  control.style.cssText += 'display:flex;align-items:center;gap:.48em;max-width:100%;min-height:44px;padding:.38em .58em;text-align:left;line-height:1.15;';
-  control.setAttribute('aria-label', 'カメラでポーズ参加');
+function createCameraIcon(includeOffMark = false) {
   const ns = 'http://www.w3.org/2000/svg';
   const icon = document.createElementNS(ns, 'svg');
   icon.setAttribute('viewBox', '0 0 24 24');
   icon.setAttribute('aria-hidden', 'true');
-  icon.style.cssText = 'width:1.72em;height:1.72em;flex:none;';
   const outline = document.createElementNS(ns, 'path');
   outline.setAttribute('d', 'M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v2l5-3v12l-5-3v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z');
   const slash = document.createElementNS(ns, 'path');
@@ -142,7 +144,17 @@ function createCameraToggle() {
     path.setAttribute('stroke-linecap', 'round');
     path.setAttribute('stroke-linejoin', 'round');
   }
-  icon.append(outline, slash);
+  icon.append(outline);
+  if (includeOffMark) icon.append(slash);
+  return {icon, slash};
+}
+
+function createCameraToggle() {
+  const control = button('');
+  control.style.cssText += 'display:flex;align-items:center;gap:.48em;max-width:100%;min-height:44px;padding:.38em .58em;text-align:left;line-height:1.15;';
+  control.setAttribute('aria-label', 'カメラでポーズ参加');
+  const {icon, slash} = createCameraIcon(true);
+  icon.style.cssText = 'width:1.72em;height:1.72em;flex:none;';
   const labels = element('span', '', 'display:grid;gap:.18em;min-width:0;');
   const title = element('span', 'カメラでポーズ参加', 'overflow-wrap:anywhere;');
   const label = element('strong', '', 'font-size:.8em;');
@@ -163,30 +175,38 @@ function createCameraToggle() {
   return {control, update};
 }
 
-const poseClasses = {...prompts, Other: {name: 'その他', shortName: '他'}};
+const poseClasses = {...prompts, Other: {name: 'どれにも当てはまらないポーズ', shortName: '？'}};
 
 const guideStyles = `
   [data-manju-pose-guide] {
+    position: relative;
+    z-index: 1;
+    --ink: #fff4e4;
+    --muted: #ead7bf;
+    --gold: #ffd582;
+    --green: #a8efbe;
+    --rose: #ffc1ae;
+    --status-fill: var(--rose);
     width: 94%;
-    height: max(55px, 23cqh);
     margin-top: 1.7cqh;
     box-sizing: border-box;
     display: grid;
-    grid-template-columns: clamp(43px, 16cqw, 98px) minmax(0, 1fr) auto;
-    gap: clamp(5px, 1.75cqw, 14px);
+    grid-template-columns: clamp(46px, 12cqw, 83px) minmax(0, 1fr) auto;
+    gap: clamp(5px, 1.75cqw, 13px);
     align-items: center;
-    padding: clamp(3px, 1cqh, 6px) clamp(5px, 1.75cqw, 12px);
+    padding: 7px clamp(5px, 1.65cqw, 11px);
     border: 1px solid #b39778;
     border-radius: 8px;
     background: #271b15f5;
-    color: #fff4e4;
-    font: 600 16px system-ui, sans-serif;
+    color: var(--ink);
+    font: 600 13px/1.2 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
   }
+  [data-manju-pose-guide] * { box-sizing: border-box; }
   [data-manju-pose-example] {
     display: block;
     width: 100%;
-    height: 100%;
-    min-height: 0;
+    height: clamp(56px, 13cqw, 94px);
     object-fit: contain;
     border-radius: 5px;
     background: #ecc89b;
@@ -194,118 +214,151 @@ const guideStyles = `
   .manju-pose-feedback {
     min-width: 0;
     display: grid;
-    gap: clamp(1px, .45cqw, 3px);
+    gap: 5px;
   }
+  .manju-pose-prompt {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .manju-pose-prompt > * { min-width: 0; }
   [data-manju-pose-instruction] {
-    font: 800 clamp(13px, 3.8cqw, 24px)/1.13 system-ui, sans-serif;
-    white-space: nowrap;
+    font: 750 clamp(14px, 2.55cqw, 20px)/1.15 system-ui, sans-serif;
+    text-wrap: balance;
   }
-  .manju-pose-diagnosis {
+  [data-manju-pose-hint] { color: var(--muted); font-size: 12px; font-weight: 500; }
+  .manju-pose-charge-label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 3px 7px;
+    margin-bottom: 3px;
+  }
+  [data-manju-pose-result] { color: var(--status-fill); font-weight: 750; }
+  [data-manju-pose-guide][data-state="holding"],
+  [data-manju-pose-guide][data-state="recognized"] { --status-fill: var(--green); }
+  [data-manju-pose-guide][data-state="preparing"] { --status-fill: var(--muted); }
+  .manju-pose-charge-value { white-space: nowrap; }
+  .manju-pose-charge-track {
     display: grid;
-    grid-template-columns: 7.5em minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 14px;
+    gap: 4px;
     align-items: center;
-    gap: clamp(5px, 2cqw, 13px);
-    font-size: clamp(11px, 2.8cqw, 17px);
   }
-  [data-manju-pose-result] {
-    color: #ecd3b4;
-    font-weight: 750;
-    line-height: 1.1;
-    white-space: nowrap;
+  .manju-pose-finish-mark { text-align: center; color: var(--status-fill); }
+  .manju-pose-score-title { color: var(--muted); font-weight: 500; font-size: 11px; margin-bottom: 2px; }
+  .manju-pose-classes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(2px, .58cqw, 5px);
   }
-  [data-manju-pose-guide][data-state="mismatch"] [data-manju-pose-result] { color: #ffa3a5; }
-  [data-manju-pose-guide][data-state="recognized"] [data-manju-pose-result] { color: #a8f1bc; }
+  [data-manju-pose-score] {
+    min-width: 0;
+    padding: 2px 3px 3px;
+    border-radius: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .manju-pose-class-label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 3px;
+  }
+  .manju-pose-class-score { grid-column: -2 / -1; white-space: nowrap; }
+  .manju-pose-class-label svg { color: var(--green); width: 13px; height: 13px; }
   .manju-pose-track {
     position: relative;
     overflow: hidden;
-    height: clamp(3px, .75cqw, 5px);
+    height: 4px;
     border-radius: 999px;
-    background: #ffffff29;
-  }
-  [data-manju-pose-target] {
-    height: clamp(6px, 1.45cqw, 10px);
-    background: #ffffff3d;
-  }
-  [data-manju-pose-target]::after {
-    position: absolute;
-    inset-block: 0;
-    left: ${poseScoreThreshold * 100}%;
-    width: 2px;
-    background: #fff7e4;
-    opacity: .9;
-    content: "";
+    background: #fff3e132;
   }
   .manju-pose-fill {
     display: block;
     width: var(--manju-pose-score, 0%);
     height: 100%;
     border-radius: inherit;
-    background: #b99e82;
+    background: var(--meter-fill, #b99e82);
   }
-  [data-manju-pose-target] .manju-pose-fill { background: #ffde8e; }
-  [data-manju-pose-guide][data-state="recognized"] [data-manju-pose-target] .manju-pose-fill { background: #a8f1bc; }
-  .manju-pose-classes {
+  [data-manju-pose-progress] { --meter-fill: var(--status-fill); height: clamp(8px, 1.5cqw, 12px); }
+  [data-manju-pose-score][data-leading] { --meter-fill: var(--rose); color: var(--rose); }
+  [data-manju-pose-score][data-target] { --meter-fill: var(--gold); background: #ffd58224; color: var(--ink); font-weight: 750; }
+  [data-manju-pose-guide][data-confidence-ready] [data-manju-pose-score][data-target] {
+    --meter-fill: var(--green);
+    background: #a8efbe24;
+  }
+  [data-manju-pose-target] { height: 7px; }
+  [data-manju-pose-target]::after {
+    position: absolute;
+    inset-block: 0;
+    left: ${poseScoreThreshold * 100}%;
+    width: 1.5px;
+    background: var(--ink);
+    content: "";
+  }
+  .manju-pose-timeout {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(3px, 1.06cqw, 8px);
-    text-align: center;
+    justify-items: center;
+    gap: 3px;
   }
-  [data-manju-pose-score] {
+  [data-manju-pose-time-ring] {
     display: grid;
-    gap: 2px;
-    color: #ead7bf;
-    font-size: clamp(11px, 2.65cqw, 16px);
-    line-height: 1.04;
-    white-space: nowrap;
+    place-items: center;
+    width: clamp(54px, 9cqw, 62px);
+    height: clamp(54px, 9cqw, 62px);
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #fff3e129 0 var(--elapsed, 0%), var(--gold) var(--elapsed, 0%) 100%);
   }
-  [data-manju-pose-score][data-leading] { color: #ffa3a5; font-weight: 800; }
-  [data-manju-pose-score][data-leading] .manju-pose-fill { background: #ff8f92; }
-  .manju-pose-full-name { display: none; }
-  @container manju-pose (min-width: 500px) {
-    .manju-pose-classes {
-      grid-template-columns: none;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(max-content, 1fr);
-    }
-    .manju-pose-full-name { display: inline; }
-    .manju-pose-short-name { display: none; }
-  }
-  @container manju-pose (width < 288px) {
-    [data-manju-pose-guide] {
-      grid-template-columns: 15cqw minmax(0, 1fr) auto;
-      column-gap: 1.5cqw;
-    }
-    [data-manju-pose-instruction] { font-size: 4.3cqw; }
-    .manju-pose-diagnosis, [data-manju-pose-score] { font-size: clamp(9px, 3.75cqw, 11px); }
-  }
-  [data-manju-pose-guide][data-state="unavailable"] [data-manju-pose-result] {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-  [data-manju-pose-guide][data-state="unavailable"] .manju-pose-classes {
-    grid-column: 2;
-    grid-row: 1;
-    visibility: hidden;
-  }
+  [data-manju-pose-time-left] { color: var(--muted); font-size: 11px; white-space: nowrap; }
   [data-manju-pose-guide] button {
     pointer-events: auto;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 3px .38em;
+    width: clamp(44px, 7cqw, 48px);
+    height: clamp(44px, 7cqw, 48px);
+    padding: 0;
     border: 1px solid #d7b08a;
-    border-radius: 7px;
+    border-radius: 50%;
     background: #f3d4a6;
     color: #2b1b14;
     cursor: pointer;
-    font: 750 clamp(15px, 4cqw, 24px)/1.1 system-ui, sans-serif;
-    white-space: nowrap;
+    font: 750 clamp(12px, 2cqw, 15px)/1.1 system-ui, sans-serif;
   }
-  [data-manju-pose-guide] button:focus-visible { outline: 2px solid #e6a23c; outline-offset: 2px; }
+  [data-manju-pose-guide] button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  [data-manju-pose-guide][data-state="unavailable"] .manju-pose-confidence { visibility: hidden; }
+  @container manju-pose (width < 535px) {
+    [data-manju-pose-guide] { padding: 5px; gap: 3px 5px; }
+    .manju-pose-feedback { display: contents; }
+    .manju-pose-prompt { grid-area: 1 / 1 / 2 / -1; gap: 6px; }
+    [data-manju-pose-example] { grid-area: 2 / 1 / 4 / 2; height: 54px; }
+    .manju-pose-charge { grid-area: 2 / 2; }
+    .manju-pose-confidence { grid-area: 3 / 2; }
+    .manju-pose-timeout { grid-area: 2 / 3 / 4 / 4; }
+    .manju-pose-class-label { grid-template-columns: 1fr; gap: 1px; }
+    .manju-pose-class-label svg { display: none; }
+    [data-manju-pose-score][data-target] .manju-pose-class-label {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    [data-manju-pose-score][data-target] .manju-pose-class-label svg { display: block; width: 11px; height: 11px; }
+    [data-manju-pose-score][data-target] .manju-pose-class-score { grid-column: 1 / -1; }
+    .manju-pose-charge-label { font-size: 11px; }
+    [data-manju-pose-score] { padding-inline: 2px; }
+  }
+  @container manju-pose (width < 345px) {
+    .manju-pose-confidence { grid-area: 3 / 1 / 4 / -1; }
+    [data-manju-pose-example] { grid-area: 2 / 1; }
+    .manju-pose-timeout { grid-area: 2 / 3; }
+    .manju-pose-class-label,
+    [data-manju-pose-score][data-target] .manju-pose-class-label { grid-template-columns: auto 1fr auto; gap: 2px; }
+    [data-manju-pose-score][data-target] .manju-pose-class-score { grid-column: -2 / -1; }
+  }
 `;
 
-function createScoreMeter(label) {
+function createMeter(label, role = 'meter') {
   const track = element('div', '', '', 'manju-pose-track');
-  track.setAttribute('role', 'meter');
+  track.setAttribute('role', role);
   track.setAttribute('aria-label', label);
   track.setAttribute('aria-valuemin', '0');
   track.setAttribute('aria-valuemax', '100');
@@ -314,51 +367,85 @@ function createScoreMeter(label) {
   return track;
 }
 
+function fillMeter(meter, fraction) {
+  const percent = fraction * 100;
+  meter.style.setProperty('--manju-pose-score', percent + '%');
+  const rounded = String(Math.floor(percent));
+  if (meter.getAttribute('aria-valuenow') !== rounded) meter.setAttribute('aria-valuenow', rounded);
+  return rounded + '%';
+}
+
 function createPoseGuide(guide, actor, classNames, onSkip) {
   const prompt = prompts[actor];
   const picture = document.createElement('img');
   picture.dataset.manjuPoseExample = 'true';
   picture.src = guideImages[actor];
   picture.alt = prompt.title + 'のポーズの見本';
-
+  const promptLine = element('div', '', '', 'manju-pose-prompt');
   const instruction = element('strong', prompt.name + 'のポーズをとろう');
   instruction.dataset.manjuPoseInstruction = 'true';
-  const result = element('div');
+  const hint = element('span', prompt.hint);
+  hint.dataset.manjuPoseHint = 'true';
+  promptLine.append(instruction, hint);
+
+  const result = element('span');
   result.setAttribute('role', 'status');
   result.dataset.manjuPoseResult = 'true';
-  const target = createScoreMeter(prompt.name + 'のポーズ');
-  target.dataset.manjuPoseTarget = actor;
-  const competitors = element('div', '', '', 'manju-pose-classes');
-  const meters = Object.entries(poseClasses).map(([id, {name, shortName}], index) => {
-    const className = classNames[index];
-    if (id === actor) return {id, className, name, meter: target};
+  const charge = element('div', '', '', 'manju-pose-charge');
+  const chargeLabel = element('div', '', '', 'manju-pose-charge-label');
+  const chargeReadout = element('span', '成立まで 0%', '', 'manju-pose-charge-value');
+  chargeLabel.append(result, chargeReadout);
+  const chargeTrack = element('div', '', '', 'manju-pose-charge-track');
+  const progressMeter = createMeter('成立まで', 'progressbar');
+  progressMeter.dataset.manjuPoseProgress = 'true';
+  const finishMark = element('span', '⚑', '', 'manju-pose-finish-mark');
+  finishMark.setAttribute('aria-hidden', 'true');
+  chargeTrack.append(progressMeter, finishMark);
+  charge.append(chargeLabel, chargeTrack);
 
+  const confidence = element('div', '', '', 'manju-pose-confidence');
+  const scores = element('div', '', '', 'manju-pose-classes');
+  scores.setAttribute('role', 'group');
+  scores.setAttribute('aria-label', '舞台の左から、吉、八、熊、松つぁん。最後に、どれにも当てはまらないポーズの信頼度');
+  const meters = Object.entries(poseClasses).map(([id, {name, shortName}], index) => {
+    const isTarget = id === actor;
     const row = element('div');
     row.dataset.manjuPoseScore = id;
-    if (shortName) {
-      row.append(element('span', shortName, '', 'manju-pose-short-name'),
-        element('span', name, '', 'manju-pose-full-name'));
-    } else {
-      row.append(element('span', name));
-    }
-    const meter = createScoreMeter(name);
-    row.append(meter);
-    competitors.append(row);
-    return {id, className, name, meter, row};
+    row.toggleAttribute('data-target', isTarget);
+    const label = element('div', '', '', 'manju-pose-class-label');
+    label.append(element('span', shortName ?? name));
+    if (isTarget) label.append(createCameraIcon().icon);
+    const number = element('span', '0%', '', 'manju-pose-class-score');
+    label.append(number);
+    const accessibleLabel = name + 'の信頼度' + (isTarget ? '（対象、しきい値60%）' : '');
+    const meter = createMeter(accessibleLabel);
+    if (isTarget) meter.dataset.manjuPoseTarget = id;
+    row.append(label, meter);
+    scores.append(row);
+    return {id, className: classNames[index], meter, number, row};
   });
-
-  const diagnosis = element('div', '', '', 'manju-pose-diagnosis');
-  diagnosis.append(result, competitors);
+  confidence.append(element('div', 'いまのポーズ信頼度', '', 'manju-pose-score-title'), scores);
   const feedback = element('div', '', '', 'manju-pose-feedback');
-  feedback.append(instruction, target, diagnosis);
+  feedback.append(promptLine, charge, confidence);
 
+  const time = element('div', '', '', 'manju-pose-timeout');
+  const timeRing = element('div');
+  timeRing.dataset.manjuPoseTimeRing = 'true';
+  const timeLeft = element('span', '残り' + poseTimeoutSeconds + '秒');
+  timeLeft.dataset.manjuPoseTimeLeft = 'true';
+  timeLeft.setAttribute('role', 'timer');
+  timeLeft.id = 'manju-pose-time-left';
   const skip = element('button', '次へ');
   skip.type = 'button';
   skip.setAttribute('aria-label', '次へ（ポーズをとばす）');
+  skip.setAttribute('aria-describedby', timeLeft.id);
   skip.addEventListener('click', onSkip);
-  guide.replaceChildren(picture, feedback, skip);
+  timeRing.append(skip);
+  time.append(timeRing, timeLeft);
+  guide.replaceChildren(picture, feedback, time);
+  guide.removeAttribute('data-confidence-ready');
   showPoseStatus(guide, result, 'preparing', '準備中…');
-  return {guide, result, meters, actor, name: prompt.name};
+  return {guide, result, meters, actor, progressMeter, chargeReadout, finishMark, timeRing, timeLeft};
 }
 
 function showPoseStatus(guide, result, state, text) {
@@ -369,26 +456,43 @@ function showPoseStatus(guide, result, state, text) {
   if (result.textContent !== text) result.textContent = text;
 }
 
-function updatePoseFeedback({guide, result, meters, actor, name}, predictions, recognized) {
-  const best = bestPosePrediction(predictions);
+function updatePoseFeedback(feedback, predictions, {best, matches, progress, recognized}) {
+  const {guide, result, meters, actor, progressMeter, chargeReadout, finishMark} = feedback;
   const leading = best?.probability >= poseScoreThreshold
     ? meters.find(({className}) => className === best.className) : null;
-  const mismatch = leading && leading.id !== actor ? leading : null;
   for (const entry of meters) {
     const probability = predictions.find(({className}) => className === entry.className)?.probability ?? 0;
-    const score = probability * 100;
-    entry.meter.style.setProperty('--manju-pose-score', `${score}%`);
-    const accessibleScore = String(Math.floor(score));
-    if (entry.meter.getAttribute('aria-valuenow') !== accessibleScore) {
-      entry.meter.setAttribute('aria-valuenow', accessibleScore);
-    }
-    entry.row?.toggleAttribute('data-leading', entry === mismatch);
+    const percent = fillMeter(entry.meter, probability);
+    if (entry.number.textContent !== percent) entry.number.textContent = percent;
+    entry.row.toggleAttribute('data-leading', entry === leading && entry.id !== actor);
   }
+  guide.toggleAttribute('data-confidence-ready', matches);
+  const progressLabel = '成立まで ' + fillMeter(progressMeter, progress);
+  if (chargeReadout.textContent !== progressLabel) chargeReadout.textContent = progressLabel;
+  if (recognized) {
+    finishMark.textContent = '✓';
+    showPoseStatus(guide, result, 'recognized', '✓ 成立！');
+  } else if (matches) {
+    showPoseStatus(guide, result, 'holding', 'そのまま！');
+  } else {
+    showPoseStatus(guide, result, leading ? 'mismatch' : 'matching', '正しいポーズを取ろう');
+  }
+}
 
-  if (recognized) showPoseStatus(guide, result, 'recognized', `認識中:${name}`);
-  else if (mismatch) showPoseStatus(guide, result, 'mismatch', `誤認識:${mismatch.name}`);
-  else if (leading?.id === actor) showPoseStatus(guide, result, 'holding', 'そのまま！');
-  else showPoseStatus(guide, result, 'matching', '判定中…');
+function startCountdown({timeRing, timeLeft}, deadline) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame;
+  function update() {
+    const remaining = Math.max(0, deadline - performance.now());
+    const seconds = Math.ceil(remaining / 1000);
+    const arcRemaining = reducedMotion.matches ? seconds * 1000 : remaining;
+    timeRing.style.setProperty('--elapsed', (1 - arcRemaining / poseTimeoutMs) * 100 + '%');
+    const text = '残り' + seconds + '秒';
+    if (timeLeft.textContent !== text) timeLeft.textContent = text;
+    if (remaining > 0) frame = requestAnimationFrame(update);
+  }
+  update();
+  return () => cancelAnimationFrame(frame);
 }
 
 const previewFit = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;';
@@ -532,9 +636,9 @@ class ManjuPose {
   }
 
   createPreview(parent) {
-    const panel = element('div', '', 'position:absolute;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:center;container:manju-pose / size;overflow:hidden;pointer-events:none;');
+    const panel = element('div', '', 'position:absolute;inset:0;z-index:6;display:grid;justify-items:center;align-items:start;container:manju-pose / size;overflow:hidden;pointer-events:none;');
     panel.dataset.manjuPosePanel = 'true';
-    const camera = element('div', '', 'position:relative;width:100%;min-height:0;overflow:hidden;');
+    const camera = element('div', '', 'position:absolute;inset:0;z-index:0;overflow:hidden;');
     const video = document.createElement('video');
     video.dataset.manjuPosePreview = 'true';
     video.setAttribute('aria-hidden', 'true');
@@ -551,7 +655,7 @@ class ManjuPose {
 
     const guide = element('div');
     guide.dataset.manjuPoseGuide = 'true';
-    panel.append(element('style', guideStyles), guide, camera);
+    panel.append(element('style', guideStyles), camera, guide);
     this.preview = {panel, video, bones, guide, frame};
     this.showPreviewPanel(false);
     parent.append(panel);
@@ -565,6 +669,7 @@ class ManjuPose {
     panel.style.opacity = visible ? '1' : '0';
     panel.inert = !visible;
     if (!visible) {
+      this.setDimmer();
       video.style.opacity = '0';
       drawPoseBones(bones, video);
       delete panel.dataset.manjuPoseGate;
@@ -572,9 +677,26 @@ class ManjuPose {
     }
   }
 
+  setDimmer(actor) {
+    for (const [target, brightness] of this.previousBrightness ?? []) {
+      target.setEffect('brightness', brightness);
+    }
+    this.previousBrightness = new Map();
+    if (!actor) return;
+    for (const target of this.runtime.targets) {
+      const name = target.getName();
+      if (!target.isStage && target.isOriginal && name !== actor && Object.hasOwn(prompts, name)) {
+        const brightness = target.effects.brightness;
+        this.previousBrightness.set(target, brightness);
+        target.setEffect('brightness', Math.max(-100, brightness - poseDimmer));
+      }
+    }
+  }
+
   releaseCamera() {
     this.waiting?.abort();
     this.waiting = null;
+    this.setDimmer();
     this.requestId++;
     if (this.modelRequest) {
       this.modelRequest.abort();
@@ -601,6 +723,8 @@ class ManjuPose {
   resetPlayback() {
     this.stopMarginNavigation?.();
     this.stopMarginNavigation = null;
+    this.dialogueFill?.remove();
+    this.dialogueFill = null;
     this.stop();
   }
 
@@ -610,7 +734,7 @@ class ManjuPose {
     const id = ++this.requestId;
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: false,
-      video: {width: {ideal: 480}, height: {ideal: 480}, facingMode: 'user'},
+      video: {width: {ideal: 640}, height: {ideal: 480}, aspectRatio: {ideal: 4 / 3}, facingMode: 'user'},
     });
     if (id !== this.requestId) {
       stream.getTracks().forEach(track => track.stop());
@@ -642,6 +766,11 @@ class ManjuPose {
     this.classifier = {assets: JSON.parse(MODEL_FILES), classes: JSON.parse(CLASSES)};
     const parent = this.mount();
     if (!parent) return;
+    // Keep dialogue text and outlines opaque, even when the camera is off.
+    const dialogueFill = element('style', dialogueFillStyle);
+    dialogueFill.dataset.manjuDialogueFill = 'true';
+    this.dialogueFill = dialogueFill;
+    parent.append(dialogueFill);
     const wrapper = element('div', '', 'position:absolute;left:5%;bottom:5%;z-index:5;max-width:42%;font:600 clamp(11px,2.35vw,21px) system-ui,sans-serif;color:#fff1dd;');
     wrapper.dataset.manjuPoseOffer = 'true';
     const {control, update} = createCameraToggle();
@@ -694,18 +823,22 @@ class ManjuPose {
     const prompt = prompts[actor];
     if (!this.ready || !prompt) return;
     const expectedClass = this.classifier.classes[Object.keys(prompts).indexOf(actor)];
-    this.waiting?.abort();
+    if (this.waiting) {
+      this.waiting.abort();
+      this.showPreviewPanel(false);
+    }
     const abort = new AbortController();
     this.waiting = abort;
     const {signal} = abort;
     let feedback;
     const stopped = new Promise(resolve => signal.addEventListener('abort', () => resolve(null), {once: true}));
     let timer;
+    let stopCountdown;
     const startupDeadline = new Promise((_, reject) => {
       timer = setTimeout(() => reject(new Error('Pose camera startup timed out.')), 4200);
     });
     const duringStartup = pending => Promise.race([pending, stopped, startupDeadline]);
-    const holdPose = createPoseHold(expectedClass);
+    const chargePose = createPoseCharge(expectedClass);
     const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
     try {
       if (!await duringStartup(this.ready) || signal.aborted) return;
@@ -714,6 +847,7 @@ class ManjuPose {
       panel.dataset.manjuPoseGate = actor;
       feedback = createPoseGuide(guide, actor, this.classifier.classes, () => abort.abort());
       this.showPreviewPanel(true);
+      this.setDimmer(actor);
       if (!this.stream?.getVideoTracks().some(track => track.readyState === 'live')) {
         throw new Error('The pose camera stream ended.');
       }
@@ -722,23 +856,27 @@ class ManjuPose {
 
       const model = await duringStartup(this.poseModel());
       if (!model || signal.aborted) return;
-      showPoseStatus(guide, feedback.result, 'matching', '判定中…');
+      showPoseStatus(guide, feedback.result, 'matching', '正しいポーズを取ろう');
       clearTimeout(timer);
+      const deadline = performance.now() + poseTimeoutMs;
       timer = setTimeout(() => abort.abort(), poseTimeoutMs);
+      stopCountdown = startCountdown(feedback, deadline);
       while (!signal.aborted) {
         // PoseNet scales keypoints with the sample's own width and height, which
         // the mirrored canvas carries in pixels.
         const sample = mirrorPoseFrame(frame, video);
         if (!sample) throw new Error('The pose camera frame is unavailable.');
+        const capturedAt = performance.now();
         const estimate = await Promise.race([model.estimatePose(sample, false), stopped]);
         if (!estimate || signal.aborted) break;
         drawPoseBones(bones, video, estimate.pose);
-        const now = performance.now();
         const predictions = await Promise.race([model.predict(estimate.posenetOutput), stopped]);
-        if (!predictions || signal.aborted) break;
-        const recognized = holdPose(predictions, now);
-        updatePoseFeedback(feedback, predictions, recognized);
-        if (recognized) {
+        if (!predictions || signal.aborted || performance.now() >= deadline) break;
+        const attempt = chargePose(predictions, capturedAt);
+        updatePoseFeedback(feedback, predictions, attempt);
+        if (attempt.recognized) {
+          clearTimeout(timer);
+          stopCountdown();
           panel.dataset.manjuPoseRecognized = 'true';
           await Promise.race([wait(450), stopped]);
           break;
@@ -752,6 +890,7 @@ class ManjuPose {
       }
     } finally {
       clearTimeout(timer);
+      stopCountdown?.();
       abort.abort();
       if (this.waiting === abort) {
         this.waiting = null;
