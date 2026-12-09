@@ -1,8 +1,8 @@
 export const prompts = {
-  Kichi: {name: '吉', title: '蛇をこわがる吉'},
-  Hachi: {name: '八', title: '蜘蛛をこわがる八'},
-  Kuma: {name: '熊', title: '雷をこわがる熊'},
-  Matsu: {name: '松つぁん', shortName: '松', title: 'まんじゅうをこわがる松つぁん'},
+  Kichi: {name: '吉', title: '蛇をこわがる吉', hint: '片手を横に振って、蛇を追い払う。'},
+  Hachi: {name: '八', title: '蜘蛛をこわがる八', hint: '片手で首元を押さえ、反対の手で頭上を払う。'},
+  Kuma: {name: '熊', title: '雷をこわがる熊', hint: '首をすくめ、両手でへそを押さえる。'},
+  Matsu: {name: '松つぁん', shortName: '松', title: 'まんじゅうをこわがる松つぁん', hint: '片袖で口元を隠し、身をすくめる。'},
 };
 
 export const poseKeypointConfidence = 0.30;
@@ -121,39 +121,46 @@ export function createGestureRecognizer(actor) {
 }
 
 export const poseScoreThreshold = 0.60;
-export const poseHoldMs = 300;
+export const fullConfidenceHoldSeconds = 1;
+export const poseTimeoutSeconds = 45;
+const maxSampleGapMs = 500;
 
 export function bestPosePrediction(predictions) {
   return predictions.reduce((top, prediction) =>
     !top || prediction.probability > top.probability ? prediction : top, null);
 }
 
-export function matchesPoseClass(predictions, expected) {
-  const best = bestPosePrediction(predictions);
-  return best?.className === expected && best.probability >= poseScoreThreshold;
-}
-
-export function createPoseHold(expected) {
-  let startedAt = null;
+export function createPoseCharge(expected) {
+  let previousMatch = null;
+  let chargedMilliseconds = 0;
+  const requiredMilliseconds = fullConfidenceHoldSeconds * 1000;
   return (predictions, now) => {
-    if (!matchesPoseClass(predictions, expected)) {
-      startedAt = null;
-      return false;
+    const best = bestPosePrediction(predictions);
+    const matches = best?.className === expected && best.probability >= poseScoreThreshold;
+    if (matches && previousMatch !== null) {
+      // Limit what an unobserved interval can contribute if the renderer or camera stalls.
+      const elapsed = Math.min(maxSampleGapMs, Math.max(0, now - previousMatch));
+      chargedMilliseconds = Math.min(requiredMilliseconds, chargedMilliseconds + elapsed * best.probability);
     }
-    startedAt ??= now;
-    return now - startedAt >= poseHoldMs;
+    previousMatch = matches ? now : null;
+    return {
+      best,
+      matches,
+      progress: chargedMilliseconds / requiredMilliseconds,
+      recognized: matches && chargedMilliseconds >= requiredMilliseconds,
+    };
   };
 }
 
 // Keep brief motions visible in the guide independently of classifier acceptance.
 export function createPoseAttempt(expected) {
-  const holdPose = createPoseHold(expected);
+  const chargePose = createPoseCharge(expected);
   const motionGraceMs = 1200;
   let lastMotionAt = null;
   return (predictions, motion, now) => {
     if (motion) lastMotionAt = now;
     return {
-      recognized: holdPose(predictions, now),
+      recognized: chargePose(predictions, now).recognized,
       motionDetected: lastMotionAt !== null && now - lastMotionAt <= motionGraceMs,
     };
   };

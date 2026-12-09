@@ -324,7 +324,7 @@ scenes:
         x: 0
         y: 0
         scale: 100
-    - wait: 0.46
+    - wait: 1.5
     - ImagineFigure.hide: {}
     - ImagineBackdrop.hide: {}
     - wait: 0.24
@@ -475,7 +475,7 @@ scenes:
         x: 0
         y: 0
         scale: 100
-    - wait: 0.44
+    - wait: 1.5
     - ImagineFigure.hide: {}
     - ImagineBackdrop.hide: {}
     - wait: 0.24
@@ -671,7 +671,7 @@ scenes:
         x: 0
         y: 0
         scale: 100
-    - wait: 0.52
+    - wait: 1.5
     - ImagineFigure.hide: {}
     - ImagineBackdrop.hide: {}
     - wait: 0.24
