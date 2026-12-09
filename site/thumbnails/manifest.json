@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
-  "capturedAt": "2026-12-08",
-  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.81-ddb3d8d5/stories/manju-kowai/web-blocks-4.0/",
+  "capturedAt": "2026-12-09",
+  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.81-3165c4bd/stories/manju-kowai/web-blocks-4.0/",
   "captureProjectUrl": null,
-  "sourceCommit": "3d44a9df422cc98bc5e07277eeafb1d48e02cb83",
-  "method": "鏡像認識と字幕送りを修正した App 4.0.81 の分割ブロック版で、カメラを使わず台本に基づく4場面を再撮影。鮮度検査が見るのは、絵素材と、画像の出どころである公開成果物を固定する dsl4-artifacts.lock.json・app-release.json。",
+  "sourceCommit": "60ae4a1f55c1192035a78538fb8a319773299daf",
+  "method": "全画面カメラ表示と台詞の透明度を調整した分割ブロックWeb版で、台本に基づく4場面を再撮影。",
   "frames": [
     {
       "stage": "GatheringLayered",
@@ -229,7 +229,7 @@
   },
   "sourceFiles": {
     "app-release.json": "ac5bc83b7898131b3ee1121587aa3aacd8d48882ba2ddcfabc71d7c420d43bdf",
-    "stories/manju-kowai/dsl4-artifacts.lock.json": "a158ac5f557fcb7d086c178e40eb4a106ec1c706a5c6d409b4ce1654f9115375",
+    "stories/manju-kowai/dsl4-artifacts.lock.json": "98d3b539748b123f02bd61853c25c1527cd81c6ba114696a16f270e72877f80e",
     "stories/manju-kowai/source/assets/01-gathering.jpg": "d20f5324b4cd7ab74e8c3c11e180a0b4f9e6128823665b013a0a514c6524431b",
     "stories/manju-kowai/source/assets/02-frights.jpg": "8b99577836765f0b5f088e1c38c2717c08c6e7e00a903f4043e9d4ab8f439636",
     "stories/manju-kowai/source/assets/03-confession.jpg": "9d2f5c5fcd311d073ee5eeffb8f040da5df5f570e444d5d1be7e7dc06e778c25",
@@ -286,7 +286,7 @@
     "stories/manju-kowai/source/assets/layers/06-tea/kuma.png": "aec3619ff4fd5b301feab5e102bf30fb65dd2aff92f121c68b82b4d7c6120031",
     "stories/manju-kowai/source/assets/layers/06-tea/matsu.png": "fe8aa5ccc7b265cbcf276d7734aaed4a487d8a67f47f51e13d69c13ef2d49f9f",
     "stories/manju-kowai/source/assets/layers/06-tea/wall-shadows.png": "214726d371f4b7210218ace38c90dc07ffcc2778d6e1ef4069faffbbe5a1a580",
-    "stories/manju-kowai/source/assets/narration-panel.svg": "98f761a1b5ec8a4011230547b9a9a81325d712a5b6b7fce21c2198f56b95f6e1",
+    "stories/manju-kowai/source/assets/narration-panel.svg": "08fa559e44a63f1a7026b8ca61eee0efa59dbb98508b4df93aaf753582f17747",
     "stories/manju-kowai/source/assets/props/andon.png": "7a179d089c247867640ea8e3f2b22c2f62dab35979ac4d6c1f02b6a7465721a2",
     "stories/manju-kowai/source/assets/props/bitten-bun.png": "1086ebf09d93f886a239dd35e2e6d8bc52659fb00fdcb36c0d0fde2090c38154",
     "stories/manju-kowai/source/assets/props/empty-tray.png": "9a27b5ce8c324d0c73969d388b3479a22b261774e3396b93a5b2d5134e878000",

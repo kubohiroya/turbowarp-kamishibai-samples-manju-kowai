@@ -178,5 +178,29 @@
       "sha256": "ba961f433f7c014896a5f00c0ae467bbbb808508d9026b28822fd7090ac02b8a",
       "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai/releases/download/pages-20261207-b398dae9/pages-card-scenes-4f9aa2fc19786e06.zip"
     }
+  },
+  {
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai.git",
+    "ref": "legacy/pages-app-4.0.81-ddb3d8d5",
+    "commit": "90202a7dea5a7d0360f25de6ec9a518c1b80dfc1",
+    "edition": "editions/app-4.0.81-ddb3d8d5",
+    "archive": {
+      "name": "pages-app-4.0.81-ddb3d8d5.zip",
+      "size": 152156447,
+      "sha256": "e7f39df0d35feb179af3735fcd3af5f0c5799371eeb3b573851cc67ca93e362d",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai/releases/download/pages-20261209-12361778/pages-app-4.0.81-ddb3d8d5.zip"
+    }
+  },
+  {
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai.git",
+    "ref": "legacy/pages-card-scenes-5994ab90c8553351",
+    "commit": "d7b3266477c869b523faa9f3d3f288f7420840a6",
+    "edition": "media/card-scenes-5994ab90c8553351",
+    "archive": {
+      "name": "pages-card-scenes-5994ab90c8553351.zip",
+      "size": 756825,
+      "sha256": "89ba279ca3a683bd36b849e2ae40dd361ba00424647411bdd5f2706007090985",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai/releases/download/pages-20261209-12361778/pages-card-scenes-5994ab90c8553351.zip"
+    }
   }
 ]
