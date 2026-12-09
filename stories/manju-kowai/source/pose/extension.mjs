@@ -9,7 +9,12 @@ const guideImages = __MANJU_POSE_GUIDE_IMAGES__;
 const size = 257;
 const previewOpacity = 0.2;
 const poseTimeoutMs = poseTimeoutSeconds * 1000;
-const poseDimmer = 14;
+const poseDimmer = 50;
+const dialogueFillStyle = `
+  :has(> style[data-manju-dialogue-fill]) [data-bubble-surface] > [data-bubble-layer="body"] > path {
+    fill-opacity: 0.85;
+  }
+`;
 
 async function fetchModelAsset(asset, signal) {
   const response = await fetch(asset.url, {signal, credentials: 'omit'});
@@ -174,6 +179,8 @@ const poseClasses = {...prompts, Other: {name: 'どれにも当てはまらな�
 
 const guideStyles = `
   [data-manju-pose-guide] {
+    position: relative;
+    z-index: 1;
     --ink: #fff4e4;
     --muted: #ead7bf;
     --gold: #ffd582;
@@ -629,9 +636,9 @@ class ManjuPose {
   }
 
   createPreview(parent) {
-    const panel = element('div', '', 'position:absolute;inset:0;z-index:6;display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:center;container:manju-pose / size;overflow:hidden;pointer-events:none;');
+    const panel = element('div', '', 'position:absolute;inset:0;z-index:6;display:grid;justify-items:center;align-items:start;container:manju-pose / size;overflow:hidden;pointer-events:none;');
     panel.dataset.manjuPosePanel = 'true';
-    const camera = element('div', '', 'position:relative;width:100%;min-height:0;overflow:hidden;');
+    const camera = element('div', '', 'position:absolute;inset:0;z-index:0;overflow:hidden;');
     const video = document.createElement('video');
     video.dataset.manjuPosePreview = 'true';
     video.setAttribute('aria-hidden', 'true');
@@ -648,7 +655,7 @@ class ManjuPose {
 
     const guide = element('div');
     guide.dataset.manjuPoseGuide = 'true';
-    panel.append(element('style', guideStyles), guide, camera);
+    panel.append(element('style', guideStyles), camera, guide);
     this.preview = {panel, video, bones, guide, frame};
     this.showPreviewPanel(false);
     parent.append(panel);
@@ -716,6 +723,8 @@ class ManjuPose {
   resetPlayback() {
     this.stopMarginNavigation?.();
     this.stopMarginNavigation = null;
+    this.dialogueFill?.remove();
+    this.dialogueFill = null;
     this.stop();
   }
 
@@ -725,7 +734,7 @@ class ManjuPose {
     const id = ++this.requestId;
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: false,
-      video: {width: {ideal: 480}, height: {ideal: 480}, facingMode: 'user'},
+      video: {width: {ideal: 640}, height: {ideal: 480}, aspectRatio: {ideal: 4 / 3}, facingMode: 'user'},
     });
     if (id !== this.requestId) {
       stream.getTracks().forEach(track => track.stop());
@@ -757,6 +766,11 @@ class ManjuPose {
     this.classifier = {assets: JSON.parse(MODEL_FILES), classes: JSON.parse(CLASSES)};
     const parent = this.mount();
     if (!parent) return;
+    // Keep dialogue text and outlines opaque, even when the camera is off.
+    const dialogueFill = element('style', dialogueFillStyle);
+    dialogueFill.dataset.manjuDialogueFill = 'true';
+    this.dialogueFill = dialogueFill;
+    parent.append(dialogueFill);
     const wrapper = element('div', '', 'position:absolute;left:5%;bottom:5%;z-index:5;max-width:42%;font:600 clamp(11px,2.35vw,21px) system-ui,sans-serif;color:#fff1dd;');
     wrapper.dataset.manjuPoseOffer = 'true';
     const {control, update} = createCameraToggle();

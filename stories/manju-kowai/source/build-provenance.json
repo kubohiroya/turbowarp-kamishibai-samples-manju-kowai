@@ -34,23 +34,23 @@
   "outputs": [
     {
       "path": "manju-kowai-4.0.sb3",
-      "size": 29696049,
-      "sha256": "efc5b970890c39ff129805ba8b5b10fde5d896f6c80d74cd22dfb2b95c1b40b8"
+      "size": 29696171,
+      "sha256": "f06d148ce95892f2e53bee1d621205fb99649a0c0063682df1fd09dc5aca862f"
     },
     {
       "path": "web-4.0/index.html",
-      "size": 46105957,
-      "sha256": "1addc09ce09e9f1ebe98ac1c7d32e3ca6101b5c5a63650a818450ab881244ba8"
+      "size": 46106697,
+      "sha256": "04647d022acbdface30fda986fdb589f6fa164362365663cc58e442cb13f51f2"
     },
     {
       "path": "manju-kowai-blocks-4.0.sb3",
-      "size": 29923372,
-      "sha256": "c8a0629379f324a75ca9a377ca0075fc8990f0a7b626f3ee4a5a2a04bd26ddd2"
+      "size": 29923613,
+      "sha256": "274ba1f798fb2de0f204e5c45f71230b6181ed40ac981c3a5e373690f4fb4b1c"
     },
     {
       "path": "web-blocks-4.0/index.html",
-      "size": 47090031,
-      "sha256": "19b31a2f282c5f44b16821632287c6ae30082271a23e6c64e94cc206c5b03ccc"
+      "size": 47090791,
+      "sha256": "29e2a4a7cc5aa4b552b761081a175067d1b17a737759bce2e07db01e3a9e3b64"
     }
   ],
   "layeredArtwork": {
@@ -72,7 +72,7 @@
   },
   "poseParticipation": {
     "extensionId": "manjupose",
-    "sha256": "032ce47e2d105d925b655bbfd49f4980d15c8b7deefa9cec0b0fab4f27a88c92",
+    "sha256": "8e9c855f66cc5200ee8560efe274b31a9ecf40a4bab0c1d15b7c9eff5130aabe",
     "estimator": "PoseNet MobileNetV1 0.75 stride 16",
     "modelSource": "GitHub Pages",
     "enabledByDefault": false,
