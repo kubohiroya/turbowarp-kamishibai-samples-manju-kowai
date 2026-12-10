@@ -13,12 +13,12 @@ macros:
     params: {}
     actions:
       - stage: FrightsLayered
+      - WallShadows.setLayer: back
       - WallShadows.show:
           skin: WallShadowsFrights
           x: 0
           y: 0
           scale: 100
-      - WallShadows.setLayer: front
       - include:
           macro: swayWallShadow
           args:
@@ -130,12 +130,12 @@ scenes:
               condition: { compare: { left: { variable: captionLayout }, operator: ==, right: { ref: layout.mode } } }
               then:
                 - stage: { ref: layout.backdrop }
+                - WallShadows.setLayer: back
                 - WallShadows.show:
                     skin: WallShadowsFrights
                     x: { ref: layout.WallShadows_x }
                     y: { ref: layout.WallShadows_y }
                     scale: { ref: layout.WallShadows_scale }
-                - WallShadows.setLayer: front
                 - include:
                     macro: swayWallShadow
                     args:

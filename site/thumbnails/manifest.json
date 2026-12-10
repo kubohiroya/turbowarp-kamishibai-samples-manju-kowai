@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
   "capturedAt": "2026-12-10",
-  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.85-4538b4ee/stories/manju-kowai/web-blocks-4.0/",
-  "captureProjectUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.85-4538b4ee/stories/manju-kowai/manju-kowai-blocks-4.0.sb3",
-  "sourceCommit": "251168c94cfae85afa1b17505d41bc81a17c5606",
-  "method": "App 4.0.85の生成済みWeb版をChromiumで開き、記録した構図を適用した4場面の舞台を撮影。",
+  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.85-d82daeed/stories/manju-kowai/web-blocks-4.0/",
+  "captureProjectUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/editions/app-4.0.85-d82daeed/stories/manju-kowai/manju-kowai-blocks-4.0.sb3",
+  "sourceCommit": "30900bb797bb84551c21f902015adcccef4e0987",
+  "method": "App 4.0.85の生成済みWeb版をChromiumで開き、壁影を背景の直上に配置した4場面の舞台を撮影。",
   "frames": [
     {
       "stage": "GatheringLayered",
@@ -229,7 +229,7 @@
   },
   "sourceFiles": {
     "app-release.json": "278d4798244a7cbcc8ba086cd8cc6b93462a1936a4d5e16632d72e9cd5db7104",
-    "stories/manju-kowai/dsl4-artifacts.lock.json": "8e5b623c98e00cee3f2ef54951e64c33f8478726b577bfcc10f07f06f51d4392",
+    "stories/manju-kowai/dsl4-artifacts.lock.json": "2a7ce15a51cb8735fca24798d677d8392b9fed4c7a910ffd7eccb77ae92b9ac4",
     "stories/manju-kowai/source/assets/01-gathering.jpg": "d20f5324b4cd7ab74e8c3c11e180a0b4f9e6128823665b013a0a514c6524431b",
     "stories/manju-kowai/source/assets/02-frights.jpg": "8b99577836765f0b5f088e1c38c2717c08c6e7e00a903f4043e9d4ab8f439636",
     "stories/manju-kowai/source/assets/03-confession.jpg": "9d2f5c5fcd311d073ee5eeffb8f040da5df5f570e444d5d1be7e7dc06e778c25",
@@ -351,22 +351,22 @@
     "stories/manju-kowai/source/assets/subtitles/whiteout.png": "d23d28b13a88b7c3dab8164f7009f785db8919d65ab4d914a1e6ce95d7cb949f"
   },
   "files": {
-    "card-scenes.gif": "9af0e17e4b6c5853ae95fee25cb9ef82a9389c4186f9c2348069d840b4216719",
+    "card-scenes.gif": "1275c22d559d8b8a8043136cc581b4cbe957362efe32bb5e487e9f8faf307486",
     "card-scenes/01.webp": "ea656b2460a927c49980d409d904904c3789a0682cdd2d715ae64aebd0563e0d",
-    "card-scenes/02.webp": "c4bf027c47d25d4d47d9d57cd498d73d21aa6839f9d8ce1ae37f00542f4eb7f6",
-    "card-scenes/03.webp": "62391ca2d8d3f2dedb2a7e440a546bcc56c14b6cfc63f5b3785a39effd1ddb48",
-    "card-scenes/04.webp": "675dfe0e63b17eb94e55f98a59f9fc9b44a4c20efb9bd4ee40960a4105588bdc"
+    "card-scenes/02.webp": "c9f8c27477ce06879566028c588a31fb1ba91e81baa4ee2f4127ea7f6825eba4",
+    "card-scenes/03.webp": "6dcba06023370fe0869d6dad0227985304fc1f981923d543e6250633122caa4c",
+    "card-scenes/04.webp": "245ace23d63b96bd883583d157d4f62be8e6d6ee37b8ffef653d1c901ceb3c4d"
   },
   "captureArtifacts": {
     "playback": {
       "path": "manju-kowai-blocks-4.0.sb3",
-      "size": 33781304,
-      "sha256": "a218cdeffd8126fe6d3f68f65788f603f5da8395e4b482ed44546daad94c5984"
+      "size": 33781389,
+      "sha256": "59745e73562faead68882eb2e8a20cea799b916eecb0a84c9ea0b05acff68fe0"
     },
     "web": {
       "path": "web-blocks-4.0/index.html",
-      "size": 52038812,
-      "sha256": "f4fc2df69e8db7a69c027d939d7742c7f060b264c4e4e3f51d59d75f6a3858f2"
+      "size": 52038902,
+      "sha256": "94cfc7be77a73fcc52e60fee36792124542f69b0c0d2f3a53091fc9177716ee6"
     }
   }
 }

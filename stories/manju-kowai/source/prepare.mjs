@@ -410,11 +410,14 @@ function artworkPose(layer, mode) {
 }
 
 function showLayer(actor, {skin, x, y, scale, shadowX, shadowY}) {
-  const actions = [show(actor, skin, x, y, scale), bringToFront(actor)];
   if (actor === wallShadowActor) {
-    actions.push(call('swayWallShadow', {x: shadowX, y: shadowY}));
+    return [
+      {[`${actor}.setLayer`]: 'back'},
+      show(actor, skin, x, y, scale),
+      call('swayWallShadow', {x: shadowX, y: shadowY}),
+    ];
   }
-  return actions;
+  return [show(actor, skin, x, y, scale), bringToFront(actor)];
 }
 
 function placement(layer, mode) {
