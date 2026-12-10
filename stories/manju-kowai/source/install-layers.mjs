@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
@@ -31,6 +31,18 @@ function setCostume(archive, target, name, file, dataFormat, dimensions) {
   const index = target.costumes.findIndex(existing => existing.name === name);
   if (index === -1) target.costumes.push(costume);
   else target.costumes[index] = costume;
+}
+
+export function prepareManjuBgmSource(archive, project) {
+  const filename = path.join(root, musicCredit.loop.file);
+  if (existsSync(filename)) return;
+  const sound = project.targets.flatMap(({sounds}) => sounds).find(({name}) => name === musicCredit.title);
+  const bytes = sound && archive[sound.md5ext];
+  if (!bytes) throw new Error('Run prepare-music.mjs or supply a work SB3 carrying the soundtrack.');
+  const hash = createHash('md5').update(bytes).digest('hex');
+  if (sound.md5ext !== hash + '.mp3') throw new Error('The embedded theme bytes do not match its sound asset.');
+  mkdirSync(path.dirname(filename), {recursive: true});
+  writeFileSync(filename, bytes, {flag: 'wx'});
 }
 
 export function installLayers(archive, project) {

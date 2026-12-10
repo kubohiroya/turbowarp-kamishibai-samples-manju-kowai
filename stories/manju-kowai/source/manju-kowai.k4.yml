@@ -611,7 +611,7 @@ assets:
     bitmapResolution: 2
   ManjuTheme:
     kind: sound
-    name: One Croquette Riddim
+    file: assets/music/theme.mp3
 actors:
   Caption: CaptionBlank
   Voice: VoiceBlank

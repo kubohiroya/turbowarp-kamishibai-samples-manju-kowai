@@ -1,4 +1,4 @@
-import {installLayers} from './install-layers.mjs';
+import {installLayers, prepareManjuBgmSource} from './install-layers.mjs';
 import {refreshPoseOfferInputs} from './pose/install.mjs';
 import assert from 'node:assert/strict';
 import {readFile, writeFile} from 'node:fs/promises';
@@ -51,6 +51,7 @@ if (releaseBasePath) {
   installLayers(archive, project);
 }
 refreshPoseOfferInputs(project);
+prepareManjuBgmSource(archive, project);
 const baseSb3Bytes = serializeSb3(archive, project);
 const runtime = project.extensionURLs?.kubohiroyakamishibai4;
 const prefix = 'data:text/javascript;base64,';

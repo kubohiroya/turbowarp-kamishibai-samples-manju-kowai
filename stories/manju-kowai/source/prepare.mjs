@@ -774,7 +774,7 @@ const story = {
     returnToTitle: true,
   },
   controls:{keymaps:{production:{Space:'navigation.nextAction',ArrowRight:'navigation.nextAction'}}},
-  assets: {...assets, ManjuTheme: {kind: 'sound', name: musicCredit.title}}, actors, cover:{backdrop:'Cover'},
+  assets: {...assets, ManjuTheme: {kind: 'sound', file: musicCredit.loop.file}}, actors, cover:{backdrop:'Cover'},
   variables: {
     captionMode: 'Bottom',
     captionLayout: 'Bottom',
