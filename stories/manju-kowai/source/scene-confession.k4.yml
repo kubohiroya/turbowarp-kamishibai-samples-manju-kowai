@@ -698,13 +698,15 @@ scenes:
                                         seconds: { ref: cue.seconds }
                                 else:
                                   - wait: { ref: cue.seconds }
-    - include:
-        macro: showTransitionOverlay
-        args:
-          skin: FadeBlack
-          initialTransparency: 100
-    - TransitionOverlay.setTransparency:
-        from: 100
-        to: 0
+    - transition:
+        effect: fadeOut
+        layer: overlay
         seconds: 1.4
+        holdSeconds: 0.8
+    - WallShadows.hide: {}
+    - Andon.hide: {}
+    - Hachi.hide: {}
+    - Kuma.hide: {}
+    - Kichi.hide: {}
+    - Matsu.hide: {}
     - stage: Blackout

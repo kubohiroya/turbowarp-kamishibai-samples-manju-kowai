@@ -6,8 +6,8 @@
 
 - Web版では「紙芝居を始める」を押し、「字幕の表示」で希望の形式を選びます。形式をクリック、タップ、または数字キーの1〜5で選ぶと上演が始まります。
 - SB3版はTurboWarpで開き、緑の旗を押してから「紙芝居を始める」を押します。拡張機能の確認が出た場合は、プロジェクトに同梱されたTurboWarp紙芝居の実行を許可します。
-- 一度見終えた場面では、スペースキーまたは右矢印キーで待ち時間を切り上げられます。初めて見る場面は、App 4.0.81 の視聴済み判定に従って通常の速度で進みます。
-- 字幕の形式はその回の上演を通して使われます。終演後に「もう一度」を押すと、別の形式を選べます。カメラなしで上演できます。
+- 一度見終えた場面では、スペースキーまたは右矢印キーで待ち時間を切り上げられます。初めて見る場面は、App 4.0.85 の視聴済み判定に従って通常の速度で進みます。
+- 字幕の形式はその回の上演を通して使われます。終演カードのあとにタイトルへ戻り、次の上演で別の形式を選べます。カメラなしで上演できます。
 - ▼が表示されたら、舞台をクリック・タップするか Enter を押すと、台詞や地の文を先へ送れます。横書きでは、▼は本文の最終行に続けて表示されます。吹き出しの文字送り中は、同じ操作で全文が表示されます。操作しない場合は、設定された時間で自動的に進みます。
 
 | 字幕の設定 | 見え方 |
@@ -74,7 +74,7 @@ Web版をiPadなどのタッチ端末で上演するときは、舞台の左端�
 
 ## 編集用素材
 
-[manju-kowai.k4.yml](manju-kowai.k4.yml) は親台本です。設定画面、扉絵、本編6場面のYAML（`scene-*.k4.yml`）と [共通演出](common-effects.k4.yml) を `include` します。字幕、吹き出し、壁の影などは、場面中の引数付き `include` で共通演出を呼び出します。SB3にも各文書を収録しています。各場面では、字幕形式に応じた人物・小物の配置を一覧で定義し、通常の台詞は表示手順を共有します。ポーズ、仕掛け、暗転やクロスフェードは該当する場面の台本に記載しています。絵と字幕スプライトの素材は [assets](assets/) に入っています。台詞、字幕の秒数、各場面の絵を編集できます。再生用SB3は公開済みのTurboWarp紙芝居 App 4.0.81をベースにし、字幕、設定ボタン、人物、小物のスプライト、台本、絵を同梱しています。[App 4.0.81の公開情報](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.81)
+[manju-kowai.k4.yml](manju-kowai.k4.yml) は親台本です。設定画面、扉絵、本編6場面のYAML（`scene-*.k4.yml`）と [共通演出](common-effects.k4.yml) を `include` します。字幕、吹き出し、壁の影などは、場面中の引数付き `include` で共通演出を呼び出します。SB3にも各文書を収録しています。各場面では、字幕形式に応じた人物・小物の配置を一覧で定義し、通常の台詞は表示手順を共有します。ポーズ、仕掛け、暗転やクロスフェードは該当する場面の台本に記載しています。絵と字幕スプライトの素材は [assets](assets/) に入っています。台詞、字幕の秒数、各場面の絵を編集できます。再生用SB3は公開済みのTurboWarp紙芝居 App 4.0.85をベースにし、字幕、設定ボタン、人物、小物のスプライト、台本、絵を同梱しています。[App 4.0.85の公開情報](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.85)
 
 全形式に台詞の変更を反映する場合は、[story-text.json](story-text.json) を編集し、[prepare.mjs](prepare.mjs) で台本と字幕画像を再生成します。再生成には Node.js 24 以降、`yaml`、`fflate`、`@kubohiroya/turbowarp-bubble@0.22.4`、`@kubohiroya/turbowarp-svg-text@0.17.0`、ImageMagick が必要です。日本語フォントのファイルを指定する場合は `KAMISHIBAI_JAPANESE_FONT` を設定します。
 
@@ -84,21 +84,20 @@ Web版をiPadなどのタッチ端末で上演するときは、舞台の左端�
 
 吹き出しの位置は、`story-text.json` の各場面にある `voices` で調整できます。`anchor` は絵の左上を基準とした480×360の座標です。`placement` は上が0度、右が90度です。人物の位置を変えたときは、吹き出し本体と尻尾が顔から離れるよう `anchor`、`distance`、`tailLength`、必要に応じて `offset` を調整します。
 
-シーン別YAMLを編集したら、付属のマクロ対応SB3を素材フォルダーの一つ上に置き、展開先で App 4.0.81 のビルダーを使って再生成します。App 4.0.81の標準CLIはソース埋め込み時にランタイムを置き換えるため、この作品の再生成スクリプトでマクロ対応ランタイムを引き継ぎます。台詞と字幕画像を `story-text.json` から作り直すときだけ、先に `node prepare.mjs` を実行してください。画像ファイルを差し替えた場合は `install-layers.mjs` で新しい画像を素材入りSB3に反映します。背景は960×720のJPEG、人物と小物は透過PNGで用意してください。ここでは `/path/to/app` をApp 4.0.81のCLIがあるパッケージルートに置き換えます。
+シーン別YAMLを編集したら、公開Appのソースをチェックアウトし、同じ版の公開ベースSB3と素材入り作品SB3を用意します。作品の再生成スクリプトは、公開ベースに人物・背景・音声を取り込み、同じAppソースからマクロ対応ランタイムを生成します。台詞と字幕画像を `story-text.json` から作り直すときだけ、先に `node prepare.mjs` を実行してください。画像ファイルを差し替えた場合は `install-layers.mjs` で新しい画像を素材入りSB3に反映します。背景は960×720のJPEG、人物と小物は透過PNGで用意してください。ここでは `/path/to/app` をApp 4.0.85のCLIがあるパッケージルートに置き換えます。
 
 ```sh
-node install-layers.mjs ../manju-kowai-4.0.sb3 ../manju-kowai-layer-base.sb3
-node build-macro-sb3.mjs /path/to/app ../manju-kowai-layer-base.sb3 ../manju-kowai-edited.sb3
+node build-macro-sb3.mjs /path/to/app ../manju-kowai-4.0.sb3 ../manju-kowai-edited.sb3 /path/to/kamishibai-4.0.85.sb3
 ```
 
-ブロック台本版を作るには、上で生成したSB3を土台に、シーン別YAMLを編集可能なブロックへ変換します。親台本の include ブロックが場面別の文書を参照します。変換時は付属のブロック台本版からマクロ対応の編集ランタイムを引き継ぎます。
+ブロック台本版を作るには、上で生成したSB3を土台に、シーン別YAMLを編集可能なブロックへ変換します。親台本の include ブロックが場面別の文書を参照します。変換時は同じ公開Appのソースから、マクロ対応の編集ランタイムを生成します。
 
 ```sh
 node /path/to/app/bin/turbowarp-kamishibai.mjs author-block-dsl --action-macros \
   --input manju-kowai.k4.yml --base ../manju-kowai-edited.sb3 \
   --output ../manju-kowai-blocks-authoring.sb3 --max-source-bytes 262144
 node migrate-macro-blocks.mjs /path/to/app ../manju-kowai-blocks-authoring.sb3 \
-  ../manju-kowai-edited-blocks.sb3 ../manju-kowai-blocks-4.0.sb3
+  ../manju-kowai-edited-blocks.sb3
 ```
 
 生成元の公開タグ、コミット、配布SB3・CLI・再生ランタイムのハッシュ、認識モデルのURLとハッシュ、成果物のハッシュは [build-provenance.json](build-provenance.json) に記録しています。
@@ -107,4 +106,4 @@ node migrate-macro-blocks.mjs /path/to/app ../manju-kowai-blocks-authoring.sb3 \
 
 ### BGMを含めて再生成する
 
-[Pixabayの曲ページ](https://pixabay.com/music/reggae-one-croquette-riddim-127848/) から irieweb537 の「One Croquette Riddim」をダウンロードし、FFmpeg が使える環境で `node prepare-music.mjs /path/to/original.mp3` を実行します。入力のSHA-256を照合し、曲の前後の無音を短くした上演用MP3を `assets/music/` に生成します。BGMは開始ボタンを押してから終演までループ再生します。編集素材ZIPには音源を収録していません。音楽の利用条件は `LICENSES.md` にあります。
+[Pixabayの曲ページ](https://pixabay.com/music/reggae-one-croquette-riddim-127848/) から irieweb537 の「One Croquette Riddim」をダウンロードし、FFmpeg が使える環境で `node prepare-music.mjs /path/to/original.mp3` を実行します。入力のSHA-256を照合し、曲の前後の無音を短くした上演用MP3を `assets/music/` に生成します。BGMはAppの音量設定に従い、開始ボタンを押してから終演までループ再生します。著作者と出典はタイトルの素材クレジットと終演カードに表示します。編集素材ZIPには音源を収録していません。音楽の利用条件は `LICENSES.md` にあります。

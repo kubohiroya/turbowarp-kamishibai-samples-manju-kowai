@@ -2,7 +2,10 @@
 scenes:
   settings:
     - stage: SubtitleSettings
-    - broadcastMessageAndWait: manjuMusicStart
+    - bgm:
+        sound: ManjuTheme
+        loop: true
+        volume: 26
     - ModeBottom.show:
         skin: ModeBottomSkin
         x: 123

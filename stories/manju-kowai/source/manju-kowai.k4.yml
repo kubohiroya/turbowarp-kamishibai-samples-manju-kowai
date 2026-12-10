@@ -2,6 +2,19 @@
 kamishibai: "4.0"
 titleScreen:
   title: まんじゅうこわい
+  credits:
+    - title: One Croquette Riddim
+      author: irieweb537
+      source: https://pixabay.com/music/reggae-one-croquette-riddim-127848/
+      license: Pixabay Content License
+      licenseUrl: https://pixabay.com/service/license-summary/
+ending:
+  card:
+    title: おしまい
+    seconds: 3.2
+    backgroundColor: "#262321"
+    textColor: "#fff2dd"
+  returnToTitle: true
 controls:
   keymaps:
     production:
@@ -596,6 +609,9 @@ assets:
     target: Caption
     file: assets/subtitles/line-6-5.png
     bitmapResolution: 2
+  ManjuTheme:
+    kind: sound
+    name: One Croquette Riddim
 actors:
   Caption: CaptionBlank
   Voice: VoiceBlank

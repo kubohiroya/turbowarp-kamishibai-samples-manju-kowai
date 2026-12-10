@@ -6,7 +6,6 @@ import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {imaginationBackdrop, imaginationFrames} from './imagination-assets.mjs';
 import {installPoseSupport} from './pose/install.mjs';
 import {wallShadowLayer} from './wall-shadows.mjs';
-import {installLoopedMusic} from './install-looped-music.mjs';
 import musicCredit from './music-credit.json' with {type: 'json'};
 
 const root = import.meta.dirname;
@@ -36,16 +35,28 @@ function setCostume(archive, target, name, file, dataFormat, dimensions) {
 
 export function installLayers(archive, project) {
   installPoseSupport(project);
-  if (!project.targets.some(target => target.name === 'ManjuMusic')) {
-    installLoopedMusic(archive, project, [{
-      actor: 'ManjuMusic', title: musicCredit.title, file: path.join(root, musicCredit.loop.file),
-      duration: musicCredit.loop.seconds, volume: 26, start: 'manjuMusicStart',
-      stops: [{event: 'manjuMusicFinish', seconds: 0.8, stopAll: true}],
-    }]);
-  }
   const scenes = JSON.parse(readFileSync(path.join(root, 'story-text.json'), 'utf8'));
   const layout = JSON.parse(readFileSync(path.join(root, 'layer-layout.json'), 'utf8'));
   const stage = project.targets.find(target => target.isStage);
+
+  if (!stage.sounds.some(({name}) => name === musicCredit.title)) {
+    const previous = project.targets.find(target => target.name === 'ManjuMusic');
+    const sound = previous?.sounds.find(({name}) => name === musicCredit.title);
+    if (sound && archive[sound.md5ext]) {
+      stage.sounds.push(sound);
+    } else {
+      const bytes = readFileSync(path.join(root, musicCredit.loop.file));
+      const assetId = createHash('md5').update(bytes).digest('hex');
+      const md5ext = assetId + '.mp3';
+      const rate = 44100;
+      archive[md5ext] = bytes;
+      stage.sounds.push({
+        name: musicCredit.title, assetId, md5ext, dataFormat: 'mp3', format: '', rate,
+        sampleCount: Math.round(musicCredit.loop.seconds * rate),
+      });
+    }
+  }
+  project.targets = project.targets.filter(({name}) => name !== 'ManjuMusic');
   const actors = new Map(project.targets.filter(target => !target.isStage).map(target => [target.name, target]));
   const overlays = [{actor: 'TransitionOverlay', name: 'FadeBlack', file: 'assets/subtitles/blackout.png'},
     imaginationBackdrop, ...imaginationFrames,

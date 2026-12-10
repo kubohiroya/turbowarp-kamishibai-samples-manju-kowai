@@ -77,16 +77,13 @@ macros:
       - BunTray.setLayer: front
 scenes:
   prank:
-    - stage: Blackout
-    - wait: 0.8
-    - include:
-        macro: showTransitionOverlay
-        args:
-          skin: FadeWhite
-          initialTransparency: 100
-    - TransitionOverlay.setTransparency:
-        from: 100
-        to: 0
+    - transition:
+        effect: reset
+        layer: overlay
+        seconds: 0
+    - transition:
+        effect: fadeToWhite
+        layer: overlay
         seconds: 0.6
     - forEach:
         as: layout
@@ -248,12 +245,10 @@ scenes:
                     y: { ref: layout.BunTray_y }
                     scale: { ref: layout.BunTray_scale }
                 - BunTray.setLayer: front
-    - TransitionOverlay.setLayer: front
-    - TransitionOverlay.setTransparency:
-        from: 0
-        to: 100
+    - transition:
+        effect: fadeFromWhite
+        layer: overlay
         seconds: 1.4
-    - TransitionOverlay.hide: {}
     - wait: 1.2
     - forEach:
         as: cue
