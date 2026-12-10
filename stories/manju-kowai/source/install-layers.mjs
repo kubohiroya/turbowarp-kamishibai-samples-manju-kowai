@@ -1,12 +1,11 @@
 import {createHash} from 'node:crypto';
-import {readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {imaginationBackdrop, imaginationFrames} from './imagination-assets.mjs';
 import {installPoseSupport} from './pose/install.mjs';
 import {wallShadowLayer} from './wall-shadows.mjs';
-import {installLoopedMusic} from './install-looped-music.mjs';
 import musicCredit from './music-credit.json' with {type: 'json'};
 
 const root = import.meta.dirname;
@@ -34,18 +33,42 @@ function setCostume(archive, target, name, file, dataFormat, dimensions) {
   else target.costumes[index] = costume;
 }
 
+export function prepareManjuBgmSource(archive, project) {
+  const filename = path.join(root, musicCredit.loop.file);
+  if (existsSync(filename)) return;
+  const sound = project.targets.flatMap(({sounds}) => sounds).find(({name}) => name === musicCredit.title);
+  const bytes = sound && archive[sound.md5ext];
+  if (!bytes) throw new Error('Run prepare-music.mjs or supply a work SB3 carrying the soundtrack.');
+  const hash = createHash('md5').update(bytes).digest('hex');
+  if (sound.md5ext !== hash + '.mp3') throw new Error('The embedded theme bytes do not match its sound asset.');
+  mkdirSync(path.dirname(filename), {recursive: true});
+  writeFileSync(filename, bytes, {flag: 'wx'});
+}
+
 export function installLayers(archive, project) {
   installPoseSupport(project);
-  if (!project.targets.some(target => target.name === 'ManjuMusic')) {
-    installLoopedMusic(archive, project, [{
-      actor: 'ManjuMusic', title: musicCredit.title, file: path.join(root, musicCredit.loop.file),
-      duration: musicCredit.loop.seconds, volume: 26, start: 'manjuMusicStart',
-      stops: [{event: 'manjuMusicFinish', seconds: 0.8, stopAll: true}],
-    }]);
-  }
   const scenes = JSON.parse(readFileSync(path.join(root, 'story-text.json'), 'utf8'));
   const layout = JSON.parse(readFileSync(path.join(root, 'layer-layout.json'), 'utf8'));
   const stage = project.targets.find(target => target.isStage);
+
+  if (!stage.sounds.some(({name}) => name === musicCredit.title)) {
+    const previous = project.targets.find(target => target.name === 'ManjuMusic');
+    const sound = previous?.sounds.find(({name}) => name === musicCredit.title);
+    if (sound && archive[sound.md5ext]) {
+      stage.sounds.push(sound);
+    } else {
+      const bytes = readFileSync(path.join(root, musicCredit.loop.file));
+      const assetId = createHash('md5').update(bytes).digest('hex');
+      const md5ext = assetId + '.mp3';
+      const rate = 44100;
+      archive[md5ext] = bytes;
+      stage.sounds.push({
+        name: musicCredit.title, assetId, md5ext, dataFormat: 'mp3', format: '', rate,
+        sampleCount: Math.round(musicCredit.loop.seconds * rate),
+      });
+    }
+  }
+  project.targets = project.targets.filter(({name}) => name !== 'ManjuMusic');
   const actors = new Map(project.targets.filter(target => !target.isStage).map(target => [target.name, target]));
   const overlays = [{actor: 'TransitionOverlay', name: 'FadeBlack', file: 'assets/subtitles/blackout.png'},
     imaginationBackdrop, ...imaginationFrames,

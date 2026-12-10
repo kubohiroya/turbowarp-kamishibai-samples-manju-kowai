@@ -125,6 +125,8 @@ const overlayActor = 'TransitionOverlay';
 const transparency = value => ({[`${overlayActor}.setTransparency`]: value});
 const showOverlay = (skin, initialTransparency) => [call('showTransitionOverlay', {skin, initialTransparency})];
 const fadeOverlay = (from, to, seconds) => transparency({from, to, seconds});
+const stageFade = (effect, seconds, holdSeconds) =>
+  ({transition: {effect, layer: 'overlay', seconds, ...(holdSeconds === undefined ? {} : {holdSeconds})}});
 
 const nativeSize = [480, 360];
 const bottomBandHeight = nativeSize[1] - captionArtwork.Bottom.height / 2;
@@ -346,7 +348,7 @@ const assets = {
   DialogueNextB: {kind: 'image', file: 'assets/dialogue/next-b.svg'},
 };
 const actors = {Caption:'CaptionBlank', Voice:'VoiceBlank', [overlayActor]:'FadeBlack'};
-const sections = {settings: [stage('SubtitleSettings'), {broadcastMessageAndWait: 'manjuMusicStart'}]};
+const sections = {settings: [stage('SubtitleSettings'), {bgm: {sound: 'ManjuTheme', loop: true, volume: 26}}]};
 
 for (const {actor, name} of [imaginationBackdrop, ...imaginationFrames]) {
   assets[name] = {kind: 'costume', target: actor, name, bitmapResolution: 2};
@@ -654,12 +656,9 @@ for (const [index, scene] of scenes.entries()) {
     ]),
   ];
   if (scene.openingBlackout) {
-    const {holdSeconds, fadeToWhiteSeconds, fadeInSeconds} = scene.openingBlackout;
-    sceneActions.unshift(
-      stage('Blackout'), wait(holdSeconds),
-      ...showOverlay('FadeWhite', 100), fadeOverlay(100, 0, fadeToWhiteSeconds),
-    );
-    sceneActions.push(bringToFront(overlayActor), fadeOverlay(0, 100, fadeInSeconds), hide(overlayActor));
+    const {fadeToWhiteSeconds, fadeInSeconds} = scene.openingBlackout;
+    sceneActions.unshift(stageFade('reset', 0), stageFade('fadeToWhite', fadeToWhiteSeconds));
+    sceneActions.push(stageFade('fadeFromWhite', fadeInSeconds));
   }
   if (scene.entryCrossfadeSeconds !== undefined) {
     sceneActions.unshift(...showClosingPicture(scenes[index - 1], outgoingPictures));
@@ -746,31 +745,36 @@ for (const [index, scene] of scenes.entries()) {
 
   const nextScene = scenes[index + 1];
   if (nextScene?.openingBlackout) {
-    sceneActions.push(...showOverlay('FadeBlack', 100),
-      fadeOverlay(100, 0, nextScene.openingBlackout.fadeOutSeconds), stage('Blackout'));
+    const {fadeOutSeconds, holdSeconds} = nextScene.openingBlackout;
+    sceneActions.push(
+      stageFade('fadeOut', fadeOutSeconds, holdSeconds),
+      ...visibleLayers().map(({actor}) => hide(actor)),
+      stage('Blackout'),
+    );
   }
   if (nextScene?.entryCrossfadeSeconds !== undefined) {
     outgoingPictures = prepareClosingPicture(scene, backgroundFile, visibleLayers());
   }
   if (!nextScene) {
-    sceneActions.push(
-      {broadcastMessageAndWait: 'manjuPoseFinish'},
-      ...visibleLayers().map(({actor}) => hide(actor)),
-      stage('Intertitle'),
-      show('Caption', 'CaptionBlank', 0, 0),
-      setText(`音楽\n${musicCredit.title}\nby ${musicCredit.creator} via Pixabay`, 'credits'),
-      wait(3.2),
-      {broadcastMessageAndWait: 'manjuMusicFinish'},
-      hide('Caption'),
-    );
+    sceneActions.push({broadcastMessageAndWait: 'manjuPoseFinish'}, {stopBgm: 0.8});
   }
   sections[scene.id] = sceneActions;
 }
 const story = {
   kamishibai:'4.0',
-  titleScreen:{title:'まんじゅうこわい'},
+  titleScreen: {
+    title: 'まんじゅうこわい',
+    credits: [{
+      title: musicCredit.title, author: musicCredit.creator,
+      source: musicCredit.sourceUrl, license: musicCredit.licenseName, licenseUrl: musicCredit.licenseUrl,
+    }],
+  },
+  ending: {
+    card: {title: 'おしまい', seconds: 3.2, backgroundColor: '#262321', textColor: '#fff2dd'},
+    returnToTitle: true,
+  },
   controls:{keymaps:{production:{Space:'navigation.nextAction',ArrowRight:'navigation.nextAction'}}},
-  assets, actors, cover:{backdrop:'Cover'},
+  assets: {...assets, ManjuTheme: {kind: 'sound', file: musicCredit.loop.file}}, actors, cover:{backdrop:'Cover'},
   variables: {
     captionMode: 'Bottom',
     captionLayout: 'Bottom',

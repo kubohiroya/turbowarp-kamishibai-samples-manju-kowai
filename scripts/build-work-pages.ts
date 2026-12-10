@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
+import {copyFile, cp, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
 import {readPreviousEditions} from './previous-pages.ts';
@@ -57,6 +57,7 @@ const storyHtml = (await readFile(path.join(site, 'story.html'), 'utf8'))
   .replaceAll('{{encodedWorkUrl}}', encodedWorkUrl)
   .replaceAll('{{appVersion}}', publish.appVersion);
 await rm(pages, {recursive: true, force: true});
+await cp(path.join(site, 'thumbnail-history'), path.join(pages, 'media'), {recursive: true});
 await Promise.all([thumbnails.publish(pages), publishPoseModels(pages), buildManjuKowai(story)]);
 
 await Promise.all([

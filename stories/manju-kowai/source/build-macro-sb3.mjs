@@ -1,12 +1,12 @@
-import {installReturnToTitle} from './install-return-to-title.mjs';
+import {installLayers, prepareManjuBgmSource} from './install-layers.mjs';
 import {refreshPoseOfferInputs} from './pose/install.mjs';
 import assert from 'node:assert/strict';
 import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-const [appPath, basePath, outputPath] = process.argv.slice(2);
-assert(appPath && basePath && outputPath, 'Usage: node build-macro-sb3.mjs APP_PATH BASE.sb3 OUTPUT.sb3');
+const [appPath, basePath, outputPath, releaseBasePath] = process.argv.slice(2);
+assert(appPath && basePath && outputPath, 'Usage: node build-macro-sb3.mjs APP_PATH WORK_ASSETS.sb3 OUTPUT.sb3 [APP_RELEASE.sb3]');
 assert.notEqual(path.resolve(basePath), path.resolve(outputPath), 'Use a separate output SB3.');
 
 const app = pathToFileURL(path.resolve(appPath) + path.sep);
@@ -22,13 +22,45 @@ const [{buildDsl4RuntimeComponent, createDsl4ProductionSourceFrontend},
   fromApp('dist/dsl4/runtime-artifact-loader.js'),
 ]);
 
-const {archive, project} = readSb3(installReturnToTitle(await readFile(basePath)));
+const work = readSb3(await readFile(basePath));
+const base = releaseBasePath ? readSb3(await readFile(releaseBasePath)) : work;
+const {archive, project} = base;
+if (releaseBasePath) {
+  const sourceStage = work.project.targets.find(target => target.isStage);
+  const stage = project.targets.find(target => target.isStage);
+  assert(stage && sourceStage, 'Both projects must have a Stage.');
+  const controls = entries => Object.fromEntries(
+    Object.entries(entries).filter(([key]) => key.startsWith('manju') && !key.includes('Music')),
+  );
+  Object.assign(stage.blocks, controls(sourceStage.blocks));
+  Object.assign(stage.broadcasts, controls(sourceStage.broadcasts));
+  Object.assign(stage.variables, sourceStage.variables);
+  stage.costumes.push(...sourceStage.costumes.filter(
+    ({name}) => !stage.costumes.some(stock => stock.name === name),
+  ));
+  project.targets.push(...work.project.targets.filter(target => !target.isStage));
+  for (const target of project.targets) {
+    for (const {md5ext} of [...target.costumes, ...target.sounds]) {
+      if (!archive[md5ext]) {
+        assert(work.archive[md5ext], 'Missing work asset ' + md5ext);
+        archive[md5ext] = work.archive[md5ext];
+      }
+    }
+  }
+  project.extensionURLs.manjupose = work.project.extensionURLs.manjupose;
+  installLayers(archive, project);
+}
 refreshPoseOfferInputs(project);
+prepareManjuBgmSource(archive, project);
 const baseSb3Bytes = serializeSb3(archive, project);
 const runtime = project.extensionURLs?.kubohiroyakamishibai4;
 const prefix = 'data:text/javascript;base64,';
-assert(runtime?.startsWith(prefix), 'Use the work SB3 with an embedded App runtime.');
-const runtimeExtensionSource = Buffer.from(runtime.slice(prefix.length), 'base64').toString('utf8');
+assert(runtime?.startsWith(prefix), 'Use an SB3 with the App runtime embedded.');
+const runtimeExtensionSource = releaseBasePath
+  ? Buffer.from(await (await fromApp('scripts/sb3/dsl4-downloadable-release.ts')).createDsl4RuntimeBundleSource({
+      profile: 'playback', narrativeControlEnabled: true, actionMacrosEnabled: true,
+    })).toString('utf8')
+  : Buffer.from(runtime.slice(prefix.length), 'base64').toString('utf8');
 assert(runtimeExtensionSource.includes('// Kamishibai capabilities: action-macros-v1'),
   'Use a work SB3 with the App 4.0 action macros enabled.');
 
@@ -43,7 +75,7 @@ const {manifest: sourceManifest} = await resolveDsl4ProjectSource({
   source: 'manju-kowai.k4.yml',
 });
 
-// App 4.0.71's CLI replaces the base runtime with a Standard runtime with macros disabled.
+// Keep the same published App build with the work's authoring macros enabled.
 const built = await buildDsl4RuntimeComponent({
   ...dsl4CliDefaultLimits,
   baseSb3Bytes,
