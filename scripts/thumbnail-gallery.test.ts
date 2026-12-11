@@ -4,6 +4,7 @@ import {mkdtemp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import './edition-pages.test.ts';
 import {readThumbnailGallery} from './thumbnail-gallery.ts';
 
 const sha = (text: string) => createHash('sha256').update(text).digest('hex');
