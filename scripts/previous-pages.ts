@@ -13,7 +13,7 @@ import {projectRoot} from './app-dependency.ts';
 import {releaseAssetUrl, repository, type RunCommand} from './sb3-assets.ts';
 
 /**
- * GitHub Pages carries the latest edition only. A retired edition is published as one ZIP of the
+ * GitHub Pages provides an information page for each edition. A retired edition is stored as a ZIP of the
  * Pages snapshot it was serving, taken from the `legacy/pages-*` branch that already holds those
  * exact bytes, and site/previous-pages.json records the archive's name, size, SHA-256 and URL.
  *

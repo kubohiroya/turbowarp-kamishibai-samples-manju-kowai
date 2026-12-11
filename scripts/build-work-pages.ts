@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {copyFile, cp, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
+import {publishEditionPages, renderEditionHistory} from './edition-pages.ts';
 import {readPreviousEditions} from './previous-pages.ts';
 import {readThumbnailGallery} from './thumbnail-gallery.ts';
 import {publishPoseModels} from './publish-pose-models.ts';
@@ -33,12 +34,6 @@ assert.equal(new URL(publish.publicUrl).pathname,
   `/turbowarp-kamishibai-samples-manju-kowai/${publish.edition}/stories/${publish.story}/`);
 
 const previousEditions = await readPreviousEditions(projectRoot);
-const previousEditionItems = [...previousEditions].reverse().map(({edition, archive}) => {
-  assert(archive, `${edition} has no published archive; run pnpm previous-pages:publish.`);
-  const megabytes = Math.round(archive.size / 1e6);
-  return `<li><a href="${archive.url}">${path.posix.basename(edition)}</a>`
-    + `<span class="work-formats__note">ZIP ${megabytes} MB・sha256 ${archive.sha256.slice(0, 12)}…</span></li>`;
-}).join('\n          ');
 
 const thumbnails = await readThumbnailGallery(projectRoot);
 const pages = path.join(projectRoot, 'dist/pages');
@@ -48,10 +43,11 @@ const encodedWorkUrl = encodeURIComponent(publish.publicUrl);
 const details = (await readFile(path.join(site, 'details.html'), 'utf8'))
   .replaceAll('{{edition}}', publish.edition)
   .replaceAll('{{thumbnailPath}}', thumbnails.href)
+  .replaceAll('{{editionPath}}', path.posix.basename(publish.edition) + '/')
   .replaceAll('{{storyPath}}', `${publish.edition}/stories/${publish.story}/`)
   .replaceAll('{{encodedWorkUrl}}', encodedWorkUrl)
   .replaceAll('{{appVersion}}', publish.appVersion)
-  .replaceAll('{{previousEditions}}', previousEditionItems)
+  .replaceAll('{{previousEditions}}', renderEditionHistory(previousEditions))
   .replaceAll('{{classifierReleaseUrl}}', currentClassifier.releaseUrl.replace('/download/', '/tag/').replace(/\/$/u, ''));
 const storyHtml = (await readFile(path.join(site, 'story.html'), 'utf8'))
   .replaceAll('{{encodedWorkUrl}}', encodedWorkUrl)
@@ -70,6 +66,8 @@ await Promise.all([
   writeFile(path.join(pages, '.nojekyll'), ''),
   writeFile(path.join(pages, 'index.html'), details),
 ]);
+
+await publishEditionPages(pages, publish, previousEditions, 'web-4.0/index.html');
 
 for (const [html, directory] of [[storyHtml, story], [details, pages]] as const) {
   for (const match of html.matchAll(/(?:href|src|srcset)="([a-z0-9./-]+)"/giu)) {
