@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {copyFile, cp, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
+import {retainPreviousPages} from './retain-pages.ts';
 import {publishEditionPages, renderEditionHistory} from './edition-pages.ts';
 import {readPreviousEditions} from './previous-pages.ts';
 import {readThumbnailGallery} from './thumbnail-gallery.ts';
@@ -67,6 +68,7 @@ await Promise.all([
   writeFile(path.join(pages, 'index.html'), details),
 ]);
 
+await retainPreviousPages(projectRoot, pages);
 await publishEditionPages(pages, publish, previousEditions, 'web-4.0/index.html');
 
 for (const [html, directory] of [[storyHtml, story], [details, pages]] as const) {
