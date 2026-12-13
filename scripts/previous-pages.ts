@@ -47,6 +47,7 @@ export interface PreviousEdition {
   edition: string;
   /** The published ZIP of this edition's Pages snapshot. Absent until it is published. */
   archive?: PreviousEditionArchive;
+  retainUrl?: boolean;
 }
 
 function sha256(contents: Uint8Array): string {
