@@ -72,7 +72,7 @@ await Promise.all([
 await retainPreviousPages(projectRoot, pages);
 await publishEditionPages(pages, publish, previousEditions, 'web-4.0/index.html');
 await publishLatestPages(pages, `${publish.edition}/stories/${publish.story}`,
-  ['manju-kowai-4.0.sb3'], 'まんじゅうこわいの作品ページを開く');
+  ['manju-kowai-4.0.sb3'], 'まんじゅうこわいの作品ページを開く', thumbnails.href);
 
 for (const [html, directory] of [[storyHtml, story], [details, pages]] as const) {
   for (const match of html.matchAll(/(?:href|src|srcset)="([a-z0-9./-]+)"/giu)) {
