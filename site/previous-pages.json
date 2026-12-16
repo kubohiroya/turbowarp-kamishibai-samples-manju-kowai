@@ -245,6 +245,12 @@
     "ref": "legacy/pages-app-4.0.88-e0fa0044",
     "commit": "abb613a3a3afa03e458103113cd0ba030c0c740e",
     "edition": "editions/app-4.0.88-e0fa0044",
-    "retainUrl": true
+    "retainUrl": true,
+    "archive": {
+      "name": "pages-app-4.0.88-e0fa0044.zip",
+      "size": 167844172,
+      "sha256": "576c0acde7ef0e73d36a8390d1c8e353ece14c0aa2fd9182b2004a4fefd3700a",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai/releases/download/pages-20261216-4f596688/pages-app-4.0.88-e0fa0044.zip"
+    }
   }
 ]
