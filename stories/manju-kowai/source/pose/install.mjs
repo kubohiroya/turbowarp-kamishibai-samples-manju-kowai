@@ -9,7 +9,8 @@ const textInput = value => [1, [10, value]];
 
 function poseOfferInputs() {
   const story = parse(readFileSync(new URL('../manju-kowai.k4.yml', import.meta.url), 'utf8'));
-  const modelUrl = new URL(story.assets.PoseClassifier.source.url);
+  const {assets: models} = parse(readFileSync(new URL('../assets-recognition-models.k4.yml', import.meta.url), 'utf8'));
+  const modelUrl = new URL(models.PoseClassifier.source.url);
   if (modelUrl.protocol !== 'https:' || modelUrl.username || modelUrl.password ||
       modelUrl.search || modelUrl.hash || !modelUrl.pathname.endsWith('/')) {
     throw new Error('PoseClassifier needs a public HTTPS model directory URL ending in a slash.');

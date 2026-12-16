@@ -1,0 +1,199 @@
+# Generated from story-text.json by prepare.mjs.
+assets:
+  FadeBlack:
+    kind: costume
+    target: TransitionOverlay
+    file: assets/subtitles/blackout.png
+    bitmapResolution: 2
+  FadeWhite:
+    kind: costume
+    target: TransitionOverlay
+    file: assets/subtitles/whiteout.png
+    bitmapResolution: 2
+  CaptionBlank:
+    kind: costume
+    target: Caption
+    file: assets/caption.svg
+  NarrationPanel:
+    kind: costume
+    target: Caption
+    file: assets/narration-panel.svg
+  VoiceBlank:
+    kind: costume
+    target: Voice
+    file: assets/caption.svg
+  ImagineGradient:
+    kind: costume
+    target: ImagineBackdrop
+    name: ImagineGradient
+    bitmapResolution: 2
+  ImagineSnake1:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineSnake1
+    bitmapResolution: 2
+  ImagineSnake2:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineSnake2
+    bitmapResolution: 2
+  ImagineSnake3:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineSnake3
+    bitmapResolution: 2
+  ImagineSpider2:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineSpider2
+    bitmapResolution: 2
+  ImagineSpider1:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineSpider1
+    bitmapResolution: 2
+  ImagineSpider3:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineSpider3
+    bitmapResolution: 2
+  ImagineRaijin1:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineRaijin1
+    bitmapResolution: 2
+  ImagineRaijin2:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineRaijin2
+    bitmapResolution: 2
+  ImagineRaijin3:
+    kind: costume
+    target: ImagineFigure
+    name: ImagineRaijin3
+    bitmapResolution: 2
+  ModeBottomSkin:
+    kind: costume
+    target: ModeBottom
+    file: assets/subtitles/mode-bottom.png
+    bitmapResolution: 2
+  ModeBubbleSkin:
+    kind: costume
+    target: ModeBubble
+    file: assets/subtitles/mode-bubble.png
+    bitmapResolution: 2
+  ModeLeftSkin:
+    kind: costume
+    target: ModeLeft
+    file: assets/subtitles/mode-left.png
+    bitmapResolution: 2
+  ModeIntertitleSkin:
+    kind: costume
+    target: ModeIntertitle
+    file: assets/subtitles/mode-intertitle.png
+    bitmapResolution: 2
+  ModeHiddenSkin:
+    kind: costume
+    target: ModeHidden
+    file: assets/subtitles/mode-hidden.png
+    bitmapResolution: 2
+  HachiGathering:
+    kind: costume
+    target: Hachi
+    name: HachiGathering
+    bitmapResolution: 2
+  KichiGathering:
+    kind: costume
+    target: Kichi
+    name: KichiGathering
+    bitmapResolution: 2
+  KumaGathering:
+    kind: costume
+    target: Kuma
+    name: KumaGathering
+    bitmapResolution: 2
+  MatsuGathering:
+    kind: costume
+    target: Matsu
+    name: MatsuGathering
+    bitmapResolution: 2
+  SandalGathering:
+    kind: costume
+    target: Sandal
+    name: SandalGathering
+    bitmapResolution: 2
+  HeldSandalGathering:
+    kind: costume
+    target: HeldSandal
+    name: HeldSandalGathering
+    bitmapResolution: 2
+  Vertical1Line2:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-1-2.png
+    bitmapResolution: 2
+  Vertical1Line3:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-1-3.png
+    bitmapResolution: 2
+  Vertical1Line4:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-1-4.png
+    bitmapResolution: 2
+  Vertical1Line5:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-1-5.png
+    bitmapResolution: 2
+  WallShadowsFrights:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsFrights
+    bitmapResolution: 2
+  HachiFrights:
+    kind: costume
+    target: Hachi
+    name: HachiFrights
+    bitmapResolution: 2
+  KumaFrights:
+    kind: costume
+    target: Kuma
+    name: KumaFrights
+    bitmapResolution: 2
+  KichiFrights:
+    kind: costume
+    target: Kichi
+    name: KichiFrights
+    bitmapResolution: 2
+  MatsuFrights:
+    kind: costume
+    target: Matsu
+    name: MatsuFrights
+    bitmapResolution: 2
+  AndonFrights:
+    kind: costume
+    target: Andon
+    name: AndonFrights
+    bitmapResolution: 2
+  Vertical2Line2:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-2-2.png
+    bitmapResolution: 2
+  Vertical2Line3:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-2-3.png
+    bitmapResolution: 2
+  Vertical2Line4:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-2-4.png
+    bitmapResolution: 2
+  Vertical2Line5:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-2-5.png
+    bitmapResolution: 2

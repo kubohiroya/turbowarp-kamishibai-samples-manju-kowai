@@ -50,7 +50,7 @@ Web版をiPadなどのタッチ端末で上演するときは、舞台の左端�
 
 対象クラスが最上位で信頼度60%以上になると、下段の対象ゲージが黄色から緑に変わり、上段のゲージが貯まります。信頼度が100%で約1秒、60%で約1.7秒分の判定を積み上げると成立します。条件を外れると「正しいポーズを取ろう」と表示し、上段のゲージは貯まった位置で止まります。丸い「次へ」ボタンの円弧と秒数で、判定を始めてから45秒の残り時間を示します。
 
-学習済みモデルのクラスは `Kichi`、`Hachi`、`Kuma`、`Matsu`、`Other` です。モデルの版とSHA-256は `pose/classifier-releases.json`、その版のURLは台本の `assets.PoseClassifier`、各クラス名は `variables.poseClass…` にあります。モデルを更新するときは旧版の記録を残して新版を追加し、`build-macro-sb3.mjs` でポーズ参加ボタンにも設定を反映します。
+学習済みモデルのクラスは `Kichi`、`Hachi`、`Kuma`、`Matsu`、`Other` です。モデルの版とSHA-256は `pose/classifier-releases.json`、その版のURLは [assets-recognition-models.k4.yml](assets-recognition-models.k4.yml) の `assets.PoseClassifier`、各クラス名は `variables.poseClass…` にあります。モデルを更新するときは旧版の記録を残して新版を追加し、`build-macro-sb3.mjs` でポーズ参加ボタンにも設定を反映します。
 
 冒頭では、草鞋を脱ぐ台詞に合わせて松つぁんが草鞋と一緒に小さく2回跳ねます。行灯のある室内では、4人の輪郭をもとにした半透明の影が壁の上で揺れます。各場面の壁の範囲と影の位置は `wall-shadows.mjs` で調整できます。
 
@@ -74,7 +74,7 @@ Web版をiPadなどのタッチ端末で上演するときは、舞台の左端�
 
 ## 編集用素材
 
-[manju-kowai.k4.yml](manju-kowai.k4.yml) は親台本です。設定画面、扉絵、本編6場面のYAML（`scene-*.k4.yml`）と [共通演出](common-effects.k4.yml) を `include` します。字幕、吹き出し、壁の影などは、場面中の引数付き `include` で共通演出を呼び出します。SB3にも各文書を収録しています。各場面では、字幕形式に応じた人物・小物の配置を一覧で定義し、通常の台詞は表示手順を共有します。ポーズ、仕掛け、暗転やクロスフェードは該当する場面の台本に記載しています。絵と字幕スプライトの素材は [assets](assets/) に入っています。台詞、字幕の秒数、各場面の絵を編集できます。再生用SB3は公開済みのTurboWarp紙芝居 App 4.0.88をベースにし、字幕、設定ボタン、人物、小物のスプライト、台本、絵を同梱しています。[App 4.0.88の公開情報](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.88)
+[manju-kowai.k4.yml](manju-kowai.k4.yml) は親台本です。素材・人物・文字と吹き出しの書式の定義（`assets-*.k4.yml`・[actors.k4.yml](actors.k4.yml)・[styles.k4.yml](styles.k4.yml)）、設定画面、扉絵、本編6場面のYAML（`scene-*.k4.yml`）と [共通演出](common-effects.k4.yml) を `include` します。ブロック台本版で1本のスクリプトが長くなりすぎないよう（定義は50ブロック以下を目安）、素材は種類ごとに、衣装は40件ずつに分けています。字幕、吹き出し、壁の影などは、場面中の引数付き `include` で共通演出を呼び出します。SB3にも各文書を収録しています。各場面では、字幕形式に応じた人物・小物の配置を一覧で定義し、通常の台詞は表示手順を共有します。ポーズ、仕掛け、暗転やクロスフェードは該当する場面の台本に記載しています。絵と字幕スプライトの素材は [assets](assets/) に入っています。台詞、字幕の秒数、各場面の絵を編集できます。再生用SB3は公開済みのTurboWarp紙芝居 App 4.0.88をベースにし、字幕、設定ボタン、人物、小物のスプライト、台本、絵を同梱しています。[App 4.0.88の公開情報](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.88)
 
 全形式に台詞の変更を反映する場合は、[story-text.json](story-text.json) を編集し、[prepare.mjs](prepare.mjs) で台本と字幕画像を再生成します。再生成には Node.js 24 以降、`yaml`、`fflate`、`@kubohiroya/turbowarp-bubble@0.22.4`、`@kubohiroya/turbowarp-svg-text@0.17.0`、ImageMagick が必要です。日本語フォントのファイルを指定する場合は `KAMISHIBAI_JAPANESE_FONT` を設定します。
 
