@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -39,9 +40,21 @@ const sourceFrontend = createDsl4ProductionSourceFrontend(schema, {
   actionMacrosEnabled: true,
   narrativeControlEnabled: true,
 });
+// The authoring CLI writes each document's declarations as separate configuration hats, which the
+// legacy reader collects into the entry. Attach them to their own documents (assets-*.k4.yml,
+// actors.k4.yml) before migrating, as the App's block build does.
+const [{mergeKamishibaiConfigurationDeclarations}, {serializeSb3}] = await Promise.all([
+  import(new URL('dist/dsl4/embedded-yaml-include-views.js', app)),
+  import(new URL('dist/builder/sb3.js', app)),
+]);
+const authored = readSb3(await readFile(input));
+const scratch = await mkdtemp(path.join(tmpdir(), 'manju-migrate-'));
+const attached = path.join(scratch, 'attached.sb3');
+await writeFile(attached, serializeSb3(authored.archive,
+  mergeKamishibaiConfigurationDeclarations(authored.project)));
 // Keep macros enabled in the authoring runtime written into the work.
 const result = await migrateDsl4EmbeddedYamlFile({
-  input, output, entryFile: 'manju-kowai.k4.yml',
+  input: attached, output, entryFile: 'manju-kowai.k4.yml',
   runtimeExtensionSource, sourceFrontend, narrativeControlEnabled: true,
-});
+}).finally(() => rm(scratch, {recursive: true, force: true}));
 console.log(`Migrated ${result.outputPath} (${result.report.documents.length} documents)`);

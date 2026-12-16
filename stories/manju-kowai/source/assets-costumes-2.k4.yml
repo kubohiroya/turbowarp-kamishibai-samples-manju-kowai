@@ -1,0 +1,202 @@
+# Generated from story-text.json by prepare.mjs.
+assets:
+  Vertical2Line6:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-2-6.png
+    bitmapResolution: 2
+  WallShadowsConfession:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsConfession
+    bitmapResolution: 2
+  WallShadowsConfessionInitial:
+    kind: costume
+    target: WallShadows
+    file: assets/layers/03-confession/wall-shadows-initial.png
+    bitmapResolution: 2
+  AndonConfession:
+    kind: costume
+    target: Andon
+    name: AndonConfession
+    bitmapResolution: 2
+  HachiConfession:
+    kind: costume
+    target: Hachi
+    name: HachiConfession
+    bitmapResolution: 2
+  KumaConfession:
+    kind: costume
+    target: Kuma
+    name: KumaConfession
+    bitmapResolution: 2
+  KichiConfession:
+    kind: costume
+    target: Kichi
+    name: KichiConfession
+    bitmapResolution: 2
+  MatsuConfession:
+    kind: costume
+    target: Matsu
+    name: MatsuConfession
+    bitmapResolution: 2
+  MatsuConfessionInitial:
+    kind: costume
+    target: Matsu
+    file: assets/layers/02-frights/matsu.png
+    bitmapResolution: 2
+  Vertical3Line2:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-2.png
+    bitmapResolution: 2
+  Vertical3Line3:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-3.png
+    bitmapResolution: 2
+  Vertical3Line4:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-4.png
+    bitmapResolution: 2
+  Vertical3Line5:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-5.png
+    bitmapResolution: 2
+  Vertical3Line6:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-6.png
+    bitmapResolution: 2
+  Vertical3Line7:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-3-7.png
+    bitmapResolution: 2
+  WallShadowsPrank:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsPrank
+    bitmapResolution: 2
+  AndonPrank:
+    kind: costume
+    target: Andon
+    name: AndonPrank
+    bitmapResolution: 2
+  HachiPrank:
+    kind: costume
+    target: Hachi
+    name: HachiPrank
+    bitmapResolution: 2
+  KumaPrank:
+    kind: costume
+    target: Kuma
+    name: KumaPrank
+    bitmapResolution: 2
+  PillowPrank:
+    kind: costume
+    target: Pillow
+    name: PillowPrank
+    bitmapResolution: 2
+  KichiPrank:
+    kind: costume
+    target: Kichi
+    name: KichiPrank
+    bitmapResolution: 2
+  MatsuPrank:
+    kind: costume
+    target: Matsu
+    name: MatsuPrank
+    bitmapResolution: 2
+  QuiltPrank:
+    kind: costume
+    target: Quilt
+    name: QuiltPrank
+    bitmapResolution: 2
+  BunTrayPrank:
+    kind: costume
+    target: BunTray
+    name: BunTrayPrank
+    bitmapResolution: 2
+  Vertical4Line2:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-4-2.png
+    bitmapResolution: 2
+  Vertical4Line3:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-4-3.png
+    bitmapResolution: 2
+  Vertical4Line4:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-4-4.png
+    bitmapResolution: 2
+  Vertical4Line5:
+    kind: costume
+    target: Caption
+    file: assets/subtitles/line-4-5.png
+    bitmapResolution: 2
+  WallShadowsDiscovery:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsDiscovery
+    bitmapResolution: 2
+  AndonDiscovery:
+    kind: costume
+    target: Andon
+    name: AndonDiscovery
+    bitmapResolution: 2
+  FoldedQuiltDiscovery:
+    kind: costume
+    target: FoldedQuilt
+    name: FoldedQuiltDiscovery
+    bitmapResolution: 2
+  HachiDiscovery:
+    kind: costume
+    target: Hachi
+    name: HachiDiscovery
+    bitmapResolution: 2
+  KumaDiscovery:
+    kind: costume
+    target: Kuma
+    name: KumaDiscovery
+    bitmapResolution: 2
+  KichiDiscovery:
+    kind: costume
+    target: Kichi
+    name: KichiDiscovery
+    bitmapResolution: 2
+  DoorDiscovery:
+    kind: costume
+    target: Door
+    name: DoorDiscovery
+    bitmapResolution: 2
+  MatsuDiscovery:
+    kind: costume
+    target: Matsu
+    name: MatsuDiscovery
+    bitmapResolution: 2
+  BittenBunDiscovery:
+    kind: costume
+    target: BittenBun
+    name: BittenBunDiscovery
+    bitmapResolution: 2
+  EmptyTrayDiscovery:
+    kind: costume
+    target: EmptyTray
+    name: EmptyTrayDiscovery
+    bitmapResolution: 2
+  PrankOutgoingFull:
+    kind: costume
+    target: TransitionOverlay
+    file: assets/subtitles/crossfade-04-prank.jpg
+    bitmapResolution: 2
+  PrankOutgoingBottom:
+    kind: costume
+    target: TransitionOverlay
+    file: assets/subtitles/bottom-crossfade-04-prank.jpg
+    bitmapResolution: 2

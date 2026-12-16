@@ -60,7 +60,8 @@ export async function buildManjuKowai(
     'manju-kowai.k4.yml', 'common-effects.k4.yml',
     'assets/dialogue/next-a.svg', 'assets/dialogue/next-b.svg', 'assets/narration-panel.svg',
   ];
-  for await (const file of glob('scene-*.k4.yml', {cwd: sourceDirectory})) publicSourceFiles.push(file);
+  for (const pattern of ['assets-*.k4.yml', 'actors.k4.yml', 'styles.k4.yml', 'scene-*.k4.yml'])
+    for await (const file of glob(pattern, {cwd: sourceDirectory})) publicSourceFiles.push(file);
 
   await mkdir(path.join(outputDirectory, 'assets/dialogue'), {recursive: true});
   await Promise.all([

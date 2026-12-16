@@ -777,7 +777,7 @@ const story = {
     returnToTitle: true,
   },
   controls:{keymaps:{production:{Space:'navigation.nextAction',ArrowRight:'navigation.nextAction'}}},
-  assets: {...assets, ManjuTheme: {kind: 'sound', file: musicCredit.loop.file}}, actors, cover:{backdrop:'Cover'},
+  cover:{backdrop:'Cover'},
   variables: {
     captionMode: 'Bottom',
     captionLayout: 'Bottom',
@@ -787,10 +787,32 @@ const story = {
     poseClassMatsu: 'Matsu',
     poseClassOther: 'Other',
   },
-  textStyles:styles,
-  bubbleStyles,
-  include: ['common-effects.k4.yml', ...Object.keys(sections).map(id => `scene-${id}.k4.yml`)],
+  include: [],
 };
+// Definitions get documents of their own so that each block script stays short (about 50 blocks
+// at most): assets by kind, with costumes in chunks, the actors, and the text and bubble styles.
+const definitionModules = {};
+const assetKinds = [['backdrop', 'backdrops'], ['costume', 'costumes'], ['image', 'images'],
+  ['sound', 'sounds'], ['recognitionModel', 'recognition-models']];
+const assetChunkSize = 40;
+const allAssets = Object.entries({...assets, ManjuTheme: {kind: 'sound', file: musicCredit.loop.file}});
+for (const [kind, name] of assetKinds) {
+  const entries = allAssets.filter(([, asset]) => asset.kind === kind);
+  const chunks = Math.ceil(entries.length / assetChunkSize);
+  for (let chunk = 0; chunk < chunks; chunk++) {
+    const file = `assets-${name}${chunks > 1 ? `-${chunk + 1}` : ''}.k4.yml`;
+    definitionModules[file] = {assets: Object.fromEntries(
+      entries.slice(chunk * assetChunkSize, (chunk + 1) * assetChunkSize))};
+  }
+}
+if (Object.values(definitionModules).reduce((count, {assets}) => count + Object.keys(assets).length, 0)
+  !== allAssets.length) throw new Error('Every asset needs a known kind.');
+definitionModules['actors.k4.yml'] = {actors};
+definitionModules['styles.k4.yml'] = {textStyles: styles, bubbleStyles};
+story.include = [
+  ...Object.keys(definitionModules), 'common-effects.k4.yml',
+  ...Object.keys(sections).map(id => `scene-${id}.k4.yml`),
+];
 const generatedHeader = '# Generated from story-text.json by prepare.mjs.\n';
 const yamlOptions = {lineWidth:0,aliasDuplicateObjects:false};
 function writeYaml(file, content) {
@@ -814,5 +836,6 @@ for (const [id, actions] of Object.entries(sections)) {
     },
   });
 }
+for (const [file, content] of Object.entries(definitionModules)) writeYaml(file, content);
 writeYaml('common-effects.k4.yml', {macros: commonEffects});
 writeYaml('manju-kowai.k4.yml', story);
