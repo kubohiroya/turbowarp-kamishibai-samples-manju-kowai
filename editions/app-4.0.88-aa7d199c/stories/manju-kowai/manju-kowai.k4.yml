@@ -1,0 +1,51 @@
+# Generated from story-text.json by prepare.mjs.
+kamishibai: "4.0"
+titleScreen:
+  title: まんじゅうこわい
+  credits:
+    - title: One Croquette Riddim
+      author: irieweb537
+      source: https://pixabay.com/music/reggae-one-croquette-riddim-127848/
+      license: Pixabay Content License
+      licenseUrl: https://pixabay.com/service/license-summary/
+ending:
+  card:
+    title: おしまい
+    seconds: 3.2
+    backgroundColor: "#262321"
+    textColor: "#fff2dd"
+  returnToTitle: true
+controls:
+  keymaps:
+    production:
+      Space: navigation.nextAction
+      ArrowRight: navigation.nextAction
+cover:
+  backdrop: Cover
+variables:
+  captionMode: Bottom
+  captionLayout: Bottom
+  poseClassKichi: Kichi
+  poseClassHachi: Hachi
+  poseClassKuma: Kuma
+  poseClassMatsu: Matsu
+  poseClassOther: Other
+include:
+  - assets-backdrops.k4.yml
+  - assets-costumes-1.k4.yml
+  - assets-costumes-2.k4.yml
+  - assets-costumes-3.k4.yml
+  - assets-images.k4.yml
+  - assets-sounds.k4.yml
+  - assets-recognition-models.k4.yml
+  - actors.k4.yml
+  - styles.k4.yml
+  - common-effects.k4.yml
+  - scene-settings.k4.yml
+  - scene-opening.k4.yml
+  - scene-gathering.k4.yml
+  - scene-frights.k4.yml
+  - scene-confession.k4.yml
+  - scene-prank.k4.yml
+  - scene-discovery.k4.yml
+  - scene-tea.k4.yml
