@@ -72,31 +72,63 @@ assets:
     target: ImagineFigure
     name: ImagineRaijin3
     bitmapResolution: 2
+  MenuGenreBlank:
+    kind: costume
+    target: MenuGenre
+    file: assets/caption.svg
+  MenuTitleBlank:
+    kind: costume
+    target: MenuTitle
+    file: assets/caption.svg
+  MenuHintBlank:
+    kind: costume
+    target: MenuHint
+    file: assets/caption.svg
   ModeBottomSkin:
     kind: costume
     target: ModeBottom
     file: assets/subtitles/mode-bottom.png
     bitmapResolution: 2
+  MenuBottomBlank:
+    kind: costume
+    target: MenuBottom
+    file: assets/caption.svg
   ModeBubbleSkin:
     kind: costume
     target: ModeBubble
     file: assets/subtitles/mode-bubble.png
     bitmapResolution: 2
+  MenuBubbleBlank:
+    kind: costume
+    target: MenuBubble
+    file: assets/caption.svg
   ModeLeftSkin:
     kind: costume
     target: ModeLeft
     file: assets/subtitles/mode-left.png
     bitmapResolution: 2
+  MenuLeftBlank:
+    kind: costume
+    target: MenuLeft
+    file: assets/caption.svg
   ModeIntertitleSkin:
     kind: costume
     target: ModeIntertitle
     file: assets/subtitles/mode-intertitle.png
     bitmapResolution: 2
+  MenuIntertitleBlank:
+    kind: costume
+    target: MenuIntertitle
+    file: assets/caption.svg
   ModeHiddenSkin:
     kind: costume
     target: ModeHidden
     file: assets/subtitles/mode-hidden.png
     bitmapResolution: 2
+  MenuHiddenBlank:
+    kind: costume
+    target: MenuHidden
+    file: assets/caption.svg
   HachiGathering:
     kind: costume
     target: Hachi
@@ -127,26 +159,6 @@ assets:
     target: HeldSandal
     name: HeldSandalGathering
     bitmapResolution: 2
-  Vertical1Line2:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-1-2.png
-    bitmapResolution: 2
-  Vertical1Line3:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-1-3.png
-    bitmapResolution: 2
-  Vertical1Line4:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-1-4.png
-    bitmapResolution: 2
-  Vertical1Line5:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-1-5.png
-    bitmapResolution: 2
   WallShadowsFrights:
     kind: costume
     target: WallShadows
@@ -176,24 +188,4 @@ assets:
     kind: costume
     target: Andon
     name: AndonFrights
-    bitmapResolution: 2
-  Vertical2Line2:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-2-2.png
-    bitmapResolution: 2
-  Vertical2Line3:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-2-3.png
-    bitmapResolution: 2
-  Vertical2Line4:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-2-4.png
-    bitmapResolution: 2
-  Vertical2Line5:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-2-5.png
     bitmapResolution: 2

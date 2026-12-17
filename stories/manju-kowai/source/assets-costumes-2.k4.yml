@@ -1,10 +1,5 @@
 # Generated from story-text.json by prepare.mjs.
 assets:
-  Vertical2Line6:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-2-6.png
-    bitmapResolution: 2
   WallShadowsConfession:
     kind: costume
     target: WallShadows
@@ -44,36 +39,6 @@ assets:
     kind: costume
     target: Matsu
     file: assets/layers/02-frights/matsu.png
-    bitmapResolution: 2
-  Vertical3Line2:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-3-2.png
-    bitmapResolution: 2
-  Vertical3Line3:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-3-3.png
-    bitmapResolution: 2
-  Vertical3Line4:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-3-4.png
-    bitmapResolution: 2
-  Vertical3Line5:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-3-5.png
-    bitmapResolution: 2
-  Vertical3Line6:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-3-6.png
-    bitmapResolution: 2
-  Vertical3Line7:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-3-7.png
     bitmapResolution: 2
   WallShadowsPrank:
     kind: costume
@@ -119,26 +84,6 @@ assets:
     kind: costume
     target: BunTray
     name: BunTrayPrank
-    bitmapResolution: 2
-  Vertical4Line2:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-4-2.png
-    bitmapResolution: 2
-  Vertical4Line3:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-4-3.png
-    bitmapResolution: 2
-  Vertical4Line4:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-4-4.png
-    bitmapResolution: 2
-  Vertical4Line5:
-    kind: costume
-    target: Caption
-    file: assets/subtitles/line-4-5.png
     bitmapResolution: 2
   WallShadowsDiscovery:
     kind: costume
@@ -199,4 +144,49 @@ assets:
     kind: costume
     target: TransitionOverlay
     file: assets/subtitles/bottom-crossfade-04-prank.jpg
+    bitmapResolution: 2
+  PrankOutgoingLeft:
+    kind: costume
+    target: TransitionOverlay
+    file: assets/subtitles/left-crossfade-04-prank.jpg
+    bitmapResolution: 2
+  WallShadowsTea:
+    kind: costume
+    target: WallShadows
+    name: WallShadowsTea
+    bitmapResolution: 2
+  AndonTea:
+    kind: costume
+    target: Andon
+    name: AndonTea
+    bitmapResolution: 2
+  HachiTea:
+    kind: costume
+    target: Hachi
+    name: HachiTea
+    bitmapResolution: 2
+  KichiTea:
+    kind: costume
+    target: Kichi
+    name: KichiTea
+    bitmapResolution: 2
+  MatsuTea:
+    kind: costume
+    target: Matsu
+    name: MatsuTea
+    bitmapResolution: 2
+  KumaTea:
+    kind: costume
+    target: Kuma
+    name: KumaTea
+    bitmapResolution: 2
+  TeaTea:
+    kind: costume
+    target: Tea
+    name: TeaTea
+    bitmapResolution: 2
+  EmptyTrayTea:
+    kind: costume
+    target: EmptyTray
+    name: EmptyTrayTea
     bitmapResolution: 2

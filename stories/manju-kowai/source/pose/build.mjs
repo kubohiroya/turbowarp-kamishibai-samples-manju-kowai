@@ -8,7 +8,8 @@ const modules = path.resolve(process.argv[2] ?? path.join(root, '..', 'node_modu
 const require = createRequire(path.join(modules, '_manju_resolve.js'));
 const tfPackage = require.resolve('@tensorflow/tfjs/package.json');
 const tfRequire = createRequire(tfPackage);
-const posePackage = process.env.MANJU_POSENET_PACKAGE ?? require.resolve('@tensorflow-models/posenet/package.json');
+const poseRequire = createRequire(require.resolve('@teachablemachine/pose/package.json'));
+const posePackage = process.env.MANJU_POSENET_PACKAGE ?? poseRequire.resolve('@tensorflow-models/posenet/package.json');
 const tmPackage = require.resolve('@kubohiroya/turbowarp-teachable-machine/package.json');
 const poseExports = await import(new URL('./dist/posenet.js', pathToFileURL(tmPackage)));
 const modelBase = 'https://kubohiroya.github.io/turbowarp-teachable-machine/';
@@ -46,5 +47,5 @@ await require('esbuild').build({
     __MANJU_POSE_GUIDE_IMAGES__: JSON.stringify(guideImages),
     'process.env.NODE_ENV': '"production"',
   },
-  banner: {js: '// Name: まんじゅうこわい ポーズ\n// ID: manjupose\n// Description: Optional on-device PoseNet gestures.\n// Kamishibai capability: verified-pose-classifier-v1'},
+  banner: {js: '// Name: まんじゅうこわい ポーズ\n// ID: manjupose\n// Description: Optional on-device PoseNet gestures.\n// Kamishibai capability: verified-pose-classifier-v1\n// Kamishibai capability: localized-pose-ui-v1'},
 });

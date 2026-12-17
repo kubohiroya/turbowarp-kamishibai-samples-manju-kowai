@@ -3,6 +3,7 @@ import {MobileNet, PoseNet} from '@tensorflow-models/posenet';
 import {CustomPoseNet} from '@teachablemachine/pose';
 import {createPoseCharge, poseKeypointConfidence, poseScoreThreshold, poseTimeoutSeconds, prompts} from './gestures.mjs';
 import {watchStageMarginNavigation} from './stage-margins.mjs';
+import {messages, subtitleLanguage} from './language.mjs';
 
 const modelAssets = __MANJU_POSENET_ASSETS__;
 const guideImages = __MANJU_POSE_GUIDE_IMAGES__;
@@ -101,7 +102,8 @@ function button(text) {
   return node;
 }
 
-const subtitleButtons = new Set(['ModeBottom', 'ModeBubble', 'ModeLeft', 'ModeIntertitle', 'ModeHidden']);
+const subtitleButtons = new Set(['Bottom', 'Bubble', 'Left', 'Intertitle', 'Hidden']
+  .flatMap(mode => ['Mode' + mode, 'Menu' + mode]));
 
 function trackSubtitleHover(renderer, runtime) {
   const canvas = renderer?.canvas;
@@ -149,14 +151,14 @@ function createCameraIcon(includeOffMark = false) {
   return {icon, slash};
 }
 
-function createCameraToggle() {
+function createCameraToggle(copy) {
   const control = button('');
   control.style.cssText += 'display:flex;align-items:center;gap:.48em;max-width:100%;min-height:44px;padding:.38em .58em;text-align:left;line-height:1.15;';
-  control.setAttribute('aria-label', 'カメラでポーズ参加');
+  control.setAttribute('aria-label', copy.camera);
   const {icon, slash} = createCameraIcon(true);
   icon.style.cssText = 'width:1.72em;height:1.72em;flex:none;';
   const labels = element('span', '', 'display:grid;gap:.18em;min-width:0;');
-  const title = element('span', 'カメラでポーズ参加', 'overflow-wrap:anywhere;');
+  const title = element('span', copy.camera, 'overflow-wrap:anywhere;');
   const label = element('strong', '', 'font-size:.8em;');
   labels.append(title, label);
   control.append(icon, labels);
@@ -169,13 +171,13 @@ function createCameraToggle() {
     control.style.background = on ? '#b9e8c0' : '#f3d4a6';
     control.style.color = on ? '#154b30' : '#402c25';
     slash.style.display = on ? 'none' : '';
-    label.textContent = on ? 'オン' : state === 'starting' ? '準備中…' : 'オフ';
+    label.textContent = copy[state];
   };
   update('off');
   return {control, update};
 }
 
-const poseClasses = {...prompts, Other: {name: 'どれにも当てはまらないポーズ', shortName: '？'}};
+const poseClassIds = [...Object.keys(prompts), 'Other'];
 
 const guideStyles = `
   [data-manju-pose-guide] {
@@ -354,6 +356,31 @@ const guideStyles = `
     [data-manju-pose-score][data-target] .manju-pose-class-label { grid-template-columns: auto 1fr auto; gap: 2px; }
     [data-manju-pose-score][data-target] .manju-pose-class-score { grid-column: -2 / -1; }
   }
+  [data-manju-pose-guide]:lang(en) [data-manju-pose-instruction] { flex: none; }
+  @container manju-pose (width < 720px) {
+    [data-manju-pose-guide]:lang(en) .manju-pose-class-label {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1px;
+    }
+    [data-manju-pose-guide]:lang(en) .manju-pose-class-score { grid-column: 1 / -1; }
+  }
+  @container manju-pose (width < 535px) {
+    [data-manju-pose-guide]:lang(en) [data-manju-pose-example] { grid-area: 1 / 1; }
+    [data-manju-pose-guide]:lang(en) .manju-pose-prompt {
+      grid-area: 1 / 2 / 2 / -1;
+      display: grid;
+      gap: 2px;
+    }
+    [data-manju-pose-guide]:lang(en) .manju-pose-charge { grid-area: 2 / 1 / 3 / 3; }
+    [data-manju-pose-guide]:lang(en) .manju-pose-confidence { grid-area: 3 / 1 / 4 / 3; }
+    [data-manju-pose-guide]:lang(en) .manju-pose-timeout { grid-area: 2 / 3 / 4 / 4; }
+    [data-manju-pose-guide]:lang(en) .manju-pose-classes { grid-template-columns: repeat(4, 1fr) minmax(32px, .7fr); }
+    [data-manju-pose-guide]:lang(en) [data-manju-pose-score] { font-size: 10.5px; }
+    [data-manju-pose-guide]:lang(en) [data-manju-pose-score][data-target] .manju-pose-class-label svg {
+      width: 9px;
+      height: 9px;
+    }
+  }
 `;
 
 function createMeter(label, role = 'meter') {
@@ -376,13 +403,14 @@ function fillMeter(meter, fraction) {
 }
 
 function createPoseGuide(guide, actor, classNames, onSkip) {
-  const prompt = prompts[actor];
+  const copy = messages[guide.lang];
+  const prompt = copy.prompts[actor];
   const picture = document.createElement('img');
   picture.dataset.manjuPoseExample = 'true';
   picture.src = guideImages[actor];
-  picture.alt = prompt.title + 'のポーズの見本';
+  picture.alt = copy.example(prompt.title);
   const promptLine = element('div', '', '', 'manju-pose-prompt');
-  const instruction = element('strong', prompt.name + 'のポーズをとろう');
+  const instruction = element('strong', copy.instruction(prompt.name));
   instruction.dataset.manjuPoseInstruction = 'true';
   const hint = element('span', prompt.hint);
   hint.dataset.manjuPoseHint = 'true';
@@ -393,10 +421,10 @@ function createPoseGuide(guide, actor, classNames, onSkip) {
   result.dataset.manjuPoseResult = 'true';
   const charge = element('div', '', '', 'manju-pose-charge');
   const chargeLabel = element('div', '', '', 'manju-pose-charge-label');
-  const chargeReadout = element('span', '成立まで 0%', '', 'manju-pose-charge-value');
+  const chargeReadout = element('span', copy.progress + ' 0%', '', 'manju-pose-charge-value');
   chargeLabel.append(result, chargeReadout);
   const chargeTrack = element('div', '', '', 'manju-pose-charge-track');
-  const progressMeter = createMeter('成立まで', 'progressbar');
+  const progressMeter = createMeter(copy.progress, 'progressbar');
   progressMeter.dataset.manjuPoseProgress = 'true';
   const finishMark = element('span', '⚑', '', 'manju-pose-finish-mark');
   finishMark.setAttribute('aria-hidden', 'true');
@@ -406,8 +434,9 @@ function createPoseGuide(guide, actor, classNames, onSkip) {
   const confidence = element('div', '', '', 'manju-pose-confidence');
   const scores = element('div', '', '', 'manju-pose-classes');
   scores.setAttribute('role', 'group');
-  scores.setAttribute('aria-label', '舞台の左から、吉、八、熊、松つぁん。最後に、どれにも当てはまらないポーズの信頼度');
-  const meters = Object.entries(poseClasses).map(([id, {name, shortName}], index) => {
+  scores.setAttribute('aria-label', copy.scoreGroup);
+  const meters = poseClassIds.map((id, index) => {
+    const {name, shortName} = id === 'Other' ? copy.other : copy.prompts[id];
     const isTarget = id === actor;
     const row = element('div');
     row.dataset.manjuPoseScore = id;
@@ -417,35 +446,35 @@ function createPoseGuide(guide, actor, classNames, onSkip) {
     if (isTarget) label.append(createCameraIcon().icon);
     const number = element('span', '0%', '', 'manju-pose-class-score');
     label.append(number);
-    const accessibleLabel = name + 'の信頼度' + (isTarget ? '（対象、しきい値60%）' : '');
+    const accessibleLabel = copy.score(name, isTarget);
     const meter = createMeter(accessibleLabel);
     if (isTarget) meter.dataset.manjuPoseTarget = id;
     row.append(label, meter);
     scores.append(row);
     return {id, className: classNames[index], meter, number, row};
   });
-  confidence.append(element('div', 'いまのポーズ信頼度', '', 'manju-pose-score-title'), scores);
+  confidence.append(element('div', copy.scores, '', 'manju-pose-score-title'), scores);
   const feedback = element('div', '', '', 'manju-pose-feedback');
   feedback.append(promptLine, charge, confidence);
 
   const time = element('div', '', '', 'manju-pose-timeout');
   const timeRing = element('div');
   timeRing.dataset.manjuPoseTimeRing = 'true';
-  const timeLeft = element('span', '残り' + poseTimeoutSeconds + '秒');
+  const timeLeft = element('span', copy.remaining(poseTimeoutSeconds));
   timeLeft.dataset.manjuPoseTimeLeft = 'true';
   timeLeft.setAttribute('role', 'timer');
   timeLeft.id = 'manju-pose-time-left';
-  const skip = element('button', '次へ');
+  const skip = element('button', copy.skip);
   skip.type = 'button';
-  skip.setAttribute('aria-label', '次へ（ポーズをとばす）');
+  skip.setAttribute('aria-label', copy.skipLabel);
   skip.setAttribute('aria-describedby', timeLeft.id);
   skip.addEventListener('click', onSkip);
   timeRing.append(skip);
   time.append(timeRing, timeLeft);
   guide.replaceChildren(picture, feedback, time);
   guide.removeAttribute('data-confidence-ready');
-  showPoseStatus(guide, result, 'preparing', '準備中…');
-  return {guide, result, meters, actor, progressMeter, chargeReadout, finishMark, timeRing, timeLeft};
+  showPoseStatus(guide, result, 'preparing', copy.preparing);
+  return {copy, guide, result, meters, actor, progressMeter, chargeReadout, finishMark, timeRing, timeLeft};
 }
 
 function showPoseStatus(guide, result, state, text) {
@@ -457,7 +486,7 @@ function showPoseStatus(guide, result, state, text) {
 }
 
 function updatePoseFeedback(feedback, predictions, {best, matches, progress, recognized}) {
-  const {guide, result, meters, actor, progressMeter, chargeReadout, finishMark} = feedback;
+  const {copy, guide, result, meters, actor, progressMeter, chargeReadout, finishMark} = feedback;
   const leading = best?.probability >= poseScoreThreshold
     ? meters.find(({className}) => className === best.className) : null;
   for (const entry of meters) {
@@ -467,19 +496,19 @@ function updatePoseFeedback(feedback, predictions, {best, matches, progress, rec
     entry.row.toggleAttribute('data-leading', entry === leading && entry.id !== actor);
   }
   guide.toggleAttribute('data-confidence-ready', matches);
-  const progressLabel = '成立まで ' + fillMeter(progressMeter, progress);
+  const progressLabel = copy.progress + ' ' + fillMeter(progressMeter, progress);
   if (chargeReadout.textContent !== progressLabel) chargeReadout.textContent = progressLabel;
   if (recognized) {
     finishMark.textContent = '✓';
-    showPoseStatus(guide, result, 'recognized', '✓ 成立！');
+    showPoseStatus(guide, result, 'recognized', copy.recognized);
   } else if (matches) {
-    showPoseStatus(guide, result, 'holding', 'そのまま！');
+    showPoseStatus(guide, result, 'holding', copy.holding);
   } else {
-    showPoseStatus(guide, result, leading ? 'mismatch' : 'matching', '正しいポーズを取ろう');
+    showPoseStatus(guide, result, leading ? 'mismatch' : 'matching', copy.matching);
   }
 }
 
-function startCountdown({timeRing, timeLeft}, deadline) {
+function startCountdown({copy, timeRing, timeLeft}, deadline) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let frame;
   function update() {
@@ -487,7 +516,7 @@ function startCountdown({timeRing, timeLeft}, deadline) {
     const seconds = Math.ceil(remaining / 1000);
     const arcRemaining = reducedMotion.matches ? seconds * 1000 : remaining;
     timeRing.style.setProperty('--elapsed', (1 - arcRemaining / poseTimeoutMs) * 100 + '%');
-    const text = '残り' + seconds + '秒';
+    const text = copy.remaining(seconds);
     if (timeLeft.textContent !== text) timeLeft.textContent = text;
     if (remaining > 0) frame = requestAnimationFrame(update);
   }
@@ -611,17 +640,18 @@ class ManjuPose {
   }
 
   getInfo() {
-    const {BlockType, ArgumentType} = this.Scratch;
+    const {BlockType, ArgumentType, translate} = this.Scratch;
+    const copy = messages[translate?.language?.split('-')[0]] ?? messages.ja;
     return {
       id: 'manjupose',
-      name: 'まんじゅうこわい ポーズ',
+      name: copy.extension,
       blocks: [
-        {opcode: 'offer', blockType: BlockType.COMMAND, text: 'ポーズ参加の設定を表示 モデル [MODEL_URL] ファイル [MODEL_FILES] クラス [CLASSES]',
+        {opcode: 'offer', blockType: BlockType.COMMAND, text: copy.offer,
           arguments: {MODEL_URL: {type: ArgumentType.STRING}, MODEL_FILES: {type: ArgumentType.STRING},
             CLASSES: {type: ArgumentType.STRING}}},
-        {opcode: 'hideOffer', blockType: BlockType.COMMAND, text: 'ポーズ参加の設定を閉じる'},
-        {opcode: 'stop', blockType: BlockType.COMMAND, text: 'ポーズ参加を終了する'},
-        {opcode: 'gate', blockType: BlockType.COMMAND, text: '[ACTOR] のポーズを待つ',
+        {opcode: 'hideOffer', blockType: BlockType.COMMAND, text: copy.hideOffer},
+        {opcode: 'stop', blockType: BlockType.COMMAND, text: copy.stop},
+        {opcode: 'gate', blockType: BlockType.COMMAND, text: copy.gate,
           arguments: {ACTOR: {type: ArgumentType.STRING, defaultValue: 'Hachi'}}},
       ],
     };
@@ -773,7 +803,9 @@ class ManjuPose {
     parent.append(dialogueFill);
     const wrapper = element('div', '', 'position:absolute;left:5%;bottom:5%;z-index:5;max-width:42%;font:600 clamp(11px,2.35vw,21px) system-ui,sans-serif;color:#fff1dd;');
     wrapper.dataset.manjuPoseOffer = 'true';
-    const {control, update} = createCameraToggle();
+    wrapper.lang = subtitleLanguage(parent, navigator.languages);
+    const copy = messages[wrapper.lang];
+    const {control, update} = createCameraToggle(copy);
     const status = element('div', '', 'margin-top:.4em;');
     status.setAttribute('role', 'status');
     wrapper.append(control, status);
@@ -790,6 +822,7 @@ class ManjuPose {
         return;
       }
       update('starting');
+      status.textContent = '';
       const operation = this.requestCamera();
       this.ready = operation;
       operation.then(accepted => {
@@ -800,7 +833,7 @@ class ManjuPose {
         if (this.ready !== operation) return;
         this.releaseCamera();
         update('off');
-        status.textContent = 'カメラなしで上演できます。';
+        status.textContent = copy.noCamera;
       });
     });
   }
@@ -820,9 +853,8 @@ class ManjuPose {
   }
 
   async gate({ACTOR: actor}) {
-    const prompt = prompts[actor];
-    if (!this.ready || !prompt) return;
-    const expectedClass = this.classifier.classes[Object.keys(prompts).indexOf(actor)];
+    if (!this.ready || !Object.hasOwn(prompts, actor)) return;
+    const expectedClass = this.classifier.classes[poseClassIds.indexOf(actor)];
     if (this.waiting) {
       this.waiting.abort();
       this.showPreviewPanel(false);
@@ -845,6 +877,7 @@ class ManjuPose {
       if (!this.preview) return;
       const {panel, video, bones, guide, frame} = this.preview;
       panel.dataset.manjuPoseGate = actor;
+      guide.lang = subtitleLanguage(panel.parentElement, navigator.languages);
       feedback = createPoseGuide(guide, actor, this.classifier.classes, () => abort.abort());
       this.showPreviewPanel(true);
       this.setDimmer(actor);
@@ -856,7 +889,7 @@ class ManjuPose {
 
       const model = await duringStartup(this.poseModel());
       if (!model || signal.aborted) return;
-      showPoseStatus(guide, feedback.result, 'matching', '正しいポーズを取ろう');
+      showPoseStatus(guide, feedback.result, 'matching', feedback.copy.matching);
       clearTimeout(timer);
       const deadline = performance.now() + poseTimeoutMs;
       timer = setTimeout(() => abort.abort(), poseTimeoutMs);
@@ -885,7 +918,7 @@ class ManjuPose {
       }
     } catch {
       if (!signal.aborted && feedback) {
-        showPoseStatus(feedback.guide, feedback.result, 'unavailable', 'カメラなしで続けます');
+        showPoseStatus(feedback.guide, feedback.result, 'unavailable', feedback.copy.unavailable);
         await Promise.race([wait(650), stopped]);
       }
     } finally {

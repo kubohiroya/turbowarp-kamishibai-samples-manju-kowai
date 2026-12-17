@@ -1,0 +1,122 @@
+# Generated from story-text.json by prepare.mjs.
+lines:
+  gathering:
+    cue2:
+      subtitle: |-
+        Dusk in Fukagawa, Edo. Work was over.
+        A cool breeze blew past the well.⁠▼
+      voiceAsset: null
+    cue3Speech1:
+      subtitle: Come in, Matsu! It’s snug, but we can squeeze in.⁠▼
+      voiceAsset: null
+    cue4:
+      subtitle: |-
+        Matsu slipped off his straw sandals
+        and squeezed in with his three friends.⁠▼
+      voiceAsset: null
+    cue5Speech1:
+      subtitle: I pulled up the bucket, and down the rope slid a snake…⁠▼
+      voiceAsset: null
+  frights:
+    cue2Speech1:
+      subtitle: Stop! I hate snakes! They wriggle like this…⁠▼
+      voiceAsset: null
+    cue3Speech1:
+      subtitle: Spiders! One thread on my neck and… Yikes!⁠▼
+      voiceAsset: null
+    cue4Speech1:
+      subtitle: T-thunder! I grab my belly button before the first rumble!⁠▼
+      voiceAsset: null
+    cue5:
+      subtitle: |-
+        The lamp flickered. All three jumped.
+        Only Matsu snorted.⁠▼
+      voiceAsset: null
+    cue6Speech1:
+      subtitle: Funny how we’re all scared of different things.⁠▼
+      voiceAsset: null
+  confession:
+    cue2Speech1:
+      subtitle: What scares you, Matsu?⁠▼
+      voiceAsset: null
+    cue2Speech2:
+      subtitle: Just between us, I’m scared of…⁠▼
+      voiceAsset: null
+    cue3Speech1:
+      subtitle: M-m-m…⁠▼
+      voiceAsset: null
+    cue4Speech1:
+      subtitle: Manju! I’m scared of manju!⁠▼
+      voiceAsset: null
+    cue5Speech1:
+      subtitle: Manju? Those round buns filled with sweet bean paste?⁠▼
+      voiceAsset: null
+    cue6Speech1:
+      subtitle: Don’t say “round”! Now I can see them! My knees are shaking!⁠▼
+      voiceAsset: null
+    cue7:
+      subtitle: |-
+        Matsu hid his face in his sleeve,
+        got up and fled home next door.⁠▼
+      voiceAsset: null
+  prank:
+    cue2:
+      subtitle: |-
+        They pooled their coins and bought
+        freshly steamed manju on the main street.⁠▼
+      voiceAsset: null
+    cue3Speech1:
+      subtitle: Easy with the door. Quiet feet!⁠▼
+      voiceAsset: null
+    cue3Speech2:
+      subtitle: Hey, your stomach just growled!⁠▼
+      voiceAsset: null
+    cue4:
+      subtitle: |-
+        Kichi slid a tray by Matsu’s pillow.
+        The pile of manju nearly toppled over.⁠▼
+      voiceAsset: null
+    cue5Speech1:
+      subtitle: Oh, I can’t wait to see his face!⁠▼
+      voiceAsset: null
+    cue5Speech2:
+      subtitle: Shh! He’s waking up. Listen!⁠▼
+      voiceAsset: null
+  discovery:
+    cue2Speech1:
+      subtitle: Oh, how scary! I’ll get rid of one.⁠▼
+      voiceAsset: null
+    cue3Speech1:
+      subtitle: Munch, munch… Still scared. One more… Munch, munch.⁠▼
+      voiceAsset: null
+    cue4:
+      subtitle: |-
+        The three peeked through a crack in the door.
+        All they saw on the tray were crumbs.⁠▼
+      voiceAsset: null
+    cue5Speech1:
+      subtitle: Hey! You said they scared you!⁠▼
+      voiceAsset: null
+    cue5Speech2:
+      subtitle: Well, he sure fooled us!⁠▼
+      voiceAsset: null
+    cue6Speech1:
+      subtitle: Come on, Matsu. What are you really scared of?⁠▼
+      voiceAsset: null
+  tea:
+    cue2:
+      subtitle: |-
+        Matsu wiped the bean paste off his lips
+        and spread his hands with a worried look.⁠▼
+      voiceAsset: null
+    cue3Speech1:
+      subtitle: Well, let me see… Right about now…⁠▼
+      voiceAsset: null
+    cue4Speech1:
+      subtitle: I’m scared of a cup of piping hot tea.⁠▼
+      voiceAsset: null
+    cue5:
+      subtitle: |-
+        Laughter rang through the row house.
+        A wisp of steam rose from the teacup.⁠▼
+      voiceAsset: null

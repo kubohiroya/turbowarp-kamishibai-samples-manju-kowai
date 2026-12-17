@@ -1,5 +1,10 @@
 # Generated from story-text.json by prepare.mjs.
 kamishibai: "4.0"
+localization:
+  default: ja
+  tracks:
+    ja: tracks/ja.k4.yml
+    en: tracks/en.k4.yml
 titleScreen:
   title: まんじゅうこわい
   credits:
@@ -34,7 +39,6 @@ include:
   - assets-backdrops.k4.yml
   - assets-costumes-1.k4.yml
   - assets-costumes-2.k4.yml
-  - assets-costumes-3.k4.yml
   - assets-images.k4.yml
   - assets-sounds.k4.yml
   - assets-recognition-models.k4.yml

@@ -190,12 +190,13 @@ scenes:
               repeat: 5
               alternate: true
               background: true
-          - include:
-              macro: finishSpeech
-              args:
-                text: よせよせ、蛇はごめんだ！ほら、こうやって曲がるだろ？⁠▼
-                seconds: 6
-                style: frightsKichi
+          - Voice.say:
+              lineId: cue2Speech1
+              seconds: 6
+              styles:
+                - frightsKichi
+              waitFor: advance
+          - Voice.hide: {}
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
@@ -206,11 +207,9 @@ scenes:
                     skin: CaptionBlank
                     x: 0
                     y: 0
-                    scale: 100
+                    scale: 82.94573643410853
                 - Caption.setText:
-                    text: |-
-                      吉「よせよせ、蛇はごめんだ！
-                      ほら、こうやって曲がるだろ？」▼
+                    labelId: cue2
                     style: intertitle
                 - include:
                     macro: finishInlineCaption
@@ -238,9 +237,7 @@ scenes:
                           y: -147
                           scale: 100
                       - Caption.setText:
-                          text: |-
-                            吉「よせよせ、蛇はごめんだ！
-                            ほら、こうやって曲がるだろ？」▼
+                          labelId: cue2
                           style: dialogue
                       - Kichi.animate:
                           to:
@@ -261,10 +258,13 @@ scenes:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
                             - Caption.show:
-                                skin: Vertical2Line2
+                                skin: CaptionBlank
                                 x: -192
                                 y: 0
                                 scale: 100
+                            - Caption.setText:
+                                labelId: cue2Side
+                                style: side
                             - Kichi.animate:
                                 to:
                                   x: -71.60000000000001
@@ -276,10 +276,8 @@ scenes:
                                 alternate: true
                                 background: true
                             - include:
-                                macro: waitForVerticalCaption
+                                macro: finishInlineCaption
                                 args:
-                                  x: -204.25
-                                  y: -109
                                   seconds: 6
                           else:
                             - Kichi.animate:
@@ -345,12 +343,13 @@ scenes:
               repeat: 5
               alternate: true
               background: true
-          - include:
-              macro: finishSpeech
-              args:
-                text: おれは蜘蛛だ。糸が一本、首にさわっただけでも、ひゃあっ！⁠▼
-                seconds: 7
-                style: frightsHachi
+          - Voice.say:
+              lineId: cue3Speech1
+              seconds: 7
+              styles:
+                - frightsHachi
+              waitFor: advance
+          - Voice.hide: {}
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
@@ -361,11 +360,9 @@ scenes:
                     skin: CaptionBlank
                     x: 0
                     y: 0
-                    scale: 100
+                    scale: 87.70491803278688
                 - Caption.setText:
-                    text: |-
-                      八「おれは蜘蛛だ。糸が一本、
-                      首にさわっただけでも、ひゃあっ！」▼
+                    labelId: cue3
                     style: intertitle
                 - include:
                     macro: finishInlineCaption
@@ -392,9 +389,7 @@ scenes:
                           y: -147
                           scale: 100
                       - Caption.setText:
-                          text: |-
-                            八「おれは蜘蛛だ。糸が一本、
-                            首にさわっただけでも、ひゃあっ！」▼
+                          labelId: cue3
                           style: dialogue
                       - Hachi.animate:
                           to:
@@ -414,10 +409,13 @@ scenes:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
                             - Caption.show:
-                                skin: Vertical2Line3
+                                skin: CaptionBlank
                                 x: -192
                                 y: 0
-                                scale: 100
+                                scale: 92.92929292929293
+                            - Caption.setText:
+                                labelId: cue3Side
+                                style: side
                             - Hachi.animate:
                                 to:
                                   y: -25.728285077951
@@ -428,10 +426,8 @@ scenes:
                                 alternate: true
                                 background: true
                             - include:
-                                macro: waitForVerticalCaption
+                                macro: finishInlineCaption
                                 args:
-                                  x: -204.25
-                                  y: -123.5
                                   seconds: 7
                           else:
                             - Hachi.animate:
@@ -505,12 +501,13 @@ scenes:
               alternate: true
               background: true
               delaySeconds: 0.11
-          - include:
-              macro: finishSpeech
-              args:
-                text: お、おれは雷。鳴る前から、もうへそを押さえちまう⁠▼
-                seconds: 6
-                style: frightsKuma
+          - Voice.say:
+              lineId: cue4Speech1
+              seconds: 6
+              styles:
+                - frightsKuma
+              waitFor: advance
+          - Voice.hide: {}
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
@@ -521,11 +518,9 @@ scenes:
                     skin: CaptionBlank
                     x: 0
                     y: 0
-                    scale: 100
+                    scale: 94.90022172949001
                 - Caption.setText:
-                    text: |-
-                      熊「お、おれは雷。鳴る前から、
-                      もうへそを押さえちまう」▼
+                    labelId: cue4
                     style: intertitle
                 - include:
                     macro: finishInlineCaption
@@ -561,9 +556,7 @@ scenes:
                           y: -147
                           scale: 100
                       - Caption.setText:
-                          text: |-
-                            熊「お、おれは雷。鳴る前から、
-                            もうへそを押さえちまう」▼
+                          labelId: cue4
                           style: dialogue
                       - Kuma.animate:
                           to:
@@ -592,10 +585,13 @@ scenes:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
                             - Caption.show:
-                                skin: Vertical2Line4
+                                skin: CaptionBlank
                                 x: -192
                                 y: 0
-                                scale: 100
+                                scale: 82.88288288288288
+                            - Caption.setText:
+                                labelId: cue4Side
+                                style: side
                             - Kuma.animate:
                                 to:
                                   x: 90.4
@@ -615,10 +611,8 @@ scenes:
                                 background: true
                                 delaySeconds: 0.11
                             - include:
-                                macro: waitForVerticalCaption
+                                macro: finishInlineCaption
                                 args:
-                                  x: -204.25
-                                  y: -65.5
                                   seconds: 6
                           else:
                             - Kuma.animate:
@@ -675,140 +669,142 @@ scenes:
     - ImagineFigure.hide: {}
     - ImagineBackdrop.hide: {}
     - wait: 0.24
-    - forEach:
-        as: cue
-        items:
-          - text: |-
-              行灯の火がちらり。三人ともびくり。
-              松つぁんだけが、鼻で笑います。⁠▼
-            kind: narration
-            captionText: |-
-              行灯の火がちらり。三人ともびくり。
-              松つぁんだけが、鼻で笑います。▼
-            seconds: 7
-            verticalSkin: Vertical2Line5
-            markerX: -204.25
-            markerY: -94.5
-            cardSeconds: 3.4
-            remainingSeconds: 3.6
-            bottomScale: 100
-            cardScale: 100
-            line1_text: |-
-              行灯の火がちらり。三人ともびくり。
-              松つぁんだけが、鼻で笑います。
-            line1_x: 0
-            line1_y: 0
-            line1_seconds: 7
-            line1_style: frightsKichi
-          - text: |-
-              松「おもしろいねえ。こわいものってのは
-              人によって、ずいぶん違うもんだ」⁠▼
-            kind: dialogue
-            captionText: |-
-              松「おもしろいねえ。こわいものってのは
-              人によって、ずいぶん違うもんだ」▼
-            seconds: 7
-            verticalSkin: Vertical2Line6
-            markerX: -204.25
-            markerY: -94.5
-            cardSeconds: 3.4
-            remainingSeconds: 3.6
-            bottomScale: 100
-            cardScale: 100
-            line1_text: おもしろいねえ。こわいものってのは人によって、ずいぶん違うもんだ⁠▼
-            line1_x: 181
-            line1_y: 48
-            line1_seconds: 7
-            line1_style: frightsMatsu
-        do:
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - Caption.show:
+              skin: NarrationPanel
+              x: 0
+              y: 128
+              scale: 100
+          - Caption.setLayer: front
+          - Caption.say:
+              lineId: cue5
+              seconds: 7
+              styles:
+                - NarrationAtTop
+              waitFor: advance
+          - Caption.hide: {}
+        else:
           - if:
-              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
-                - if:
-                    condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
-                    then:
-                      - include:
-                          macro: showNarration
-                          args:
-                            text: { ref: cue.text }
-                            seconds: { ref: cue.seconds }
-                    else:
-                      - include:
-                          macro: speak
-                          args:
-                            x: { ref: cue.line1_x }
-                            y: { ref: cue.line1_y }
-                            text: { ref: cue.line1_text }
-                            seconds: { ref: cue.line1_seconds }
-                            style: { ref: cue.line1_style }
+                - include: { macro: hideFrightsArtwork }
+                - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 0
+                    scale: 98.84526558891456
+                - Caption.setText:
+                    labelId: cue5
+                    style: intertitle
+                - include:
+                    macro: finishInlineCaption
+                    args:
+                      seconds: 3.4
+                - include: { macro: restoreFrightsArtwork }
+                - wait: 3.6
               else:
                 - if:
-                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
-                      - include: { macro: hideFrightsArtwork }
-                      - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: -147
+                          scale: 100
+                      - Caption.setText:
+                          labelId: cue5
+                          style: narration
+                      - include:
+                          macro: finishInlineCaption
+                          args:
+                            seconds: 7
+                    else:
                       - if:
-                          condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
-                            - include:
-                                macro: showCardNarration
-                                args:
-                                  text: { ref: cue.captionText }
-                                  seconds: { ref: cue.cardSeconds }
-                          else:
                             - Caption.show:
                                 skin: CaptionBlank
-                                x: 0
+                                x: -192
                                 y: 0
-                                scale: { ref: cue.cardScale }
+                                scale: 82.88288288288288
                             - Caption.setText:
-                                text: { ref: cue.captionText }
-                                style: intertitle
+                                labelId: cue5Side
+                                style: side
                             - include:
                                 macro: finishInlineCaption
                                 args:
-                                  seconds: { ref: cue.cardSeconds }
-                      - include: { macro: restoreFrightsArtwork }
-                      - wait: { ref: cue.remainingSeconds }
+                                  seconds: 7
+                          else:
+                            - wait: 7
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - Voice.show:
+              skin: VoiceBlank
+              x: 181
+              y: 48
+              scale: 100
+          - Voice.say:
+              lineId: cue6Speech1
+              seconds: 7
+              styles:
+                - frightsMatsu
+              waitFor: advance
+          - Voice.hide: {}
+        else:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+              then:
+                - include: { macro: hideFrightsArtwork }
+                - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 0
+                    scale: 100
+                - Caption.setText:
+                    labelId: cue6
+                    style: intertitle
+                - include:
+                    macro: finishInlineCaption
+                    args:
+                      seconds: 3.4
+                - include: { macro: restoreFrightsArtwork }
+                - wait: 3.6
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: -147
+                          scale: 100
+                      - Caption.setText:
+                          labelId: cue6
+                          style: dialogue
+                      - include:
+                          macro: finishInlineCaption
+                          args:
+                            seconds: 7
                     else:
                       - if:
-                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
-                            - if:
-                                condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
-                                then:
-                                  - include:
-                                      macro: showBottomNarration
-                                      args:
-                                        text: { ref: cue.captionText }
-                                        seconds: { ref: cue.seconds }
-                                else:
-                                  - Caption.show:
-                                      skin: CaptionBlank
-                                      x: 0
-                                      y: -147
-                                      scale: { ref: cue.bottomScale }
-                                  - Caption.setText:
-                                      text: { ref: cue.captionText }
-                                      style: { ref: cue.kind }
-                                  - include:
-                                      macro: finishInlineCaption
-                                      args:
-                                        seconds: { ref: cue.seconds }
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: -192
+                                y: 0
+                                scale: 88.46153846153845
+                            - Caption.setText:
+                                labelId: cue6Side
+                                style: side
+                            - include:
+                                macro: finishInlineCaption
+                                args:
+                                  seconds: 7
                           else:
-                            - if:
-                                condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                                then:
-                                  - Caption.show:
-                                      skin: { ref: cue.verticalSkin }
-                                      x: -192
-                                      y: 0
-                                      scale: 100
-                                  - include:
-                                      macro: waitForVerticalCaption
-                                      args:
-                                        x: { ref: cue.markerX }
-                                        y: { ref: cue.markerY }
-                                        seconds: { ref: cue.seconds }
-                                else:
-                                  - wait: { ref: cue.seconds }
+                            - wait: 7

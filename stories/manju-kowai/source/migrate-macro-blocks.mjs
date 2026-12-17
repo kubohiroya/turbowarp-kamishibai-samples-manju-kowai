@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
-import {tmpdir} from 'node:os';
+import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -9,7 +8,7 @@ assert(appPath && input && output,
   'Usage: node migrate-macro-blocks.mjs APP_PATH INPUT.sb3 OUTPUT.sb3 [AUTHORING_RUNTIME.sb3|js]');
 
 const app = pathToFileURL(path.resolve(appPath) + path.sep);
-const [{createDsl4ProductionSourceFrontend, migrateDsl4EmbeddedYamlFile}, {readSb3}] = await Promise.all([
+const [{createDsl4ProductionSourceFrontend}, {readSb3, serializeSb3}] = await Promise.all([
   import(new URL('dist/builder/index.js', app)),
   import(new URL('dist/builder/sb3.js', app)),
 ]);
@@ -29,7 +28,7 @@ if (authoringBase) {
     new URL('scripts/sb3/dsl4-downloadable-release.ts', app)
   );
   runtimeExtensionSource = Buffer.from(await createDsl4RuntimeBundleSource({
-    profile: 'authoring', narrativeControlEnabled: true, actionMacrosEnabled: true,
+    profile: 'authoring', narrativeControlEnabled: true, actionMacrosEnabled: true, localizedStoryEnabled: true,
   })).toString('utf8');
 }
 assert(runtimeExtensionSource.includes('// Kamishibai capabilities: action-macros-v1'),
@@ -37,24 +36,38 @@ assert(runtimeExtensionSource.includes('// Kamishibai capabilities: action-macro
 
 const schema = JSON.parse(await readFile(new URL('schema/dsl-4.schema.json', app), 'utf8'));
 const sourceFrontend = createDsl4ProductionSourceFrontend(schema, {
-  actionMacrosEnabled: true,
+  actionMacrosEnabled: true, localizedStoryEnabled: true,
   narrativeControlEnabled: true,
 });
-// The authoring CLI writes each document's declarations as separate configuration hats, which the
-// legacy reader collects into the entry. Attach them to their own documents (assets-*.k4.yml,
-// actors.k4.yml) before migrating, as the App's block build does.
-const [{mergeKamishibaiConfigurationDeclarations}, {serializeSb3}] = await Promise.all([
-  import(new URL('dist/dsl4/embedded-yaml-include-views.js', app)),
-  import(new URL('dist/builder/sb3.js', app)),
-]);
-const authored = readSb3(await readFile(input));
-const scratch = await mkdtemp(path.join(tmpdir(), 'manju-migrate-'));
-const attached = path.join(scratch, 'attached.sb3');
-await writeFile(attached, serializeSb3(authored.archive,
-  mergeKamishibaiConfigurationDeclarations(authored.project)));
-// Keep macros enabled in the authoring runtime written into the work.
-const result = await migrateDsl4EmbeddedYamlFile({
-  input: attached, output, entryFile: 'manju-kowai.k4.yml',
-  runtimeExtensionSource, sourceFrontend, narrativeControlEnabled: true,
-}).finally(() => rm(scratch, {recursive: true, force: true}));
-console.log(`Migrated ${result.outputPath} (${result.report.documents.length} documents)`);
+// Use the same whole-project conversion as the App editor. The legacy author-block-dsl
+// command does not carry language tracks through the include graph.
+const [{buildKamishibaiGraphProjectViewCandidate}, {replaceGraphDocumentSource},
+  {sourceGraphDocumentId}, {kamishibaiEmbeddedYamlProviderId, kamishibaiProjectSchemaRepresentation},
+  {loadDsl4RuntimeComponent}, {dsl4CliDefaultLimits}] = await Promise.all([
+  'dist/dsl4/embedded-yaml-graph-views.js', 'dist/dsl4/embedded-yaml-graph-provider.js',
+  'dist/dsl4/embedded-yaml-source-graph.js', 'dist/dsl4/embedded-yaml-identity.js',
+  'dist/dsl4/runtime-artifact-loader.js', 'dist/builder/dsl4-cli-default-limits.js',
+].map(module => import(new URL(module, app))));
+assert(runtimeExtensionSource.includes('// Kamishibai capabilities: localized-labels-v1'),
+  'Use an authoring runtime with localized labels enabled.');
+const {archive, project} = readSb3(await readFile(input));
+const {sourceDocuments} = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
+const {entryPath, files} = sourceDocuments;
+const result = await buildKamishibaiGraphProjectViewCandidate({
+  project, source: files[entryPath].source,
+  reference: {providerId: kamishibaiEmbeddedYamlProviderId, documentId: sourceGraphDocumentId(sourceDocuments, entryPath)},
+  request: {kind: kamishibaiProjectSchemaRepresentation, direction: 'from-source'},
+}, {
+  frontend: sourceFrontend,
+  replaceSource: (candidate, id, source, related) =>
+    replaceGraphDocumentSource(candidate, id, source, sourceFrontend, true, related),
+});
+result.project.extensionURLs.kubohiroyakamishibai4 =
+  'data:text/javascript;base64,' + Buffer.from(runtimeExtensionSource).toString('base64');
+const bytes = serializeSb3(archive, result.project);
+const loaded = await loadDsl4RuntimeComponent(readSb3(bytes).project, sourceFrontend, {
+  ...dsl4CliDefaultLimits, localizedStoryEnabled: true,
+});
+assert(loaded.ok, JSON.stringify(loaded.diagnostics));
+await writeFile(output, bytes, {flag: 'wx'});
+console.log(`Built ${output} (${Object.keys(files).length} documents)`);

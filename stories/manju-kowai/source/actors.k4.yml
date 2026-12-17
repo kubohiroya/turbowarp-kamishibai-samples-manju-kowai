@@ -5,11 +5,19 @@ actors:
   TransitionOverlay: FadeBlack
   ImagineBackdrop: ImagineGradient
   ImagineFigure: ImagineSnake1
+  MenuGenre: MenuGenreBlank
+  MenuTitle: MenuTitleBlank
+  MenuHint: MenuHintBlank
   ModeBottom: ModeBottomSkin
+  MenuBottom: MenuBottomBlank
   ModeBubble: ModeBubbleSkin
+  MenuBubble: MenuBubbleBlank
   ModeLeft: ModeLeftSkin
+  MenuLeft: MenuLeftBlank
   ModeIntertitle: ModeIntertitleSkin
+  MenuIntertitle: MenuIntertitleBlank
   ModeHidden: ModeHiddenSkin
+  MenuHidden: MenuHiddenBlank
   Hachi: HachiGathering
   Kichi: KichiGathering
   Kuma: KumaGathering
