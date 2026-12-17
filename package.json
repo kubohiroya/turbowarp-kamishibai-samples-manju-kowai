@@ -1,6 +1,6 @@
 {
   "name": "turbowarp-kamishibai-samples-manju-kowai-publication",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "private": true,
   "type": "module",
   "description": "TurboWarp紙芝居「まんじゅうこわい」の生成と作品別 GitHub Pages",
@@ -28,7 +28,7 @@
   "devDependencies": {
     "@kubohiroya/turbowarp-kamishibai-site-navigation": "^0.4.0",
     "@kubohiroya/sb3-toolchain": "^0.35.3",
-    "@kubohiroya/turbowarp-bubble": "0.24.0",
+    "@kubohiroya/turbowarp-bubble": "0.25.1",
     "@kubohiroya/turbowarp-sb3-save-format": "0.8.6",
     "@kubohiroya/turbowarp-svg-text": "0.17.3",
     "@turbowarp/packager": "3.13.0",
