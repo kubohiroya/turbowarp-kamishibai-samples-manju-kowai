@@ -262,139 +262,145 @@ scenes:
                     scale: { ref: layout.EmptyTray_scale }
                 - EmptyTray.setLayer: front
     - wait: 2
-    - forEach:
-        as: cue
-        items:
-          - text: |-
-              松つぁんは、口のはしのあんこをぬぐい、
-              いかにも困った顔で、両手を広げます。⁠▼
-            kind: narration
-            captionText: |-
-              松つぁんは、口のはしのあんこをぬぐい、
-              いかにも困った顔で、両手を広げます。▼
-            seconds: 8
-            verticalSkin: Vertical6Line2
-            markerX: -204.25
-            markerY: -123.5
-            cardSeconds: 3.4
-            remainingSeconds: 4.6
-            bottomScale: 100
-            cardScale: 100
-            line1_text: |-
-              松つぁんは、口のはしのあんこをぬぐい、
-              いかにも困った顔で、両手を広げます。
-            line1_x: 0
-            line1_y: 0
-            line1_seconds: 8
-            line1_style: teaMatsu
-          - text: 松「そうさなあ。今はここらで……」⁠▼
-            kind: dialogue
-            captionText: 松「そうさなあ。今はここらで……」▼
-            seconds: 5
-            verticalSkin: Vertical6Line3
-            markerX: -192
-            markerY: -123.5
-            cardSeconds: 2.4
-            remainingSeconds: 2.6
-            bottomScale: 100
-            cardScale: 100
-            line1_text: そうさなあ。今はここらで……⁠▼
-            line1_x: 52
-            line1_y: 66
-            line1_seconds: 5
-            line1_style: teaMatsu
-        do:
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - Caption.show:
+              skin: NarrationPanel
+              x: 0
+              y: 128
+              scale: 100
+          - Caption.setLayer: front
+          - Caption.say:
+              lineId: cue2
+              seconds: 8
+              styles:
+                - NarrationAtTop
+              waitFor: advance
+          - Caption.hide: {}
+        else:
           - if:
-              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
-                - if:
-                    condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
-                    then:
-                      - include:
-                          macro: showNarration
-                          args:
-                            text: { ref: cue.text }
-                            seconds: { ref: cue.seconds }
-                    else:
-                      - include:
-                          macro: speak
-                          args:
-                            x: { ref: cue.line1_x }
-                            y: { ref: cue.line1_y }
-                            text: { ref: cue.line1_text }
-                            seconds: { ref: cue.line1_seconds }
-                            style: { ref: cue.line1_style }
+                - include: { macro: hideTeaArtwork }
+                - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 0
+                    scale: 87.70491803278688
+                - Caption.setText:
+                    labelId: cue2
+                    style: intertitle
+                - include:
+                    macro: finishInlineCaption
+                    args:
+                      seconds: 3.4
+                - include: { macro: restoreTeaArtwork }
+                - wait: 4.6
               else:
                 - if:
-                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
-                      - include: { macro: hideTeaArtwork }
-                      - stage: Intertitle
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: -147
+                          scale: 100
+                      - Caption.setText:
+                          labelId: cue2
+                          style: narration
+                      - include:
+                          macro: finishInlineCaption
+                          args:
+                            seconds: 8
+                    else:
                       - if:
-                          condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
-                            - include:
-                                macro: showCardNarration
-                                args:
-                                  text: { ref: cue.captionText }
-                                  seconds: { ref: cue.cardSeconds }
-                          else:
                             - Caption.show:
                                 skin: CaptionBlank
-                                x: 0
+                                x: -192
                                 y: 0
-                                scale: { ref: cue.cardScale }
+                                scale: 92.92929292929293
                             - Caption.setText:
-                                text: { ref: cue.captionText }
-                                style: intertitle
+                                labelId: cue2Side
+                                style: side
                             - include:
                                 macro: finishInlineCaption
                                 args:
-                                  seconds: { ref: cue.cardSeconds }
-                      - include: { macro: restoreTeaArtwork }
-                      - wait: { ref: cue.remainingSeconds }
+                                  seconds: 8
+                          else:
+                            - wait: 8
+    - if:
+        condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
+        then:
+          - Voice.show:
+              skin: VoiceBlank
+              x: 52
+              y: 66
+              scale: 100
+          - Voice.say:
+              lineId: cue3Speech1
+              seconds: 5
+              styles:
+                - teaMatsu
+              waitFor: advance
+          - Voice.hide: {}
+        else:
+          - if:
+              condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
+              then:
+                - include: { macro: hideTeaArtwork }
+                - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 0
+                    scale: 85.2589641434263
+                - Caption.setText:
+                    labelId: cue3
+                    style: intertitle
+                - include:
+                    macro: finishInlineCaption
+                    args:
+                      seconds: 2.4
+                - include: { macro: restoreTeaArtwork }
+                - wait: 2.6
+              else:
+                - if:
+                    condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                    then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: -147
+                          scale: 100
+                      - Caption.setText:
+                          labelId: cue3
+                          style: dialogue
+                      - include:
+                          macro: finishInlineCaption
+                          args:
+                            seconds: 5
                     else:
                       - if:
-                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
+                          condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
-                            - if:
-                                condition: { compare: { left: { ref: cue.kind }, operator: ==, right: narration } }
-                                then:
-                                  - include:
-                                      macro: showBottomNarration
-                                      args:
-                                        text: { ref: cue.captionText }
-                                        seconds: { ref: cue.seconds }
-                                else:
-                                  - Caption.show:
-                                      skin: CaptionBlank
-                                      x: 0
-                                      y: -147
-                                      scale: { ref: cue.bottomScale }
-                                  - Caption.setText:
-                                      text: { ref: cue.captionText }
-                                      style: { ref: cue.kind }
-                                  - include:
-                                      macro: finishInlineCaption
-                                      args:
-                                        seconds: { ref: cue.seconds }
+                            - Caption.show:
+                                skin: CaptionBlank
+                                x: -192
+                                y: 0
+                                scale: 92.92929292929293
+                            - Caption.setText:
+                                labelId: cue3Side
+                                style: side
+                            - include:
+                                macro: finishInlineCaption
+                                args:
+                                  seconds: 5
                           else:
-                            - if:
-                                condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
-                                then:
-                                  - Caption.show:
-                                      skin: { ref: cue.verticalSkin }
-                                      x: -192
-                                      y: 0
-                                      scale: 100
-                                  - include:
-                                      macro: waitForVerticalCaption
-                                      args:
-                                        x: { ref: cue.markerX }
-                                        y: { ref: cue.markerY }
-                                        seconds: { ref: cue.seconds }
-                                else:
-                                  - wait: { ref: cue.seconds }
+                            - wait: 5
     - forEach:
         as: layout
         items:
@@ -424,14 +430,18 @@ scenes:
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
         then:
-          - include:
-              macro: speak
-              args:
-                x: 52
-                y: 66
-                text: 熱いお茶が、一杯こわい⁠▼
-                seconds: 8
-                style: teaMatsu
+          - Voice.show:
+              skin: VoiceBlank
+              x: 52
+              y: 66
+              scale: 100
+          - Voice.say:
+              lineId: cue4Speech1
+              seconds: 8
+              styles:
+                - teaMatsu
+              waitFor: advance
+          - Voice.hide: {}
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
@@ -442,9 +452,9 @@ scenes:
                     skin: CaptionBlank
                     x: 0
                     y: 0
-                    scale: 100
+                    scale: 93.04347826086956
                 - Caption.setText:
-                    text: 松「熱いお茶が、一杯こわい」▼
+                    labelId: cue4
                     style: intertitle
                 - include:
                     macro: finishInlineCaption
@@ -462,7 +472,7 @@ scenes:
                           y: -147
                           scale: 100
                       - Caption.setText:
-                          text: 松「熱いお茶が、一杯こわい」▼
+                          labelId: cue4
                           style: dialogue
                       - include:
                           macro: finishInlineCaption
@@ -473,40 +483,52 @@ scenes:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
                             - Caption.show:
-                                skin: Vertical6Line4
+                                skin: CaptionBlank
                                 x: -192
                                 y: 0
-                                scale: 100
+                                scale: 88.46153846153845
+                            - Caption.setText:
+                                labelId: cue4Side
+                                style: side
                             - include:
-                                macro: waitForVerticalCaption
+                                macro: finishInlineCaption
                                 args:
-                                  x: -192
-                                  y: -101.5
                                   seconds: 8
                           else:
                             - wait: 8
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bubble } }
         then:
-          - include:
-              macro: showNarration
-              args:
-                text: |-
-                  長屋に笑い声がひびいて、
-                  湯のみの湯気が、ほそくのぼりました。⁠▼
-                seconds: 8
+          - Caption.show:
+              skin: NarrationPanel
+              x: 0
+              y: 128
+              scale: 100
+          - Caption.setLayer: front
+          - Caption.say:
+              lineId: cue5
+              seconds: 8
+              styles:
+                - NarrationAtTop
+              waitFor: advance
+          - Caption.hide: {}
         else:
           - if:
               condition: { compare: { left: { variable: captionMode }, operator: ==, right: Intertitle } }
               then:
                 - include: { macro: hideTeaAfterRevealArtwork }
                 - stage: Intertitle
+                - Caption.show:
+                    skin: CaptionBlank
+                    x: 0
+                    y: 0
+                    scale: 97.05215419501134
+                - Caption.setText:
+                    labelId: cue5
+                    style: intertitle
                 - include:
-                    macro: showCardNarration
+                    macro: finishInlineCaption
                     args:
-                      text: |-
-                        長屋に笑い声がひびいて、
-                        湯のみの湯気が、ほそくのぼりました。▼
                       seconds: 3.4
                 - include: { macro: restoreTeaAfterRevealArtwork }
                 - wait: 4.6
@@ -514,27 +536,33 @@ scenes:
                 - if:
                     condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
                     then:
+                      - Caption.show:
+                          skin: CaptionBlank
+                          x: 0
+                          y: -147
+                          scale: 100
+                      - Caption.setText:
+                          labelId: cue5
+                          style: narration
                       - include:
-                          macro: showBottomNarration
+                          macro: finishInlineCaption
                           args:
-                            text: |-
-                              長屋に笑い声がひびいて、
-                              湯のみの湯気が、ほそくのぼりました。▼
                             seconds: 8
                     else:
                       - if:
                           condition: { compare: { left: { variable: captionMode }, operator: ==, right: Left } }
                           then:
                             - Caption.show:
-                                skin: Vertical6Line5
+                                skin: CaptionBlank
                                 x: -192
                                 y: 0
-                                scale: 100
+                                scale: 92.92929292929293
+                            - Caption.setText:
+                                labelId: cue5Side
+                                style: side
                             - include:
-                                macro: waitForVerticalCaption
+                                macro: finishInlineCaption
                                 args:
-                                  x: -204.25
-                                  y: -130.5
                                   seconds: 8
                           else:
                             - wait: 8

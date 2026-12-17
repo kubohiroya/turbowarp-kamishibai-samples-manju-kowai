@@ -49,9 +49,12 @@ function installPoseExtension(project) {
   }
   const url = project.extensionURLs[id];
   const prefix = 'data:text/javascript;base64,';
-  if (!url?.startsWith(prefix) || !Buffer.from(url.slice(prefix.length), 'base64')
-    .includes('// Kamishibai capability: verified-pose-classifier-v1')) {
+  const code = url?.startsWith(prefix) && Buffer.from(url.slice(prefix.length), 'base64');
+  if (!code || !code.includes('// Kamishibai capability: verified-pose-classifier-v1')) {
     throw new Error('Use a work SB3 with verified pose support or run node pose/build.mjs first.');
+  }
+  if (!code.includes('// Kamishibai capability: localized-pose-ui-v1')) {
+    throw new Error('Run node pose/build.mjs to include the localized camera controls.');
   }
   if (!project.extensions.includes(id)) project.extensions.push(id);
 }

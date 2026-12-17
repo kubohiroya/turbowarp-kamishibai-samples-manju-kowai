@@ -6,31 +6,103 @@ scenes:
         sound: ManjuTheme
         loop: true
         volume: 26
+    - MenuGenre.show:
+        skin: MenuGenreBlank
+        x: -119
+        y: 116
+        scale: 100
+    - MenuGenre.setLayer: front
+    - MenuGenre.setText:
+        labelId: genre
+        style: menuHint
+    - MenuTitle.show:
+        skin: MenuTitleBlank
+        x: 123
+        y: 141
+        scale: 100
+    - MenuTitle.setLayer: front
+    - MenuTitle.setText:
+        labelId: title
+        style: menuTitle
+    - MenuHint.show:
+        skin: MenuHintBlank
+        x: 123
+        y: 118
+        scale: 100
+    - MenuHint.setLayer: front
+    - MenuHint.setText:
+        labelId: hint
+        style: menuHint
     - ModeBottom.show:
         skin: ModeBottomSkin
         x: 123
         y: 73
         scale: 100
+    - MenuBottom.show:
+        skin: MenuBottomBlank
+        x: 112
+        y: 73
+        scale: 100
+    - MenuBottom.setLayer: front
+    - MenuBottom.setText:
+        labelId: ModeBottom
+        style: menuDefault
     - ModeBubble.show:
         skin: ModeBubbleSkin
         x: 123
         y: 27
         scale: 100
+    - MenuBubble.show:
+        skin: MenuBubbleBlank
+        x: 112
+        y: 27
+        scale: 100
+    - MenuBubble.setLayer: front
+    - MenuBubble.setText:
+        labelId: ModeBubble
+        style: menuOption
     - ModeLeft.show:
         skin: ModeLeftSkin
         x: 123
         y: -19
         scale: 100
+    - MenuLeft.show:
+        skin: MenuLeftBlank
+        x: 112
+        y: -19
+        scale: 100
+    - MenuLeft.setLayer: front
+    - MenuLeft.setText:
+        labelId: ModeLeft
+        style: menuOption
     - ModeIntertitle.show:
         skin: ModeIntertitleSkin
         x: 123
         y: -65
         scale: 100
+    - MenuIntertitle.show:
+        skin: MenuIntertitleBlank
+        x: 112
+        y: -65
+        scale: 100
+    - MenuIntertitle.setLayer: front
+    - MenuIntertitle.setText:
+        labelId: ModeIntertitle
+        style: menuOption
     - ModeHidden.show:
         skin: ModeHiddenSkin
         x: 123
         y: -111
         scale: 100
+    - MenuHidden.show:
+        skin: MenuHiddenBlank
+        x: 112
+        y: -111
+        scale: 100
+    - MenuHidden.setLayer: front
+    - MenuHidden.setText:
+        labelId: ModeHidden
+        style: menuOption
     - broadcastMessageAndWait: manjuPoseOffer
     - broadcastMessageAndWait: manjuSubtitleSettings
     - broadcastMessageAndWait: manjuPoseCloseOffer

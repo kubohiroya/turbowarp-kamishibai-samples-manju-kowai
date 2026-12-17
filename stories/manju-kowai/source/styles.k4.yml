@@ -1,5 +1,29 @@
 # Generated from story-text.json by prepare.mjs.
 textStyles:
+  menuTitle:
+    background: "#00000000"
+    color: "#FFF2DD"
+    font: sans-serif
+    size: 134
+    align: center
+  menuHint:
+    background: "#00000000"
+    color: "#DBBA94"
+    font: sans-serif
+    size: 77
+    align: center
+  menuOption:
+    background: "#00000000"
+    color: "#FFF2DD"
+    font: sans-serif
+    size: 95
+    align: center
+  menuDefault:
+    background: "#00000000"
+    color: "#2C1C15"
+    font: sans-serif
+    size: 95
+    align: center
   narration:
     background: "#4A4A4A"
     color: "#FFF1D8"
@@ -11,6 +35,12 @@ textStyles:
     color: "#FFFBF3"
     font: sans-serif
     size: 115
+    align: center
+  side:
+    background: "#00000000"
+    color: "#FFF2DD"
+    font: sans-serif
+    size: 100
     align: center
   bubble:
     color: "#251B17"
@@ -39,31 +69,10 @@ bubbleStyles:
     placement: HEADER_LIKE
     visualStyle: NO_BUBBLE
     textStyle: narration
-  NarrationAtBottom:
-    placement: FOOTER_LIKE
-    visualStyle: NO_BUBBLE
-    textStyle: narration
-    maxWidth: 440
-  NarrationOnCard:
-    placement: CENTER
-    visualStyle: NO_BUBBLE
-    textStyle: intertitle
-    maxWidth: 420
   InlineCaptionAdvance:
     placement: CENTER
     visualStyle: NO_BUBBLE
     textStyle: captionAdvanceBlank
-  VerticalMarker:
-    placement: down
-    distance: 0
-    tailLength: 1
-    visualStyle: NO_BUBBLE
-    textStyle: captionAdvanceBlank
-    continueIndicator:
-      frames:
-        - DialogueNextA
-        - DialogueNextB
-      frameIntervalSeconds: 0.24
   Dialogue:
     textStyle: bubble
     textLocale: ja

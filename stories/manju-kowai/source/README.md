@@ -4,19 +4,21 @@
 
 ## 上演する
 
+タイトル画面の「設定」→「作品の言語」→「字幕」で「日本語」または「英語」を選び、設定を閉じてから上演を始めます。英語の画面では「Config」から選べます。初回はブラウザーの言語設定を優先し、対応する言語がなければ日本語になります。字幕の言語に合わせて、開始後の字幕選択メニュー、カメラ参加ボタン、全6場面のナレーションと台詞が切り替わります。音声の吹き替えはありません。字幕を消して読むときは、開始後の「字幕の表示」で「字幕なし」（5）を選んでください。
+
 - Web版では「紙芝居を始める」を押し、「字幕の表示」で希望の形式を選びます。形式をクリック、タップ、または数字キーの1〜5で選ぶと上演が始まります。
 - SB3版はTurboWarpで開き、緑の旗を押してから「紙芝居を始める」を押します。拡張機能の確認が出た場合は、プロジェクトに同梱されたTurboWarp紙芝居の実行を許可します。
 - 一度見終えた場面では、右矢印キーで待ち時間を切り上げられます。スペースキーは再生・一時停止を切り替えます。初めて見る場面は、App 4.0.103 の視聴済み判定に従って通常の速度で進みます。
 - 字幕の形式はその回の上演を通して使われます。終演カードのあとにタイトルへ戻り、次の上演で別の形式を選べます。カメラなしで上演できます。
 - ▼が表示されたら、舞台をクリック・タップするか Enter を押すと、台詞や地の文を先へ送れます。横書きでは、▼は本文の最終行に続けて表示されます。吹き出しの文字送り中は、同じ操作で全文が表示されます。操作しない場合は、設定された時間で自動的に進みます。
 
-| 字幕の設定 | 見え方 |
-| --- | --- |
-| 画面下の字幕 | 絵の下に横書きの字幕を表示します。 |
-| 吹き出し | 台詞は画面上方の吹き出しに入り、尻尾が話者を指します。地の文も上方に表示します。 |
-| 左縁の縦字幕 | 左側の余白に縦書きの字幕を表示します。 |
-| 活動写真風 | 字幕だけの画面を短く挟み、絵に戻ります。 |
-| 字幕なし | 絵と場面の間だけで上演します。 |
+| 字幕の表示 | Subtitle style | 見え方 |
+| --- | --- | --- |
+| 画面下の字幕 | Bottom subtitles | 絵の下に横書きの字幕を表示します。 |
+| 吹き出し | Speech bubbles | 台詞は画面上方の吹き出しに入り、尻尾が話者を指します。地の文も上方に表示します。 |
+| 左縁の縦字幕 | Left-side subtitles | 左側の余白に日本語は縦書き、英語は単語ごとに折り返した横書きで表示します。 |
+| 活動写真風 | Silent film cards | 字幕だけの画面を短く挟み、絵に戻ります。 |
+| 字幕なし | No subtitles | 絵と場面の間だけで上演します。 |
 
 ## 場面と演じ方
 
@@ -37,7 +39,11 @@ Web版をiPadなどのタッチ端末で上演するときは、舞台の左端�
 
 ### 観客がポーズをまねる
 
-字幕を選ぶ画面の左下で「カメラでポーズ参加」をオンにします。吉・八・熊・松つぁんの台詞のあとに、それぞれのポーズ案内が出ます。「次へ」を押すか、映像と判定の準備ができてから45秒待つと上演が続きます。カメラの初期設定はオフです。
+字幕を選ぶ画面の左下で「カメラでポーズ参加」（Pose on camera）をオンにします。吉・八・熊・松つぁんの台詞のあとに、それぞれのポーズ案内が出ます。「次へ」（Skip）を押すか、映像と判定の準備ができてから45秒待つと上演が続きます。カメラの初期設定はオフです。
+
+ポーズ案内も作品の字幕言語に従います。英語では「Copy Hachi’s pose」のようにまねる人物と動作を示し、「Hold it!」が出たら姿勢を保ちます。「✓ Got it!」が出たら成功です。上段の「Progress」は成立までの進み具合、下段の「Pose confidence」は各ポーズの信頼度です。字幕形式で「No subtitles」を選んだ場合も、カメラ参加中は操作案内が表示されます。
+
+ポーズ案内と読み上げ用ラベルの訳文は [pose/language.mjs](pose/language.mjs) で編集します。編集画面のポーズ拡張ブロックには、エディターの言語設定を使います。
 
 - 吉は片手を胸から肩の高さに上げ、小さく左右に動かします。
 - 八は片手で首元を押さえ、もう一方の手を頭上で横に払います。
@@ -74,9 +80,11 @@ Web版をiPadなどのタッチ端末で上演するときは、舞台の左端�
 
 ## 編集用素材
 
-[manju-kowai.k4.yml](manju-kowai.k4.yml) は親台本です。素材・人物・文字と吹き出しの書式の定義（`assets-*.k4.yml`・[actors.k4.yml](actors.k4.yml)・[styles.k4.yml](styles.k4.yml)）、設定画面、扉絵、本編6場面のYAML（`scene-*.k4.yml`）と [共通演出](common-effects.k4.yml) を `include` します。ブロック台本版で1本のスクリプトが長くなりすぎないよう（定義は50ブロック以下を目安）、素材は種類ごとに、衣装は40件ずつに分けています。字幕、吹き出し、壁の影などは、場面中の引数付き `include` で共通演出を呼び出します。SB3にも各文書を収録しています。各場面では、字幕形式に応じた人物・小物の配置を一覧で定義し、通常の台詞は表示手順を共有します。ポーズ、仕掛け、暗転やクロスフェードは該当する場面の台本に記載しています。絵と字幕スプライトの素材は [assets](assets/) に入っています。台詞、字幕の秒数、各場面の絵を編集できます。再生用SB3は公開済みのTurboWarp紙芝居 App 4.0.103をベースにし、字幕、設定ボタン、人物、小物のスプライト、台本、絵を同梱しています。[App 4.0.103の公開情報](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.103)
+[manju-kowai.k4.yml](manju-kowai.k4.yml) は親台本です。素材・人物・文字と吹き出しの書式の定義（`assets-*.k4.yml`・[actors.k4.yml](actors.k4.yml)・[styles.k4.yml](styles.k4.yml)）、設定画面、扉絵、本編6場面のYAML（`scene-*.k4.yml`）と [共通演出](common-effects.k4.yml) を `include` します。ブロック台本版で1本のスクリプトが長くなりすぎないよう（定義は50ブロック以下を目安）、素材は種類ごとに、衣装は40件ずつに分けています。字幕、吹き出し、壁の影などは、場面中の引数付き `include` で共通演出を呼び出します。SB3にも各文書を収録しています。各場面では、字幕形式に応じた人物・小物の配置を一覧で定義し、各台詞は場面内のIDで日英の言語稿を参照します。ポーズ、仕掛け、暗転やクロスフェードは該当する場面の台本に記載しています。絵と字幕スプライトの素材は [assets](assets/) に入っています。台詞、字幕の秒数、各場面の絵を編集できます。再生用SB3は公開済みのTurboWarp紙芝居 App 4.0.103をベースにし、字幕、設定ボタン、人物、小物のスプライト、台本、絵を同梱しています。[App 4.0.103の公開情報](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.103)
 
-全形式に台詞の変更を反映する場合は、[story-text.json](story-text.json) を編集し、[prepare.mjs](prepare.mjs) で台本と字幕画像を再生成します。再生成には Node.js 24 以降、`yaml`、`fflate`、`@kubohiroya/turbowarp-bubble@0.22.4`、`@kubohiroya/turbowarp-svg-text@0.17.0`、ImageMagick が必要です。日本語フォントのファイルを指定する場合は `KAMISHIBAI_JAPANESE_FONT` を設定します。
+全形式のナレーションと台詞は [story-text.json](story-text.json) で編集します。`text` は日本語、`en` は英語です。ナレーションの英訳には文字列を、台詞の英訳には日本語で登場する話者の順に一人ずつ文字列を入れた配列を使います。話者名は生成時に付くので英訳には含めません。
+
+[prepare.mjs](prepare.mjs) で共通台本と[日本語稿](tracks/ja.k4.yml)・[英語稿](tracks/en.k4.yml)を再生成します。「灯台に火をともす」と同様に、各言語稿は `lines.k4.yml` と `labels.k4.yml` を取り込みます。吹き出しと上部の地の文は `say.lineId`、画面下・活動写真風・左縁は `setText.labelId` で参照します。左縁の表示用に文を組み直したラベルには、末尾に `Side` が付きます。再生成には Node.js 24 以降、リポジトリの依存パッケージと ImageMagick が必要です。日本語フォントのファイルを指定する場合は `KAMISHIBAI_JAPANESE_FONT` を設定します。
 
 吹き出しモード用の絵は、上方に空や壁の余白を残した構図です。 [assets/layers](assets/layers/) には各場面の背景JPEGと、松・吉・八・熊それぞれの透過PNGがあります。 [assets/props](assets/props/) には戸板、行灯、お茶、草履、枕、寝具、お盆、まんじゅうの透過PNGがあります。背景はTurboWarpの背景、人物と小物はそれぞれ別のスプライトのコスチュームとして収録しており、TurboWarpのエディターでも差し替えられます。 第1場面の井戸と桶は、路地の背景の左手前に描き込んでいます。
 
@@ -84,25 +92,33 @@ Web版をiPadなどのタッチ端末で上演するときは、舞台の左端�
 
 吹き出しの位置は、`story-text.json` の各場面にある `voices` で調整できます。`anchor` は絵の左上を基準とした480×360の座標です。`placement` は上が0度、右が90度です。人物の位置を変えたときは、吹き出し本体と尻尾が顔から離れるよう `anchor`、`distance`、`tailLength`、必要に応じて `offset` を調整します。
 
-シーン別YAMLを編集したら、公開Appのソースをチェックアウトし、同じ版の公開ベースSB3と素材入り作品SB3を用意します。作品の再生成スクリプトは、公開ベースに人物・背景・音声を取り込み、同じAppソースからマクロ対応ランタイムを生成します。台詞と字幕画像を `story-text.json` から作り直すときだけ、先に `node prepare.mjs` を実行してください。画像ファイルを差し替えた場合は `install-layers.mjs` で新しい画像を素材入りSB3に反映します。背景は960×720のJPEG、人物と小物は透過PNGで用意してください。ここでは `/path/to/app` をApp 4.0.103のCLIがあるパッケージルートに置き換えます。
+字幕選択メニューは `prepare.mjs` の `modes` と `labels.settings` から生成します。操作説明と5つの選択肢は、[設定画面の台本](scene-settings.k4.yml) の `setText.labelId` で日英の言語稿を参照します。ボタンの枠と数字は共通です。数字キーはボタン側で受け付け、文字をクリックしたときも同じ選択になるようにしています。
+
+### 日英の台本を試す
+
+下記のポーズ拡張用の依存パッケージと `MANJU_POSE_MODULES` を用意します。リポジトリのルートで依存パッケージと公開済みの入力を用意し、`TURBOWARP_KAMISHIBAI_APP_ROOT` に `app-release.json` 指定のビルド済み App のパスを設定します。言語稿を含む全ての文書を、App のエディターと同じ一括変換で編集可能なブロックにします。試写版は公開用のロックや入力の SB3 を変更しません。
 
 ```sh
-node build-macro-sb3.mjs /path/to/app ../manju-kowai-4.0.sb3 ../manju-kowai-edited.sb3 /path/to/kamishibai-4.0.103.sb3
+pnpm fetch:inputs
+src=stories/manju-kowai/source
+app="$TURBOWARP_KAMISHIBAI_APP_ROOT"
+mkdir -p .tmp
+work=$(mktemp -d .tmp/manju-preview.XXXXXX)
+node "$src/prepare.mjs"
+node "$src/pose/build.mjs" "$MANJU_POSE_MODULES"
+node --test scripts/manju-localization.test.ts
+node "$src/build-macro-sb3.mjs" "$app" stories/manju-kowai/manju-kowai-4.0.sb3 \
+  "$work/manju-kowai-4.0.sb3" app-base/kamishibai-4.0.103.sb3
+node "$src/migrate-macro-blocks.mjs" "$app" "$work/manju-kowai-4.0.sb3" \
+  "$work/manju-kowai-blocks-4.0.sb3"
+node stories/manju-kowai/build.ts dist/english-preview --preview="$work"
 ```
 
-ブロック台本版を作るには、上で生成したSB3を土台に、シーン別YAMLを編集可能なブロックへ変換します。親台本の include ブロックが場面別の文書を参照します。変換時は同じ公開Appのソースから、マクロ対応の編集ランタイムを生成します。
-
-```sh
-node /path/to/app/bin/turbowarp-kamishibai.mjs author-block-dsl --action-macros \
-  --input manju-kowai.k4.yml --base ../manju-kowai-edited.sb3 \
-  --output ../manju-kowai-blocks-authoring.sb3 --max-source-bytes 262144
-node migrate-macro-blocks.mjs /path/to/app ../manju-kowai-blocks-authoring.sb3 \
-  ../manju-kowai-edited-blocks.sb3
-```
+`dist/english-preview/` に2種類のSB3と編集素材ZIPができます。Web版は `web-4.0/index.html` と `web-blocks-4.0/index.html` です。シーン別YAMLを直接編集したときは、編集を上書きしないように `prepare.mjs` を省きます。背景は960×720のJPEG、人物と小物は透過PNGで用意します。
 
 生成元の公開タグ、コミット、配布SB3・CLI・再生ランタイムのハッシュ、認識モデルのURLとハッシュ、成果物のハッシュは [build-provenance.json](build-provenance.json) に記録しています。
 
-ポーズの判定と参加画面のソースは [pose](pose/) にあります。同梱の作品SB3から再生成する場合は、収録済みのポーズ拡張機能が使われます。拡張機能を作り直す場合は、Node.js 24 以降、ImageMagick、`esbuild`、`@tensorflow/tfjs@4.22.0`、`@tensorflow-models/posenet@2.2.2`、`@teachablemachine/pose@0.8.6`、`@kubohiroya/turbowarp-teachable-machine@4.4.0` をインストールし、`node pose/build.mjs` を実行します。
+ポーズの判定と参加画面のソースは [pose](pose/) にあります。カメラ参加の表示には [言語設定](pose/language.mjs) を使います。試写前にポーズ拡張を生成するため、Node.js 24 以降、ImageMagick、`esbuild`、`@tensorflow/tfjs@4.22.0`、`@tensorflow-models/posenet@2.2.2`、`@teachablemachine/pose@0.8.6`、`@kubohiroya/turbowarp-teachable-machine@4.4.0` を用意します。`MANJU_POSE_MODULES` にこれらのパッケージをインストールした `node_modules` の絶対パスを設定してください。
 
 ### BGMを含めて再生成する
 

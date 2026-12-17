@@ -16,6 +16,8 @@ TurboWarp 紙芝居の作品ソース、ビルド、GitHub Pages の公開設定
 
 ## ローカルビルド
 
+日英のナレーションと台詞を試すには、[日英の台本を試す](stories/manju-kowai/source/README.md#日英の台本を試す) の手順で試写版を生成します。タイトル画面の「設定」→「作品の言語」→「字幕」で切り替えます。以下の公開用ビルドでは、`sb3-assets.json` に記録された配布済みの作品を使います。
+
 `.nvmrc` の Node.js と `package.json` の pnpm を使います。`app-release.json` が指すコミットで App をチェックアウトし、App で `pnpm install --frozen-lockfile` と `pnpm run build:lib` を実行します。
 
 ```sh

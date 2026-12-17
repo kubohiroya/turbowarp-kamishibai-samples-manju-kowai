@@ -15,3 +15,4 @@ seat-*.tm
 
 # Generated excerpts from the separately licensed Manju BGM.
 /stories/manju-kowai/source/assets/music/
+/stories/manju-kowai/source/pose/extension.bundle.js

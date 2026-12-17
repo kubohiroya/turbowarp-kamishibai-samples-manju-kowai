@@ -22,8 +22,13 @@ interface Artifact {
 
 export async function buildManjuKowai(
   outputDirectory: string,
-  {fetchAssets = false, writeLock = false}: {fetchAssets?: boolean; writeLock?: boolean} = {},
+  {fetchAssets = false, writeLock = false, previewDirectory}: {
+    fetchAssets?: boolean;
+    writeLock?: boolean;
+    previewDirectory?: string;
+  } = {},
 ): Promise<string> {
+  assert(!(previewDirectory && writeLock), 'Preview builds must keep the published lock intact.');
   const sourceDirectory = path.join(storyDirectory, 'source');
   const lockFilename = 'dsl4-artifacts.lock.json';
   const lock = JSON.parse(await readFile(path.join(storyDirectory, lockFilename), 'utf8')) as {
@@ -36,22 +41,27 @@ export async function buildManjuKowai(
   const provenance = JSON.parse(await readFile(path.join(sourceDirectory, 'build-provenance.json'), 'utf8')) as {
     app: {version: string; commit: string};
     outputs: Artifact[];
-    poseParticipation: {modelFiles: {url: string}[]; classifier: {url: string; browserUrl: string; verifiedFiles: {name: string; sha256: string; size: number; url: string}[]}};
+    poseParticipation: {sha256: string; modelFiles: {url: string}[]; classifier: {url: string; browserUrl: string; verifiedFiles: {name: string; sha256: string; size: number; url: string}[]}};
   };
   assert.equal(lock.runtime.version, provenance.app.version);
   assert.equal(lock.runtime.commit, provenance.app.commit);
   const classifier = provenance.poseParticipation.classifier;
+  if (previewDirectory || writeLock) {
+    const bundle = await readFile(path.join(sourceDirectory, 'pose/extension.bundle.js'));
+    provenance.poseParticipation.sha256 = createHash('sha256').update(bundle).digest('hex');
+  }
+  assert(currentClassifier, 'The story must specify a pose classifier.');
   assert.equal(classifier.url, currentClassifier.releaseUrl);
   assert.equal(classifier.browserUrl, currentClassifier.browserUrl);
   assert.deepEqual(classifier.verifiedFiles, currentClassifier.files.map(({path, sha256, size}) => ({
-    name: path, url: new URL(path, currentClassifier.releaseUrl).href, sha256, size,
+    name: path, url: new URL(path, classifier.url).href, sha256, size,
   })));
   const formats = [
     {project: 'output', web: 'web', outputDirectory: 'web-4.0'},
     {project: 'blocks', web: 'blocksWeb', outputDirectory: 'web-blocks-4.0'},
   ] as const;
 
-  if (fetchAssets) {
+  if (fetchAssets && !previewDirectory) {
     const storyPath = path.relative(projectRoot, storyDirectory).split(path.sep).join('/');
     await fetchSb3Assets({paths: formats.map(({project}) => path.posix.join(storyPath, lock[project].path))});
   }
@@ -65,12 +75,17 @@ export async function buildManjuKowai(
 
   await mkdir(path.join(outputDirectory, 'assets/dialogue'), {recursive: true});
   await Promise.all([
+    cp(path.join(sourceDirectory, 'tracks'), path.join(outputDirectory, 'tracks'), {recursive: true}),
     ...formats.map(async ({project: key}) => {
       const project = lock[key];
-      const sb3 = await readFile(path.join(storyDirectory, project.path));
+      const sb3 = await readFile(path.join(previewDirectory ?? storyDirectory, project.path));
       const projectEntry = unzipSync(sb3)['project.json'];
       assert(projectEntry, `${project.path} must contain project.json.`);
       const scratch = JSON.parse(strFromU8(projectEntry)) as {
+        extensionURLs: {manjupose: string};
+        extensionStorage: {kubohiroyakamishibai4: {components: {kubohiroyakamishibairuntime4: {
+          sourceDocuments: {files: Record<string, {source: string}>};
+        }}}};
         targets: {
           isStage: boolean;
           blocks: Record<string, {
@@ -82,6 +97,18 @@ export async function buildManjuKowai(
       };
       const stage = scratch.targets.find(({isStage}) => isStage);
       assert(stage, `${project.path} must have a Stage.`);
+      const poseBundle = Buffer.from(scratch.extensionURLs.manjupose.split(',')[1]!, 'base64');
+      assert.equal(createHash('sha256').update(poseBundle).digest('hex'), provenance.poseParticipation.sha256,
+        `${project.path} must use the recorded pose extension.`);
+      if (previewDirectory) {
+        const {files} = scratch.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4.sourceDocuments;
+        for (const pattern of ['*.k4.yml', 'tracks/**/*.k4.yml']) {
+          for await (const file of glob(pattern, {cwd: sourceDirectory})) {
+            assert.equal(files[file.split(path.sep).join('/')]?.source, await readFile(path.join(sourceDirectory, file), 'utf8'),
+              `${project.path} must contain the current ${file}.`);
+          }
+        }
+      }
       const offer = stage.blocks.manjuPoseOfferAction?.inputs;
       assert.equal(offer?.MODEL_URL?.[1]?.[1], classifier.url,
         `${project.path} must use the declared classifier when the camera is enabled.`);
@@ -94,12 +121,16 @@ export async function buildManjuKowai(
           'Author the YAML documents as native blocks before migrating the macro runtime.');
         assert(blocks.some((block) => block?.opcode?.endsWith('__scene')),
           'The block SB3 must contain editable scene blocks.');
+        if (previewDirectory) {
+          for (const name of ['localizationTrack', 'localizedLine', 'localizedLabel'])
+            assert(blocks.some(block => block.opcode?.endsWith('__' + name)), `Missing editable ${name} blocks.`);
+        }
       }
       const arranged = arrangeSb3(sb3);
       const record = {path: project.path, size: arranged.length, sha256: createHash('sha256').update(arranged).digest('hex')};
       // The previous release may still be the input until the arranged SB3 is published.
       const inputMatches = sb3.length === project.size && createHash('sha256').update(sb3).digest('hex') === project.sha256;
-      if (writeLock && inputMatches) {
+      if (previewDirectory || (writeLock && inputMatches)) {
         lock[key] = record;
       } else {
         assert.deepEqual(record, project, `${project.path} after arrangement differs from its artifact lock.`);
@@ -164,11 +195,11 @@ export async function buildManjuKowai(
     assert(web.enabled);
     const {path: filename, size, sha256} = web.output;
     const record = {path: filename, size, sha256};
-    if (writeLock) lock[format.web] = record;
+    if (previewDirectory || writeLock) lock[format.web] = record;
     else assert.deepEqual(record, lock[format.web]);
   }
   const outputs = formats.flatMap(({project, web}) => [lock[project], lock[web]]);
-  if (writeLock) provenance.outputs = outputs;
+  if (previewDirectory || writeLock) provenance.outputs = outputs;
   else assert.deepEqual(outputs, provenance.outputs);
 
   const provenanceBytes = Buffer.from(`${JSON.stringify(provenance, null, 2)}\n`);
@@ -194,5 +225,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const output = args.find((arg) => !arg.startsWith('--'));
   const outputDirectory = path.resolve(output ?? path.join(projectRoot, '.tmp/work-packages/manju-kowai'));
-  await buildManjuKowai(outputDirectory, {fetchAssets: true, writeLock: args.includes('--write-lock')});
+  const previewDirectory = args.find(arg => arg.startsWith('--preview='))?.slice('--preview='.length);
+  await buildManjuKowai(outputDirectory, {fetchAssets: true, writeLock: args.includes('--write-lock'), previewDirectory});
 }
