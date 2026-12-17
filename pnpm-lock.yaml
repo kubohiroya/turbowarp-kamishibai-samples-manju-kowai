@@ -19,8 +19,8 @@ importers:
         specifier: ^0.35.3
         version: 0.35.3
       '@kubohiroya/turbowarp-bubble':
-        specifier: 0.24.0
-        version: 0.24.0
+        specifier: 0.25.1
+        version: 0.25.1
       '@kubohiroya/turbowarp-kamishibai-site-navigation':
         specifier: ^0.4.0
         version: 0.4.0
@@ -129,8 +129,8 @@ packages:
       '@kubohiroya/turbowarp-runtime-expression':
         optional: true
 
-  '@kubohiroya/turbowarp-bubble@0.24.0':
-    resolution: {integrity: sha512-9MAp7ZlTqo3s1jhYPgibA0sP6Jev/PyrcxJn71VtIAPPM8/6rCOSuDNB+hIQB9zxmwxbkb1BO24FyKy8McO83A==}
+  '@kubohiroya/turbowarp-bubble@0.25.1':
+    resolution: {integrity: sha512-aUPEmHEJTxq38t0qtC3r/N1efy9u8j6j/+lgCIF/JwNMoOr7ovqKgJLXGE8A1la2JuDmZ+z6Pu8OxJaueVWpiw==}
     engines: {node: ^22.18.0 || >=24}
     peerDependencies:
       '@kubohiroya/turbowarp-asset-cache': ^0.10.3
@@ -1030,7 +1030,7 @@ snapshots:
       '@cto.af/linebreak': 4.0.3
       '@kubohiroya/turbowarp-svg-text': 0.17.3
 
-  '@kubohiroya/turbowarp-bubble@0.24.0':
+  '@kubohiroya/turbowarp-bubble@0.25.1':
     dependencies:
       '@cto.af/linebreak': 4.0.3
       '@kubohiroya/turbowarp-svg-text': 0.17.3
