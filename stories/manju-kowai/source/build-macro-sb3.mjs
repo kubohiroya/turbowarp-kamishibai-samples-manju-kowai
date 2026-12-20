@@ -1,3 +1,7 @@
+import {createHash} from 'node:crypto';
+import {readAppRelease} from '../../../scripts/app-dependency.ts';
+import {bindRuntime} from '../../../scripts/kamishibai-loader.ts';
+import {readRuntime} from '../../../scripts/release-runtime.ts';
 import {installLayers, prepareManjuBgmSource} from './install-layers.mjs';
 import {refreshPoseOfferInputs} from './pose/install.mjs';
 import assert from 'node:assert/strict';
@@ -7,7 +11,7 @@ import {pathToFileURL} from 'node:url';
 import {parse} from 'yaml';
 
 const [appPath, basePath, outputPath, releaseBasePath] = process.argv.slice(2);
-assert(appPath && basePath && outputPath, 'Usage: node build-macro-sb3.mjs APP_PATH WORK_ASSETS.sb3 OUTPUT.sb3 [APP_RELEASE.sb3]');
+assert(appPath && basePath && outputPath && releaseBasePath, 'Usage: node build-macro-sb3.mjs APP_PATH WORK_ASSETS.sb3 OUTPUT.sb3 APP_RELEASE.sb3');
 assert.notEqual(path.resolve(basePath), path.resolve(outputPath), 'Use a separate output SB3.');
 
 const app = pathToFileURL(path.resolve(appPath) + path.sep);
@@ -25,9 +29,12 @@ const [{buildDsl4RuntimeComponent, createDsl4ProductionSourceFrontend},
 
 const work = readSb3(await readFile(basePath));
 prepareManjuBgmSource(work.archive, work.project);
-const base = releaseBasePath ? readSb3(await readFile(releaseBasePath)) : work;
+const {version, artifact} = await readAppRelease();
+const bytes = await readFile(releaseBasePath);
+assert.equal(createHash('sha256').update(bytes).digest('hex'), artifact.sha256);
+const base = readSb3(bytes);
 const {archive, project} = base;
-if (releaseBasePath) {
+{
   const sourceStage = work.project.targets.find(target => target.isStage);
   const stage = project.targets.find(target => target.isStage);
   assert(stage && sourceStage, 'Both projects must have a Stage.');
@@ -75,21 +82,10 @@ for (const name of Object.keys(actors).filter(name => name.startsWith('Menu'))) 
 }
 refreshPoseOfferInputs(project);
 const baseSb3Bytes = serializeSb3(archive, project);
-const runtime = project.extensionURLs?.kubohiroyakamishibai4;
-const prefix = 'data:text/javascript;base64,';
-assert(runtime?.startsWith(prefix), 'Use an SB3 with the App runtime embedded.');
-const runtimeExtensionSource = releaseBasePath
-  ? Buffer.from(await (await fromApp('scripts/sb3/dsl4-downloadable-release.ts')).createDsl4RuntimeBundleSource({
-      profile: 'playback', narrativeControlEnabled: true, actionMacrosEnabled: true, localizedStoryEnabled: true,
-    })).toString('utf8')
-  : Buffer.from(runtime.slice(prefix.length), 'base64').toString('utf8');
-assert(runtimeExtensionSource.includes('// Kamishibai capabilities: action-macros-v1'),
-  'Use a work SB3 with the App 4.0 action macros enabled.');
-
-assert(runtimeExtensionSource.includes('// Kamishibai capabilities: localized-labels-v1'),
-  'Use an App runtime with localized labels enabled.');
-
+const {source: runtimeExtensionSource, spec} = await readRuntime(appPath, version, 'playback');
 const projectRoot = import.meta.dirname;
+assert.match(runtimeExtensionSource, /^\/\/ Kamishibai capabilities: action-macros-v1$/mu);
+assert(runtimeExtensionSource.includes('localized-labels-v1'));
 const schema = JSON.parse(await readFile(new URL('schema/dsl-4.schema.json', app), 'utf8'));
 const sourceFrontend = createDsl4ProductionSourceFrontend(schema, {
   actionMacrosEnabled: true, localizedStoryEnabled: true,
@@ -115,9 +111,11 @@ const built = await buildDsl4RuntimeComponent({
   embeddedSourceDocuments: true,
   replaceExisting: true,
 });
-const loaded = await loadDsl4RuntimeComponent(readSb3(built.bytes).project, sourceFrontend, {
+const output = readSb3(built.bytes);
+bindRuntime(output.project, spec);
+const loaded = await loadDsl4RuntimeComponent(output.project, sourceFrontend, {
   ...dsl4CliDefaultLimits, localizedStoryEnabled: true,
 });
 assert(loaded.ok, JSON.stringify(loaded.diagnostics));
-await writeFile(outputPath, built.bytes, {flag: 'wx'});
+await writeFile(outputPath, serializeSb3(output.archive, output.project), {flag: 'wx'});
 console.log(`Built ${outputPath}`);
