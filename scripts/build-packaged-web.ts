@@ -118,6 +118,7 @@ export type PackagedWeb = PackagedWebResult | DisabledWebResult;
 
 export interface BuildPackagedWebOptions {
   inputSb3Path: string;
+  runtimeSource?: string;
   outputSampleDirectory: string;
   rawWebConfig?: WebConfig | undefined;
   expectedInput?: unknown;
@@ -378,6 +379,7 @@ async function packageOnce(
 
 export async function buildPackagedWeb({
   inputSb3Path,
+  runtimeSource,
   outputSampleDirectory,
   rawWebConfig,
   expectedInput,
@@ -429,6 +431,8 @@ export async function buildPackagedWeb({
     ? await readVendoredExtensionsLock()
     : undefined;
   const bakedUrls = await bakeVendoredExtensionUrls(extensions.urls, vendoredLock);
+  // The standalone offline player has no Plus Loader. Supply the verified JS to Packager only.
+  if (runtimeSource) bakedUrls.unshift('data:text/javascript;base64,' + Buffer.from(runtimeSource).toString('base64'));
   const extensionRecords = extensions.records.map((record) => {
     if (record.source !== 'packager-baked-url') return record;
     const entry = vendoredLock?.extensions.find(({url}) => url === record.url);
