@@ -1,54 +1,54 @@
 {
   "dsl": "4.0",
   "app": {
-    "version": "4.0.113",
-    "tag": "v4.0.113",
-    "commit": "7abf16e4fdc334cf659b444892c7c2c7a4625e15",
-    "sourceIdentity": "sha256:540c69a8fb9e5d885f1c1df5b3927ed5ee3b2fd4197f72436cf51a09031d9f1a",
-    "releaseUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.113",
-    "publishedAt": "2026-12-20T04:03:23Z",
+    "version": "4.0.116",
+    "tag": "v4.0.116",
+    "commit": "764d451cb67affab84d6eefe1eba621107834124",
+    "sourceIdentity": "sha256:ebd8593863f94110b7edfea9b69db95125a0bb0d97d0141917228394ec6e9e5b",
+    "releaseUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.116",
+    "publishedAt": "2026-12-21T08:51:49Z",
     "baseSb3": {
-      "filename": "kamishibai-4.0.113.sb3",
-      "sha256": "85acff042444d4b59343e27471cd8398b5870be19c439fc402a3f9cb139aa014",
-      "size": 1778880,
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.113/kamishibai-4.0.113.sb3"
+      "filename": "kamishibai-4.0.116.sb3",
+      "sha256": "05d0c97b3e7e7f9dc2b8e36fdc398627fa1c48b7bde1aac6ea2c1301b161bfe5",
+      "size": 1798073,
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.116/kamishibai-4.0.116.sb3"
     },
-    "metadataSource": "https://raw.githubusercontent.com/kubohiroya/turbowarp-kamishibai-app/7abf16e4fdc334cf659b444892c7c2c7a4625e15/release-metadata/4.0.113.json",
+    "metadataSource": "https://raw.githubusercontent.com/kubohiroya/turbowarp-kamishibai-app/764d451cb67affab84d6eefe1eba621107834124/release-metadata/4.0.116.json",
     "playbackRuntime": {
       "profile": "playback",
-      "actionMacrosEnabled": true,
-      "size": 3669580,
-      "sha256": "8b517c80f72f90c1fc25fbdea309efcb484fc36e8d2703584db4916a5af2996d",
-      "url": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.113/dist/builder/generated/dsl4-playback-runtime-extension.js"
+      "size": 3712887,
+      "sha256": "98ae73c58b9ddc7b9688dba8818422ca53d3603127d9ba7b2c37d74055c28183",
+      "url": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.116/dist/builder/generated/dsl4-playback-runtime-extension.js",
+      "actionMacrosEnabled": true
     },
     "blockAuthoringRuntime": {
       "profile": "narrative",
-      "actionMacrosEnabled": true,
-      "size": 4236129,
-      "sha256": "4f47130b2887a1bd8859d1f2e6952aaec0060ec1a1142d9df4a2f926db4c08c0",
-      "url": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.113/dist/builder/generated/dsl4-narrative-authoring-runtime-extension.js"
+      "size": 4304239,
+      "sha256": "dd2c6efd724b233dcb5638a2ea06ef70afca151d95e8b0e045ce711421ad0961",
+      "url": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.116/dist/builder/generated/dsl4-narrative-authoring-runtime-extension.js",
+      "actionMacrosEnabled": true
     }
   },
   "outputs": [
     {
       "path": "manju-kowai-4.0.sb3",
-      "size": 31492068,
-      "sha256": "f52bbf06fd5e358bf4c3d7e51c8e11c5d964c62e27df5f5c7a0858c628351dbe"
+      "size": 31492067,
+      "sha256": "f69e9b48997cda85bea9a101acfdd7295b8395343d88c05166eb9cf3e9c15c4d"
     },
     {
       "path": "web-4.0/index.html",
-      "size": 48591809,
-      "sha256": "5b8b6cdc55fd16e927feffa0d1b68452ddf6b22edfb3f5eb2e7ced79cd14dbaa"
+      "size": 48649549,
+      "sha256": "d5d358dc1f41f6c7e661700a140101c55139223d0a2db185e018045a371161fa"
     },
     {
       "path": "manju-kowai-blocks-4.0.sb3",
-      "size": 31541302,
-      "sha256": "1fbe53c03429a19b083eeb4a0e8f601bfcb3a01342c31950c40488f8861f3bf9"
+      "size": 31541291,
+      "sha256": "170a86548ab441d5b8dfd34c6dd3a99867faa2849c053fcd0d18cb5e8d808175"
     },
     {
       "path": "web-blocks-4.0/index.html",
-      "size": 49405269,
-      "sha256": "6db05b85adef1455ab6925a0b764b62620ce5472871bb8c0f4304c48d0f080ba"
+      "size": 49496080,
+      "sha256": "798d04d4c4a795a3623db8a6baac8d822e28c7409fea4964e6d55c5625cf3a8e"
     }
   ],
   "layeredArtwork": {
