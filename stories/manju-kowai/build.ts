@@ -132,6 +132,8 @@ export async function buildManjuKowai(
           blocks: Record<string, {
             opcode?: string;
             next?: string | null;
+            parent?: string | null;
+            fields?: {DOCUMENT?: [string, ...unknown[]]};
             inputs?: {MODEL_URL?: [number, [number, string]]; MODEL_FILES?: [number, [number, string]]};
           }>;
         }[];
@@ -161,8 +163,22 @@ export async function buildManjuKowai(
       if (key === 'blocks') {
         const blocks = Object.values(stage.blocks);
         const documents = blocks.filter((block) => block?.opcode?.endsWith('__embeddedYaml'));
-        assert(documents.length > 0 && documents.every(({next}) => next),
+        // App 4.0.119 keeps settings and actors under the settings hat of their document, so a
+        // document of settings only has its body there and an empty script hat.
+        const settings = blocks.filter((block) => block?.opcode?.endsWith('__embeddedYamlConfig'));
+        assert(settings.length > 0 && settings.every(({next}) => next),
+          'The story must keep its settings under settings hats.');
+        const settingsDocuments = new Set(settings.map(({fields}) => fields?.DOCUMENT?.[0]));
+        assert.equal(settingsDocuments.size, settings.length, 'A document must have one settings hat.');
+        assert(documents.length > 0 && documents.every(({next, fields}) =>
+          next || settingsDocuments.has(fields?.DOCUMENT?.[0])),
           'Author the YAML documents as native blocks before migrating the macro runtime.');
+        for (const block of blocks.filter(({opcode}) => /__(?:actor|asset)$/u.test(opcode ?? ''))) {
+          let top = block;
+          while (top.parent) top = stage.blocks[top.parent]!;
+          assert(top.opcode?.endsWith('__embeddedYamlConfig'),
+            'Actors and assets must be under a settings hat, not in the script.');
+        }
         assert(blocks.some((block) => block?.opcode?.endsWith('__scene')),
           'The block SB3 must contain editable scene blocks.');
         if (previewDirectory) {
