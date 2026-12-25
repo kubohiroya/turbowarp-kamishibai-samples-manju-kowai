@@ -323,5 +323,11 @@
       "sha256": "89a29dddabd52d5b3eb212acf1cf62af399f7420efb9385db0b3d43527275974",
       "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai/releases/download/pages-20261222-dd249f76/pages-app-4.0.119-08a90982.zip"
     }
+  },
+  {
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai.git",
+    "ref": "legacy/pages-app-4.0.124-0f08b8a9",
+    "commit": "9665f7e4a6e3d37e01146e99fbbe75b546784458",
+    "edition": "editions/app-4.0.124-0f08b8a9"
   }
 ]
