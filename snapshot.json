@@ -1,0 +1,193 @@
+{
+  "edition": "editions/app-4.0.124-0f08b8a9",
+  "files": {
+    "LICENSE": {
+      "size": 16726,
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+    },
+    "favicon.png": {
+      "size": 9624,
+      "sha256": "d60f222ed9bb0f52377810b4345e4817c81f90758c167af7084c0c3d3b51782c"
+    },
+    "previous-pages.json": {
+      "size": 16172,
+      "sha256": "e10e81ae3431bc7af0e54f71db75cbd18803038d48b1aca7fa931f8dcf4e75e5"
+    },
+    "publication.json": {
+      "size": 280,
+      "sha256": "0a6d9ca2edb2ff59bf916cee99abdfd289c84d58f7a54aba0cd611d9f01eface"
+    },
+    "site-shell.css": {
+      "size": 10684,
+      "sha256": "d5d0ec8827a07644df4c1155bdbbad6100363699eaca3cc13fcd7a74a00fb69c"
+    },
+    "stories/manju-kowai/LICENSES.md": {
+      "size": 1744,
+      "sha256": "6a06dcf0e5e47390af74e828c67abe1ad8c63d7bc8b49b752628c8fce42d02cb"
+    },
+    "stories/manju-kowai/THIRD_PARTY_NOTICES.md": {
+      "size": 13154,
+      "sha256": "c28e024ef10a10b53ddefa7ff3014dda02b9845236d1cb14ac2f79fe4ceb8ffe"
+    },
+    "stories/manju-kowai/actors.k4.yml": {
+      "size": 995,
+      "sha256": "db2bd2676edf580b150a9f5f6dd45831d86525c70df226159f6da6de341ef5ac"
+    },
+    "stories/manju-kowai/assets-backdrops.k4.yml": {
+      "size": 2239,
+      "sha256": "36677e94055dcbe1e7975dbbd4aae802664bdc50fb94e2cdd7d69988b6c65f14"
+    },
+    "stories/manju-kowai/assets-costumes-1.k4.yml": {
+      "size": 4256,
+      "sha256": "d6cc28cb2616e53b1593ef0d19c27288160033eb711e2953fd03b61d98c48114"
+    },
+    "stories/manju-kowai/assets-costumes-2.k4.yml": {
+      "size": 4149,
+      "sha256": "269695c8336caa8cd984e8774b0e189a6687661abbc2dc74a89c0a895b21d4c0"
+    },
+    "stories/manju-kowai/assets-images.k4.yml": {
+      "size": 197,
+      "sha256": "dbc699328a76ea29ef6bdec6d1628e31ee0fa774f922ed28edd65b8a27b4f5d9"
+    },
+    "stories/manju-kowai/assets-recognition-models.k4.yml": {
+      "size": 303,
+      "sha256": "ff25284a6079ee67fb93b57f7e1373b8034debbae9ec7baa79013f6632938759"
+    },
+    "stories/manju-kowai/assets-sounds.k4.yml": {
+      "size": 120,
+      "sha256": "c6130f788e5e96b1e2be62f6b73afda1f631f6d8d12d30b3614c44954aeb5196"
+    },
+    "stories/manju-kowai/assets/dialogue/next-a.svg": {
+      "size": 130,
+      "sha256": "7cbeacd1a0ed3fd9d95e46afd1a7fb7fa47ebadd02095ecdcfd13b9b86bd4f4a"
+    },
+    "stories/manju-kowai/assets/dialogue/next-b.svg": {
+      "size": 130,
+      "sha256": "826b0cf1aa3d07eac2aed52f9a1f748c5471a2b2554b3a94f8dbf3f94346178b"
+    },
+    "stories/manju-kowai/assets/narration-panel.svg": {
+      "size": 168,
+      "sha256": "08fa559e44a63f1a7026b8ca61eee0efa59dbb98508b4df93aaf753582f17747"
+    },
+    "stories/manju-kowai/build-provenance.json": {
+      "size": 5576,
+      "sha256": "07e993bacafd145bae17070ace5c7c5e6dcdb2226ca493a129297d76ce253591"
+    },
+    "stories/manju-kowai/card-scenes.gif": {
+      "size": 167021,
+      "sha256": "2a59b002f0e53e9759d9fcd7a6c88a4a4a29c434d2dcf99cbac02683de16047b"
+    },
+    "stories/manju-kowai/card-scenes/01.webp": {
+      "size": 52120,
+      "sha256": "9ca97043c440553def1d9c0089eb80d7b8658d61f7e32f3c1cecc0d20f53cf2e"
+    },
+    "stories/manju-kowai/card-scenes/02.webp": {
+      "size": 56204,
+      "sha256": "6b689bd4e0a859ca43bb0909441313a2359181b88695038457a5129fd51a8a39"
+    },
+    "stories/manju-kowai/card-scenes/03.webp": {
+      "size": 50752,
+      "sha256": "b3e9f37cd7b2c94b42182be7a08e5e6a4c7fb9c8b506df297c655dac276f7551"
+    },
+    "stories/manju-kowai/card-scenes/04.webp": {
+      "size": 54632,
+      "sha256": "cdc4dfc183956a11fb36fe77b1f872a430d1883418411c776b9c54a80dc1e78a"
+    },
+    "stories/manju-kowai/common-effects.k4.yml": {
+      "size": 1010,
+      "sha256": "de328a2b25187e6ec7e66f6e3c6c4fee933e6b37c846dc1797a2ae6edb2d382b"
+    },
+    "stories/manju-kowai/dsl4-artifacts.lock.json": {
+      "size": 844,
+      "sha256": "649cb8dd1d6e81182af45b45de218ca940c6bcaa6d38554eb498c675a3996baf"
+    },
+    "stories/manju-kowai/index.html": {
+      "size": 8156,
+      "sha256": "67cb1ca3e320e87529c580b4a5ad62d7e605f5f4d1fa48fd57c6f56773efd59d"
+    },
+    "stories/manju-kowai/manju-kowai-4.0.sb3": {
+      "size": 31492065,
+      "sha256": "51275f4f919506eaff49dcbb6a9206703ffe90eec728b77e27875fa2ee7405d3"
+    },
+    "stories/manju-kowai/manju-kowai-blocks-4.0.sb3": {
+      "size": 31541529,
+      "sha256": "354d1ab4c005bcc4b48e1ff3f570d5b10aac650c6d81532faf5dc28009fba2bc"
+    },
+    "stories/manju-kowai/manju-kowai-source.zip": {
+      "size": 25524421,
+      "sha256": "3f9a3ac0ad21b516c6c950d282aaca048847e13cafe985b7cff6e37a22c66d49"
+    },
+    "stories/manju-kowai/manju-kowai.k4.yml": {
+      "size": 1343,
+      "sha256": "7e12b19b565810076629741ba44e99ee65438033d947b0198d60ddad5608ed4d"
+    },
+    "stories/manju-kowai/scene-confession.k4.yml": {
+      "size": 27516,
+      "sha256": "9f3400394c018665ddaabb16b710160f0e3303fcbb9d4ceae651cfdc914d124d"
+    },
+    "stories/manju-kowai/scene-discovery.k4.yml": {
+      "size": 24178,
+      "sha256": "a0a2223d94538f7b264a2088444e1ef3374d8b4fa9a05f18eb39e96a7e8d6df0"
+    },
+    "stories/manju-kowai/scene-frights.k4.yml": {
+      "size": 28778,
+      "sha256": "3f591592a5a342f948e9fe0ed3485c36cd7f277a99a8e71a546d691c6e4083c1"
+    },
+    "stories/manju-kowai/scene-gathering.k4.yml": {
+      "size": 20627,
+      "sha256": "c727372d0a134fbd9ff6ca7d553a12d3d5b849e74e4303ef21214fc424f74a3f"
+    },
+    "stories/manju-kowai/scene-opening.k4.yml": {
+      "size": 123,
+      "sha256": "6822b67e84393492edc47b11e153d5018af32910c8e8255cd86584b71831d667"
+    },
+    "stories/manju-kowai/scene-prank.k4.yml": {
+      "size": 19722,
+      "sha256": "38fa55554ba2d5d33f5582c25dc3731fc2dad3bd32b9e20fbbfec0a9a8e36763"
+    },
+    "stories/manju-kowai/scene-settings.k4.yml": {
+      "size": 3131,
+      "sha256": "eb6003bc90e8f61afbaba4123205b3f82e39808f7a74cc64d5886a84715c79d5"
+    },
+    "stories/manju-kowai/scene-tea.k4.yml": {
+      "size": 19928,
+      "sha256": "7d4c9b0f249ec4b175fe417fd14af6d7720536efb3ec18b5d2c4ccb24266f55f"
+    },
+    "stories/manju-kowai/styles.k4.yml": {
+      "size": 4171,
+      "sha256": "41e62cfb884b8d3b76bd0cbc889b92bfdc710e4110b4245ed6588bfb3b01e163"
+    },
+    "stories/manju-kowai/tracks/en.k4.yml": {
+      "size": 99,
+      "sha256": "9a93d11dc0b3a89aad610d2372b680d90896bb7c3aa5bc7a91434ffc4519f0e3"
+    },
+    "stories/manju-kowai/tracks/en/labels.k4.yml": {
+      "size": 6594,
+      "sha256": "61304d188b576465b56626cb4acd7d4a6bdbcab147decc78999b6b3bf2881e57"
+    },
+    "stories/manju-kowai/tracks/en/lines.k4.yml": {
+      "size": 3822,
+      "sha256": "5ad0ff307679b98037a8a18920d0da594364575e088d495a8bef2444b23a488b"
+    },
+    "stories/manju-kowai/tracks/ja.k4.yml": {
+      "size": 99,
+      "sha256": "4428cb49aa2e85baabc5f125501caebee70e0dfa9ba8e2fdef1cb8646b5e6595"
+    },
+    "stories/manju-kowai/tracks/ja/labels.k4.yml": {
+      "size": 11631,
+      "sha256": "81b3ad5e83d846b5617d704f1c4969722630ee1fcbf396c7a185e3788a79c351"
+    },
+    "stories/manju-kowai/tracks/ja/lines.k4.yml": {
+      "size": 4554,
+      "sha256": "130d2fdfa3b90b29663808c33fef61d9e9960a4f6f89add8a6458477c265561a"
+    },
+    "stories/manju-kowai/web-4.0/index.html": {
+      "size": 48691689,
+      "sha256": "da8d08d98624b976270cac687759ef2494435940cd40976be2c68c49e36d8a17"
+    },
+    "stories/manju-kowai/web-blocks-4.0/index.html": {
+      "size": 49544558,
+      "sha256": "b8655bfc6674a3a2d689cf27e32fa6c20d3fa082e90b23b76bc0069d129f70fa"
+    }
+  }
+}
