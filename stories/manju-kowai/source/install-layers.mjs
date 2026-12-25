@@ -4,7 +4,6 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import {imaginationBackdrop, imaginationFrames} from './imagination-assets.mjs';
-import {installPoseSupport} from './pose/install.mjs';
 import {wallShadowLayer} from './wall-shadows.mjs';
 import musicCredit from './music-credit.json' with {type: 'json'};
 
@@ -46,7 +45,6 @@ export function prepareManjuBgmSource(archive, project) {
 }
 
 export function installLayers(archive, project) {
-  installPoseSupport(project);
   const scenes = JSON.parse(readFileSync(path.join(root, 'story-text.json'), 'utf8'));
   const layout = JSON.parse(readFileSync(path.join(root, 'layer-layout.json'), 'utf8'));
   const stage = project.targets.find(target => target.isStage);

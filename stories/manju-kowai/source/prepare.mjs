@@ -1,4 +1,5 @@
 import {currentClassifier} from './pose/classifier-release.mjs';
+import {poseGuideArtwork, poseGuides, poseRecognition} from './pose/guides.mjs';
 import {execFileSync} from 'node:child_process';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
@@ -80,6 +81,14 @@ function prepareStaticImages() {
       '-draw','roundrectangle 1,1 409,69 12,12','-gravity','NorthWest',
       ...annotate(359, 24, 18, detail, featured ? '#54321d' : '#e6c7a1'),
       '-define','png:color-type=6','-strip',path.join(generated,`mode-${id.toLowerCase()}.png`));
+  }
+}
+
+function preparePoseGuides() {
+  mkdirSync(path.join(assetsDir, 'pose-guides'), {recursive: true});
+  for (const [pose, artwork] of Object.entries(poseGuideArtwork)) {
+    magick(path.join(assetsDir, 'layers', artwork), '-trim', '+repage', '-resize', '240x240>', '-strip',
+      path.join(assetsDir, 'pose-guides', `${pose.toLowerCase()}.png`));
   }
 }
 
@@ -244,7 +253,10 @@ function dialogueLines(scene, cue) {
   });
 }
 
-const tracks = {ja: {lines: {}, labels: {}}, en: {lines: {}, labels: {}}};
+const tracks = {
+  ja: {lines: {}, labels: {}, poseGuides: poseGuides.ja},
+  en: {lines: {}, labels: {}, poseGuides: poseGuides.en},
+};
 
 function wrapEnglish(text, maxWidth) {
   // Keep punctuation and the advance mark with the word, even in the narrow side column.
@@ -309,6 +321,7 @@ function localizedCue(scene, cue, id, motion) {
 }
 
 prepareStaticImages();
+preparePoseGuides();
 const assets = {
   Cover: backdrop('assets/cover.jpg'),
   SubtitleSettings: backdrop('assets/subtitles/settings.jpg'),
@@ -317,7 +330,8 @@ const assets = {
     delivery: 'remote',
     loading: 'lazy',
     retention: 'story',
-    source: {url: currentClassifier.releaseUrl},
+    // Browsers cannot read GitHub Release files from another site, so play from the pinned Pages copy.
+    source: {url: currentClassifier.browserUrl},
   },
   Intertitle: backdrop('assets/subtitles/intertitle.jpg'),
   Blackout: backdrop('assets/subtitles/blackout.png'),
@@ -326,6 +340,8 @@ const assets = {
   CaptionBlank: costume('Caption','assets/caption.svg'),
   NarrationPanel: costume('Caption', 'assets/narration-panel.svg'),
   VoiceBlank: costume('Voice','assets/caption.svg'),
+  ...Object.fromEntries(Object.keys(poseGuideArtwork).map(pose =>
+    [`PoseGuide${pose}`, {kind: 'image', file: `assets/pose-guides/${pose.toLowerCase()}.png`}])),
   DialogueNextA: {kind: 'image', file: 'assets/dialogue/next-a.svg'},
   DialogueNextB: {kind: 'image', file: 'assets/dialogue/next-b.svg'},
 };
@@ -563,9 +579,7 @@ for (const [mode, ja, en,, y] of modes) {
   }});
 }
 sections.settings.push(
-  {broadcastMessageAndWait:'manjuPoseOffer'},
   {broadcastMessageAndWait:'manjuSubtitleSettings'},
-  {broadcastMessageAndWait:'manjuPoseCloseOffer'},
   condition('Bottom', [setLayout('Bottom')], [
     condition('Left', [setLayout('Left')], [setLayout('Full')]),
   ]),
@@ -665,7 +679,7 @@ for (const [index, scene] of scenes.entries()) {
         full: fullMotion,
       }),
     );
-    if (cue.reaction) sceneActions.push({broadcastMessageAndWait:'manjuPose'+cue.reaction});
+    if (cue.reaction) sceneActions.push({[`${cue.reaction}.pose`]: {steps: [{pose: cue.reaction}]}});
     if (cue.imagination) sceneActions.push(...imaginationActions(cue.imagination));
   }
 
@@ -682,7 +696,7 @@ for (const [index, scene] of scenes.entries()) {
     outgoingPictures = prepareClosingPicture(scene, backgroundFile, visibleLayers());
   }
   if (!nextScene) {
-    sceneActions.push({broadcastMessageAndWait: 'manjuPoseFinish'}, {stopBgm: 0.8});
+    sceneActions.push({stopBgm: 0.8});
   }
   sections[scene.id] = sceneActions;
 }
@@ -701,15 +715,11 @@ const story = {
     returnToTitle: true,
   },
   controls:{keymaps:{production:{Space:'navigation.nextAction',ArrowRight:'navigation.nextAction'}}},
+  recognition: poseRecognition,
   cover:{backdrop:'Cover'},
   variables: {
     captionMode: 'Bottom',
     captionLayout: 'Bottom',
-    poseClassKichi: 'Kichi',
-    poseClassHachi: 'Hachi',
-    poseClassKuma: 'Kuma',
-    poseClassMatsu: 'Matsu',
-    poseClassOther: 'Other',
   },
   include: [],
 };
@@ -755,7 +765,8 @@ for (const [id, actions] of Object.entries(sections)) {
   writeYaml('scene-'+id+'.k4.yml', {
     ...(sceneMacros[id] ? {macros: sceneMacros[id]} : {}),
     scenes:{
-      [id]:actions,
+      [id]: actions.some(action => Object.keys(action).some(key => key.endsWith('.pose')))
+        ? {recognitionModel: 'PoseClassifier', actions} : actions,
       ...(id === 'tea' ? {'return-to-title': [{broadcastMessageAndWait: 'kamishibaiReturnToTitle'}]} : {}),
     },
   });
@@ -763,9 +774,10 @@ for (const [id, actions] of Object.entries(sections)) {
 for (const [file, content] of Object.entries(definitionModules)) writeYaml(file, content);
 writeYaml('common-effects.k4.yml', {macros: commonEffects});
 writeYaml('manju-kowai.k4.yml', story);
-for (const [locale, {lines, labels}] of Object.entries(tracks)) {
+for (const [locale, {lines, labels, poseGuides}] of Object.entries(tracks)) {
   mkdirSync(path.join(root, 'tracks', locale), {recursive: true});
-  writeYaml(`tracks/${locale}.k4.yml`, {include: [`${locale}/lines.k4.yml`, `${locale}/labels.k4.yml`]});
+  writeYaml(`tracks/${locale}.k4.yml`, {include: [`${locale}/lines.k4.yml`, `${locale}/labels.k4.yml`, `${locale}/pose-guides.k4.yml`]});
   writeYaml(`tracks/${locale}/lines.k4.yml`, {lines});
   writeYaml(`tracks/${locale}/labels.k4.yml`, {labels});
+  writeYaml(`tracks/${locale}/pose-guides.k4.yml`, {poseGuides});
 }

@@ -25,16 +25,68 @@ controls:
     production:
       Space: navigation.nextAction
       ArrowRight: navigation.nextAction
+recognition:
+  camera: optional
+  sequence:
+    confidenceThreshold: 0.6
+    fullConfidenceHoldSeconds: 1
+    requireTopMatch: true
+    timeoutSeconds: 45
+  navigation:
+    allowSkip: true
+  preview:
+    mirroring: mirrored
+    position: full-stage
+    opacity: 0.2
+    overlay:
+      visible: true
+      minimumConfidence: 0.3
+      boneStyle:
+        color: "#72ffe3"
+  feedback:
+    mode: presenter
+    style: stage-overlay
+    dimOthers:
+      actors:
+        - Kichi
+        - Hachi
+        - Kuma
+        - Matsu
+      brightness: -50
+    theme:
+      background: "#271b15f5"
+      text: "#fff4e4"
+      secondaryText: "#ead7bf"
+      border: "#b39778"
+      waiting: "#ffd582"
+      matching: "#a8efbe"
+      inactive: "#b99e82"
+      button: "#7a4a2b"
+    classes:
+      - pose: Kichi
+        label: 吉
+      - pose: Hachi
+        label: 八
+      - pose: Kuma
+        label: 熊
+      - pose: Matsu
+        label: 松
+      - pose: Other
+        label: ？
+    guides:
+      Kichi:
+        image: PoseGuideKichi
+      Hachi:
+        image: PoseGuideHachi
+      Kuma:
+        image: PoseGuideKuma
+      Matsu:
+        image: PoseGuideMatsu
 cover:
   backdrop: Cover
 variables:
   captionMode: Bottom
   captionLayout: Bottom
-  poseClassKichi: Kichi
-  poseClassHachi: Hachi
-  poseClassKuma: Kuma
-  poseClassMatsu: Matsu
-  poseClassOther: Other
 include:
   - assets-backdrops.k4.yml
   - assets-costumes-1.k4.yml

@@ -12,7 +12,7 @@ import {projectRoot, readAppRelease} from '../../scripts/app-dependency.ts';
 import {arrangeSb3} from '../../scripts/arrange-sb3.ts';
 import {buildPackagedWeb} from '../../scripts/build-packaged-web.ts';
 import {fetchSb3Assets, readSb3Manifest} from '../../scripts/sb3-assets.ts';
-import {classifierBrowserFiles, currentClassifier} from './source/pose/classifier-release.mjs';
+import {currentClassifier} from './source/pose/classifier-release.mjs';
 export {default as manjuMusicCredit} from './source/music-credit.json' with {type: 'json'};
 
 const storyDirectory = fileURLToPath(new URL('.', import.meta.url));
@@ -44,7 +44,7 @@ export async function buildManjuKowai(
   const provenance = JSON.parse(await readFile(path.join(sourceDirectory, 'build-provenance.json'), 'utf8')) as {
     app: Record<string, unknown>;
     outputs: Artifact[];
-    poseParticipation: {sha256: string; modelFiles: {url: string}[]; classifier: {url: string; browserUrl: string; verifiedFiles: {name: string; sha256: string; size: number; url: string}[]}};
+    poseParticipation: {modelFiles: {url: string}[]; classifier: {url: string; browserUrl: string; verifiedFiles: {name: string; sha256: string; size: number; url: string}[]}};
   };
   const release = await readAppRelease();
   const appRoot = process.env.TURBOWARP_KAMISHIBAI_APP_ROOT ?? path.join(projectRoot, '.tmp/app');
@@ -66,10 +66,6 @@ export async function buildManjuKowai(
     assert.deepEqual(provenance.app, app);
   }
   const classifier = provenance.poseParticipation.classifier;
-  if (previewDirectory) {
-    const bundle = await readFile(path.join(sourceDirectory, 'pose/extension.bundle.js'));
-    provenance.poseParticipation.sha256 = createHash('sha256').update(bundle).digest('hex');
-  }
   assert(currentClassifier, 'The story must specify a pose classifier.');
   assert.equal(classifier.url, currentClassifier.releaseUrl);
   assert.equal(classifier.browserUrl, currentClassifier.browserUrl);
@@ -83,7 +79,7 @@ export async function buildManjuKowai(
 
   if (fetchAssets && !previewDirectory) await fetchSb3Assets({});
 
-  // Reuse artwork, controls, audio and the separate pose extension from the verified work.
+  // Reuse artwork, controls and audio from the verified work.
   async function buildInputs() {
     const generated = previewDirectory ?? await mkdtemp(path.join(tmpdir(), 'manju-build-'));
     try {
@@ -122,7 +118,7 @@ export async function buildManjuKowai(
       const projectEntry = unzipSync(sb3)['project.json'];
       assert(projectEntry, `${project.path} must contain project.json.`);
       const scratch = JSON.parse(strFromU8(projectEntry)) as {
-        extensionURLs: {manjupose: string; kubohiroyakamishibai4?: string};
+        extensionURLs?: Record<string, string>;
         turboWarpPlus: {extensions: unknown[]};
         extensionStorage: {kubohiroyakamishibai4: {components: {kubohiroyakamishibairuntime4: {
           sourceDocuments: {files: Record<string, {source: string}>};
@@ -134,18 +130,15 @@ export async function buildManjuKowai(
             next?: string | null;
             parent?: string | null;
             fields?: {DOCUMENT?: [string, ...unknown[]]};
-            inputs?: {MODEL_URL?: [number, [number, string]]; MODEL_FILES?: [number, [number, string]]};
           }>;
         }[];
       };
       const expected = key === 'blocks' ? authoring : playback;
       assert.deepEqual(scratch.turboWarpPlus.extensions, [expected.spec]);
-      assert(!scratch.extensionURLs.kubohiroyakamishibai4);
+      assert.deepEqual(Object.keys(scratch.extensionURLs ?? {}), [],
+        `${project.path} must use only the published App runtime.`);
       const stage = scratch.targets.find(({isStage}) => isStage);
       assert(stage, `${project.path} must have a Stage.`);
-      const poseBundle = Buffer.from(scratch.extensionURLs.manjupose.split(',')[1]!, 'base64');
-      assert.equal(createHash('sha256').update(poseBundle).digest('hex'), provenance.poseParticipation.sha256,
-        `${project.path} must use the recorded pose extension.`);
       if (previewDirectory) {
         const {files} = scratch.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4.sourceDocuments;
         for (const pattern of ['*.k4.yml', 'tracks/**/*.k4.yml']) {
@@ -155,11 +148,6 @@ export async function buildManjuKowai(
           }
         }
       }
-      const offer = stage.blocks.manjuPoseOfferAction?.inputs;
-      assert.equal(offer?.MODEL_URL?.[1]?.[1], classifier.url,
-        `${project.path} must use the declared classifier when the camera is enabled.`);
-      assert.equal(offer?.MODEL_FILES?.[1]?.[1], JSON.stringify(classifierBrowserFiles(currentClassifier)),
-        `${project.path} must pin the classifier files used in the browser.`);
       if (key === 'blocks') {
         const blocks = Object.values(stage.blocks);
         const documents = blocks.filter((block) => block?.opcode?.endsWith('__embeddedYaml'));
@@ -182,7 +170,7 @@ export async function buildManjuKowai(
         assert(blocks.some((block) => block?.opcode?.endsWith('__scene')),
           'The block SB3 must contain editable scene blocks.');
         if (previewDirectory) {
-          for (const name of ['localizationTrack', 'localizedLine', 'localizedLabel'])
+          for (const name of ['localizationTrack', 'localizedLine', 'localizedLabel', 'localizedPoseGuide'])
             assert(blocks.some(block => block.opcode?.endsWith('__' + name)), `Missing editable ${name} blocks.`);
         }
       }
@@ -209,7 +197,7 @@ export async function buildManjuKowai(
   const files: string[] = [];
   for await (const file of glob('**/*', {
     cwd: sourceDirectory,
-    exclude: ['node_modules', 'node_modules/**', 'pose/extension.bundle.js', 'assets/music', 'assets/music/**'],
+    exclude: ['node_modules', 'node_modules/**', 'assets/music', 'assets/music/**'],
     withFileTypes: true,
   })) {
     if (file.isFile()) files.push(path.relative(sourceDirectory, path.join(file.parentPath, file.name)));
@@ -245,8 +233,8 @@ export async function buildManjuKowai(
         },
         allowedOnlineDependencies: [
           {urlPrefix: new URL('./', pose.modelFiles[0]!.url).href, purpose: 'ポーズの骨格推定モデル'},
-          {urlPrefix: classifier.url, purpose: '学習済みポーズ分類モデルの版付きRelease'},
-          {urlPrefix: classifier.browserUrl, purpose: 'SHA-256固定の分類モデルのブラウザー用配布先'},
+          {urlPrefix: 'https://kubohiroya.github.io/turbowarp-kamishibai-app/teachable-machine/', purpose: 'ポーズを認識する実行部品'},
+          {urlPrefix: classifier.browserUrl, purpose: '学習済みポーズ分類モデルの版付き配布先'},
         ],
         runtimeCapabilities: [{capability: 'camera', purpose: '任意のポーズ参加'}],
       },
