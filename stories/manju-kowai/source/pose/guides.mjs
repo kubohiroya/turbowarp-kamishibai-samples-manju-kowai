@@ -33,6 +33,8 @@ export const poseRecognition = {
   },
   feedback: {
     mode: 'presenter', style: 'stage-overlay',
+    // Whoever is awaited stays bright, so the audience sees at once whom to copy.
+    dimOthers: {actors: Object.keys(poseGuideArtwork), brightness: -50},
     theme: {
       background: '#271b15f5', text: '#fff4e4', secondaryText: '#ead7bf', border: '#b39778',
       waiting: '#ffd582', matching: '#a8efbe', inactive: '#b99e82', button: '#7a4a2b',

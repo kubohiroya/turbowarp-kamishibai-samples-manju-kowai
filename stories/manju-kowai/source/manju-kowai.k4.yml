@@ -46,6 +46,13 @@ recognition:
   feedback:
     mode: presenter
     style: stage-overlay
+    dimOthers:
+      actors:
+        - Kichi
+        - Hachi
+        - Kuma
+        - Matsu
+      brightness: -50
     theme:
       background: "#271b15f5"
       text: "#fff4e4"
