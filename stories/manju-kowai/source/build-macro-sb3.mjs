@@ -82,7 +82,7 @@ const baseSb3Bytes = serializeSb3(archive, project);
 const {source: runtimeExtensionSource, spec} = await readRuntime(appPath, version, 'playback');
 const projectRoot = import.meta.dirname;
 assert.match(runtimeExtensionSource, /^\/\/ Kamishibai capabilities: action-macros-v1$/mu);
-for (const capability of ['localized-labels-v1', 'localized-pose-guides-v1', 'optional-camera-v1'])
+for (const capability of ['localized-labels-v1', 'localized-pose-guides-v1', 'optional-camera-v1', 'pose-dim-others-v1'])
   assert(runtimeExtensionSource.includes(capability), 'The App lacks ' + capability);
 const schema = JSON.parse(await readFile(new URL('schema/dsl-4.schema.json', app), 'utf8'));
 const sourceFrontend = createDsl4ProductionSourceFrontend(schema, {

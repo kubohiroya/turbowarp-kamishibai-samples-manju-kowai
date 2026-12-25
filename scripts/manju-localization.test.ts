@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {parse} from 'yaml';
-import {messages, subtitleLanguage} from '../stories/manju-kowai/source/pose/language.mjs';
-import {poseScoreThreshold, poseTimeoutSeconds, prompts} from '../stories/manju-kowai/source/pose/gestures.mjs';
+import {poseGuideArtwork, poseRecognition} from '../stories/manju-kowai/source/pose/guides.mjs';
 
 const source = new URL('../stories/manju-kowai/source/', import.meta.url);
 const read = (file: string) => readFileSync(new URL(file, source), 'utf8');
@@ -18,39 +17,35 @@ function track(locale: string) {
   return Object.assign({}, ...modules);
 }
 
-test('camera controls follow the subtitle selection, then the first supported browser language', () => {
-  const mount = (value?: string) => ({
-    querySelector(selector: string) {
-      assert.equal(selector, '[data-dsl4-settings-language="subtitle"]');
-      return value === undefined ? null : {value, options: value ? ['ja', 'en'] : []};
-    },
-  });
-  assert.equal(subtitleLanguage(mount('en'), ['ja-JP']), 'en');
-  assert.equal(subtitleLanguage(mount('ja'), ['en-US']), 'ja');
-  assert.equal(subtitleLanguage(mount(''), ['fr', 'en-GB', 'ja']), 'en');
-  assert.equal(subtitleLanguage(mount(), ['ja-JP', 'en']), 'ja');
-  assert.equal(subtitleLanguage(mount(), ['fr']), 'ja');
-  assert.deepEqual(Object.keys(messages.en).sort(), Object.keys(messages.ja).sort());
-});
-
-test('pose prompts, status labels and block arguments cover the same controls in both languages', () => {
-  const {en, ja} = messages;
-  assert.deepEqual(Object.keys(en.prompts), Object.keys(prompts));
-  for (const [actor, prompt] of Object.entries(en.prompts)) {
-    assert.equal(prompt.name, actor);
-    assert(en.instruction(prompt.name).includes(actor));
-    assert(en.example(prompt.title).includes(actor));
-    assert(prompt.hint.length > 0);
+test('the audience can copy four poses in both languages, or play without a camera', () => {
+  assert.deepEqual(story.recognition, poseRecognition);
+  assert.equal(story.recognition.camera, 'optional');
+  assert.equal(story.recognition.navigation.allowSkip, true);
+  const actors = Object.keys(poseGuideArtwork);
+  assert.deepEqual(story.recognition.feedback.dimOthers.actors, actors);
+  const {assets} = parse(read('assets-images.k4.yml'));
+  const awaited: string[] = [];
+  for (const {id} of scenes) {
+    JSON.stringify(parse(read('scene-' + id + '.k4.yml')).scenes[id], (key, value) => {
+      if (key.endsWith('.pose')) {
+        assert.deepEqual(value, {steps: [{pose: key.slice(0, -'.pose'.length)}]});
+        awaited.push(value.steps[0].pose);
+      }
+      return value;
+    });
   }
-  for (const copy of [ja, en]) {
-    assert(copy.remaining(poseTimeoutSeconds).includes(String(poseTimeoutSeconds)));
-    const threshold = poseScoreThreshold * 100 + '%';
-    assert(copy.score(copy.prompts.Hachi.name, true).includes(threshold));
-    assert(!copy.score(copy.prompts.Hachi.name, false).includes(threshold));
-    assert.deepEqual(copy.offer.match(/\[\w+\]/g), ['[MODEL_URL]', '[MODEL_FILES]', '[CLASSES]']);
-    assert.deepEqual(copy.gate.match(/\[\w+\]/g), ['[ACTOR]']);
+  assert.deepEqual(awaited, actors);
+  for (const actor of actors)
+    assert.equal(assets[story.recognition.feedback.guides[actor].image].kind, 'image');
+  for (const locale of ['ja', 'en']) {
+    const {poseGuides} = track(locale);
+    assert.deepEqual(Object.keys(poseGuides), [...actors, 'Other']);
+    for (const actor of actors) {
+      assert.deepEqual(Object.keys(poseGuides[actor]), ['label', 'title', 'hint', 'imageAlt']);
+      for (const text of Object.values<string>(poseGuides[actor]))
+        assert.equal(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text), locale === 'ja', text);
+    }
   }
-  assert.doesNotMatch(JSON.stringify(en), /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u);
 });
 
 test('the subtitle menu has localized headings and five numbered choices', () => {

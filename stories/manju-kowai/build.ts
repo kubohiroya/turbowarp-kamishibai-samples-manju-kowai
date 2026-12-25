@@ -233,8 +233,8 @@ export async function buildManjuKowai(
         },
         allowedOnlineDependencies: [
           {urlPrefix: new URL('./', pose.modelFiles[0]!.url).href, purpose: 'ポーズの骨格推定モデル'},
-          {urlPrefix: classifier.url, purpose: '学習済みポーズ分類モデルの版付きRelease'},
-          {urlPrefix: classifier.browserUrl, purpose: 'SHA-256固定の分類モデルのブラウザー用配布先'},
+          {urlPrefix: 'https://kubohiroya.github.io/turbowarp-kamishibai-app/teachable-machine/', purpose: 'ポーズを認識する実行部品'},
+          {urlPrefix: classifier.browserUrl, purpose: '学習済みポーズ分類モデルの版付き配布先'},
         ],
         runtimeCapabilities: [{capability: 'camera', purpose: '任意のポーズ参加'}],
       },
