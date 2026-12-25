@@ -103,9 +103,7 @@ scenes:
     - MenuHidden.setText:
         labelId: ModeHidden
         style: menuOption
-    - broadcastMessageAndWait: manjuPoseOffer
     - broadcastMessageAndWait: manjuSubtitleSettings
-    - broadcastMessageAndWait: manjuPoseCloseOffer
     - if:
         condition: { compare: { left: { variable: captionMode }, operator: ==, right: Bottom } }
         then:

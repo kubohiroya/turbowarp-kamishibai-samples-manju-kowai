@@ -2,3 +2,4 @@
 include:
   - ja/lines.k4.yml
   - ja/labels.k4.yml
+  - ja/pose-guides.k4.yml

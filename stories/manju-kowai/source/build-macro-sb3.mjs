@@ -3,7 +3,6 @@ import {readAppRelease} from '../../../scripts/app-dependency.ts';
 import {bindRuntime} from '../../../scripts/kamishibai-loader.ts';
 import {readRuntime} from '../../../scripts/release-runtime.ts';
 import {installLayers, prepareManjuBgmSource} from './install-layers.mjs';
-import {refreshPoseOfferInputs} from './pose/install.mjs';
 import assert from 'node:assert/strict';
 import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -39,7 +38,7 @@ const {archive, project} = base;
   const stage = project.targets.find(target => target.isStage);
   assert(stage && sourceStage, 'Both projects must have a Stage.');
   const controls = entries => Object.fromEntries(
-    Object.entries(entries).filter(([key]) => key.startsWith('manju') && !key.includes('Music')),
+    Object.entries(entries).filter(([key]) => key.startsWith('manju') && !key.includes('Music') && !key.startsWith('manjuPose')),
   );
   Object.assign(stage.blocks, controls(sourceStage.blocks));
   Object.assign(stage.broadcasts, controls(sourceStage.broadcasts));
@@ -56,7 +55,6 @@ const {archive, project} = base;
       }
     }
   }
-  project.extensionURLs.manjupose = work.project.extensionURLs.manjupose;
   installLayers(archive, project);
 }
 // App 4.0.88 uses the work's Scratch key hats. Give each text sprite the
@@ -80,12 +78,12 @@ for (const name of Object.keys(actors).filter(name => name.startsWith('Menu'))) 
   }
   project.targets.push(label);
 }
-refreshPoseOfferInputs(project);
 const baseSb3Bytes = serializeSb3(archive, project);
 const {source: runtimeExtensionSource, spec} = await readRuntime(appPath, version, 'playback');
 const projectRoot = import.meta.dirname;
 assert.match(runtimeExtensionSource, /^\/\/ Kamishibai capabilities: action-macros-v1$/mu);
-assert(runtimeExtensionSource.includes('localized-labels-v1'));
+for (const capability of ['localized-labels-v1', 'localized-pose-guides-v1', 'optional-camera-v1'])
+  assert(runtimeExtensionSource.includes(capability), 'The App lacks ' + capability);
 const schema = JSON.parse(await readFile(new URL('schema/dsl-4.schema.json', app), 'utf8'));
 const sourceFrontend = createDsl4ProductionSourceFrontend(schema, {
   actionMacrosEnabled: true, localizedStoryEnabled: true,

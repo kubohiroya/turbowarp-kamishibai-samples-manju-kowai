@@ -567,7 +567,6 @@ scenes:
                           else:
                             - wait: 8
     - wait: 3
-    - broadcastMessageAndWait: manjuPoseFinish
     - stopBgm: 0.8
   return-to-title:
     - broadcastMessageAndWait: kamishibaiReturnToTitle
