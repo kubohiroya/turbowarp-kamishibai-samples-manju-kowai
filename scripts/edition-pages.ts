@@ -13,9 +13,13 @@ interface Publication {
   publicUrl: string;
 }
 
-function archiveFor(record: PreviousEdition) {
-  assert(record.archive, record.edition + ' must have a published archive.');
-  return record.archive;
+/**
+ * Where an edition can be read before its ZIP is published: the pinned commit of its snapshot
+ * branch. GitHub packs that commit on request, so this ZIP has no recorded size or SHA-256.
+ */
+export function snapshotLinks({repository, commit, edition}: PreviousEdition) {
+  const base = repository.slice(0, -4);
+  return {files: base + '/tree/' + commit + '/' + edition, zip: base + '/archive/' + commit + '.zip'};
 }
 
 function escapeHtml(value: string): string {
@@ -24,13 +28,15 @@ function escapeHtml(value: string): string {
 
 export function renderEditionHistory(history: readonly PreviousEdition[]): string {
   return [...history].reverse().map((record) => {
-    const archive = archiveFor(record);
+    const {archive} = record;
     const id = path.posix.basename(record.edition);
     const gallery = record.edition.startsWith('media/');
-    const href = gallery ? archive.url : id + '/';
+    const href = gallery ? archive?.url ?? snapshotLinks(record).files : id + '/';
     const label = gallery ? '場面画像の保存版 ' + id : id;
-    return '<li><a href="' + href + '">' + label + '</a><span class="work-formats__note">ZIP '
-      + Math.round(archive.size / 1e6) + ' MB・SHA-256 ' + archive.sha256.slice(0, 12) + '…</span></li>';
+    const note = archive
+      ? 'ZIP ' + Math.round(archive.size / 1e6) + ' MB・SHA-256 ' + archive.sha256.slice(0, 12) + '…'
+      : '保存用ブランチ ' + record.commit.slice(0, 7);
+    return '<li><a href="' + href + '">' + label + '</a><span class="work-formats__note">' + note + '</span></li>';
   }).join('\n          ');
 }
 
@@ -86,7 +92,7 @@ export async function publishEditionPages(
 
   for (const record of history) {
     if (!record.edition.startsWith('editions/')) continue;
-    const archive = archiveFor(record);
+    const {archive} = record;
     const versionId = path.posix.basename(record.edition);
     assert.notEqual(versionId, currentId, 'The current work edition cannot also be archived.');
     const publishedPath = record.edition + '/stories/' + work.id + '/';
@@ -95,17 +101,23 @@ export async function publishEditionPages(
     const entryPoint = publishedPath + webEntryPoint;
     const legacyUrl = new URL(publishedPath, siteUrl).href;
     const retainedPage = record.retainUrl ? legacyUrl : undefined;
-    const content = '    <p>この版は GitHub Release の ZIP で保存しています。</p>\n'
-      + '    <p><a href="' + archive.url + '">保存版の ZIP をダウンロード</a>（'
-      + (archive.size / 1e6).toFixed(1) + ' MB）</p>\n'
+    const links = snapshotLinks(record);
+    const content = (archive
+      ? '    <p>この版は GitHub Release の ZIP で保存しています。</p>\n'
+        + '    <p><a href="' + archive.url + '">保存版の ZIP をダウンロード</a>（'
+        + (archive.size / 1e6).toFixed(1) + ' MB）</p>\n'
+      : '    <p>この版は GitHub の保存用ブランチで保存しています。</p>\n'
+        + '    <p><a href="' + links.zip + '">保存版の ZIP をダウンロード</a>（GitHub がブランチの内容から作成します）</p>\n'
+        + '    <p><a href="' + links.files + '">保存したファイルの一覧</a></p>\n')
       + '    <p>展開後に <code>' + entryPoint + '</code> を開くと、この版を再生できます。</p>\n'
-      + '    <p>ZIP の SHA-256 <code>' + archive.sha256 + '</code></p>\n'
+      + (archive ? '    <p>ZIP の SHA-256 <code>' + archive.sha256 + '</code></p>\n' : '')
       + '    <p><a href="' + originalPublication + '">公開当時のメタデータ</a></p>\n'
       + (retainedPage ? '    <p><a href="' + retainedPage + '">この版のオンライン公開ページ</a></p>\n' : '');
     await writePage(versionId, {
       status: 'archived',
-      archive: {...archive, entryPoint},
-      snapshot: {repository: record.repository, commit: record.commit, publicationUrl: originalPublication},
+      ...(archive ? {archive: {...archive, entryPoint}} : {}),
+      snapshot: {repository: record.repository, commit: record.commit, publicationUrl: originalPublication,
+        ...(archive ? {} : {downloadUrl: links.zip, entryPoint})},
       onlineWorkPage: retainedPage,
     }, content);
 
