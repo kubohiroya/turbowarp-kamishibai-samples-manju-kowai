@@ -187,21 +187,19 @@
           <h3>提供形式</h3>
           <ul>
           <li><a href="{{storyPath}}manju-kowai.k4.yml">DSL4.0 YAML台本</a><span class="work-formats__note">親台本とシーン別YAMLは編集素材ZIPでまとめて取得できます。</span></li>
-          <li><a href="{{storyPath}}manju-kowai-4.0.sb3">台本埋め込みSB3</a><span class="work-formats__note">場面別YAMLと<a href="{{storyPath}}common-effects.k4.yml">共通演出</a>を取り込み、引数付き include で呼び出します。</span><br><a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url={{encodedWorkUrl}}manju-kowai-4.0.sb3" target="_blank" rel="noopener noreferrer"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a><span class="work-formats__note">文書アイコンから原文YAML・共通YAMLブロック・台本ブロックを表示できます。</span></li>
-          <li><a href="{{storyPath}}manju-kowai-blocks-4.0.sb3">ブロック台本SB3</a><span class="work-formats__note">親台本の include ブロックから場面別のブロック台本を読み込みます。</span><br><a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url={{encodedWorkUrl}}manju-kowai-blocks-4.0.sb3" target="_blank" rel="noopener noreferrer"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a><span class="work-formats__note">「この部分を使う［オン／オフ］」も追加できます。<a href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/block-author-guides/dsl-4.0-block-author-guide/#use-section">図版付きの使い方</a></span></li>
+          <li><a href="{{storyPath}}manju-kowai-4.0.sb3">SB3</a><span class="work-formats__note">場面別YAMLと<a href="{{storyPath}}common-effects.k4.yml">共通演出</a>を取り込み、引数付き include で呼び出します。</span><br><a class="twpe-edit-button" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusYamlEditor=1&amp;project_url={{encodedWorkUrl}}manju-kowai-4.0.sb3" target="_blank" rel="noopener noreferrer"><img src="https://kubohiroya.github.io/turbowarp-plus-editor/assets/icon.svg" width="32" height="32" alt="" aria-hidden="true">TurboWarp-Plus-Editorで編集</a><span class="work-formats__note">同じ台本をブロックでもYAMLでも表示・編集できます。ステージのコードで文書アイコンを押し、「ブロック表示」と「YAML表示」を切り替えます。ブロックでは「この部分を使う［オン／オフ］」も追加できます。<a href="https://kubohiroya.github.io/turbowarp-kamishibai-docs/4.0/block-author-guides/dsl-4.0-block-author-guide/#use-section">図版付きの使い方</a></span></li>
           <li><a href="{{storyPath}}web-4.0/">Web版</a></li>
           </ul>
         </section>
 
-        <p><a href="{{storyPath}}web-blocks-4.0/">ブロック台本版で再生</a> ／ <a href="{{storyPath}}manju-kowai-blocks-4.0.sb3" download>ブロック台本版SB3をダウンロード</a></p>
-        <p><a href="{{storyPath}}web-4.0/">YAML版で再生</a> ／ <a href="{{storyPath}}manju-kowai-source.zip" download>編集素材ZIP</a></p>
+        <p><a href="{{storyPath}}web-4.0/">Web版で再生</a> ／ <a href="{{storyPath}}manju-kowai-4.0.sb3" download>SB3をダウンロード</a> ／ <a href="{{storyPath}}manju-kowai-source.zip" download>編集素材ZIP</a></p>
       </section>
       <section aria-labelledby="work-guide">
         <h2 id="work-guide">使い方・関連資料</h2>
     <p>上演時間は約3分35秒です。字幕は画面下、吹き出し、左縁、活動写真風、字幕なしから選べます。▼のクリック・タップ、または Enter で先へ送れます。</p>
         <p>タイトル画面の「設定」→「作品の言語」→「字幕」で日本語・英語を選べます。ナレーションと台詞の字幕、字幕選択メニュー、ポーズ案内が切り替わります。</p>
         <p lang="en">To see the story, subtitle menu and pose instructions in English, select English under Config → Story languages → Subtitles before you start.</p>
-        <p>YAML版は親台本の include で、ブロック台本版は親台本の include ブロックで場面別の台本を読み込みます。親台本とシーン別YAMLは編集素材ZIPに入っています。</p>
+        <p>台本は、親台本から場面別の台本を include で読み込みます。親台本とシーン別YAMLは編集素材ZIPに入っています。</p>
         <p>「カメラでポーズ参加」は任意です。上演を始める前に、タイトル画面の下のボタンでオンにします。参加すると、ステージ上部に全身の手本が出ます。対象のポーズの信頼度が最も高く、60%以上になると、進捗ゲージが伸びます。ゲージが満ちるか「次へ」（Next）を押すと上演が続きます。カメラ映像と骨格は案内の下に重なります。認識の待ち時間は準備完了から最大45秒です。分類モデルは<a href="{{classifierReleaseUrl}}">GitHub Releaseの版付きモデル</a>と同じ内容の、このサイトのコピーを使います。</p>
       </section>
       <details id="work-generation">
