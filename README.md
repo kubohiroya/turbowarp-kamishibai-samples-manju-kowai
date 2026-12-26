@@ -28,11 +28,13 @@ TURBOWARP_KAMISHIBAI_APP_ROOT=/path/to/verified-app pnpm build
 
 `dist/pages/` が公開成果物です。公開中の版付きパスは `site/publication.json` にあります。
 
-各公開版の案内ページとメタデータは `/<版ID>/` と `/<版ID>/metadata.json` に残します。Pages には現行版と `latest/` だけを配信し、退役した版の URL は案内ページへ転送します。ただし、docs の教材・ガイドやサンプル集のカタログが直接参照している版は `site/previous-pages.json` の `retainUrl` で Pages に残します。退役した版は `legacy/pages-*` ブランチの検証済みスナップショットから ZIP を作り、GitHub Release の資産として公開して `site/previous-pages.json` に名前・サイズ・SHA-256・URL を記録します。ZIP の公開前でも、案内ページは保存用ブランチの固定コミットから、ファイルの一覧と GitHub が作る ZIP へ案内します。ZIP を公開すると、案内ページのリンクは GitHub Release に替わります。
+各公開版の案内ページとメタデータは `/<版ID>/` と `/<版ID>/metadata.json` に残します。Pages には現行版と `latest/` だけを配信し、退役した版の URL は案内ページへ転送します。ただし、docs の教材・ガイドやサンプル集のカタログが直接参照している版は `site/previous-pages.json` の `retainUrl` で Pages に残します。退役した版は `legacy/pages-*` ブランチの検証済みスナップショットから ZIP を作り、GitHub Release の資産として公開して `site/previous-pages.json` に名前・サイズ・SHA-256・URL を記録します。ZIP の公開前でも、案内ページは保存用ブランチの固定コミットから、ファイルの一覧と GitHub が作る ZIP へ案内します。ZIP を記録すると、案内ページのリンクは GitHub Release に替わります。
+
+退役した版の ZIP は、手作業で添付しません。保存用ブランチを push して `site/previous-pages.json` に加え、`pnpm previous-pages:record` で名前・サイズ・SHA-256・URL を記録します。プルリクエストの検査が同じ ZIP を作れることを確かめ、`main` へのマージ後に GitHub Actions が Release を作って添付し、そのあとページを公開します。
 
 ```sh
 pnpm previous-pages:status
-pnpm previous-pages:publish
+pnpm previous-pages:record
 ```
 
 ### 紙芝居ランタイムの固定

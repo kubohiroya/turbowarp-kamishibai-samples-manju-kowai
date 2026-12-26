@@ -35,7 +35,11 @@ jobs:
           path: .tmp/app
       - uses: pnpm/action-setup@v6
       - run: pnpm install --frozen-lockfile
-      - run: node --test scripts/thumbnail-gallery.test.ts scripts/previous-pages.test.ts scripts/latest-pages.test.ts scripts/settings-hat-layout.test.ts scripts/show-script-as-blocks.test.ts
+      - run: node --test scripts/thumbnail-gallery.test.ts scripts/previous-pages.test.ts scripts/latest-pages.test.ts scripts/settings-hat-layout.test.ts scripts/show-script-as-blocks.test.ts scripts/edition-pages.test.ts scripts/release-previous-pages.test.ts
+      - name: Check the archives to be released
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-previous-pages.ts --check
       - working-directory: .tmp/app
         run: |
           pnpm install --frozen-lockfile
@@ -47,9 +51,30 @@ jobs:
         with:
           path: dist/pages
 
-  deploy:
+  # The pages link to these files, so they must exist before the pages are published.
+  release-archives:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      TZ: Asia/Tokyo
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-previous-pages.ts
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [verify, release-archives]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
