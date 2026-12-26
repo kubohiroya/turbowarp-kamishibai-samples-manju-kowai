@@ -1,0 +1,24 @@
+# Generated from story-text.json by prepare.mjs.
+poseGuides:
+  Kichi:
+    label: 吉
+    title: 吉のポーズをとろう
+    hint: 片手を横に振って、蛇を追い払う。
+    imageAlt: 蛇をこわがる吉のポーズの見本
+  Hachi:
+    label: 八
+    title: 八のポーズをとろう
+    hint: 片手で首元を押さえ、反対の手で頭上を払う。
+    imageAlt: 蜘蛛をこわがる八のポーズの見本
+  Kuma:
+    label: 熊
+    title: 熊のポーズをとろう
+    hint: 首をすくめ、両手でへそを押さえる。
+    imageAlt: 雷をこわがる熊のポーズの見本
+  Matsu:
+    label: 松
+    title: 松つぁんのポーズをとろう
+    hint: 片袖で口元を隠し、身をすくめる。
+    imageAlt: まんじゅうをこわがる松つぁんのポーズの見本
+  Other:
+    label: ？

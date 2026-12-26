@@ -1,0 +1,20 @@
+# Generated from story-text.json by prepare.mjs.
+assets:
+  PoseGuideKichi:
+    kind: image
+    file: assets/pose-guides/kichi.png
+  PoseGuideHachi:
+    kind: image
+    file: assets/pose-guides/hachi.png
+  PoseGuideKuma:
+    kind: image
+    file: assets/pose-guides/kuma.png
+  PoseGuideMatsu:
+    kind: image
+    file: assets/pose-guides/matsu.png
+  DialogueNextA:
+    kind: image
+    file: assets/dialogue/next-a.svg
+  DialogueNextB:
+    kind: image
+    file: assets/dialogue/next-b.svg

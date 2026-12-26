@@ -1,0 +1,5 @@
+# Generated from story-text.json by prepare.mjs.
+include:
+  - en/lines.k4.yml
+  - en/labels.k4.yml
+  - en/pose-guides.k4.yml
