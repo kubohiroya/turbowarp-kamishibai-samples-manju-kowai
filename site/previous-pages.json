@@ -328,12 +328,24 @@
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai.git",
     "ref": "legacy/pages-app-4.0.124-0f08b8a9",
     "commit": "9665f7e4a6e3d37e01146e99fbbe75b546784458",
-    "edition": "editions/app-4.0.124-0f08b8a9"
+    "edition": "editions/app-4.0.124-0f08b8a9",
+    "archive": {
+      "name": "pages-app-4.0.124-0f08b8a9.zip",
+      "size": 159309196,
+      "sha256": "4d1ba9bd1de128c7e2047c0b8e7630e0c13bfe4b559104c9672a491cf209b5cc",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai/releases/download/pages-20261226-c35c2635/pages-app-4.0.124-0f08b8a9.zip"
+    }
   },
   {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai.git",
     "ref": "legacy/pages-app-4.0.133-3c8ff477",
     "commit": "06da883e292c2eccc6c6d923c5f46e64050da82c",
-    "edition": "editions/app-4.0.133-3c8ff477"
+    "edition": "editions/app-4.0.133-3c8ff477",
+    "archive": {
+      "name": "pages-app-4.0.133-3c8ff477.zip",
+      "size": 155645830,
+      "sha256": "070095f82d20d21bf41453f5a3a7fe8fdc952091dcf35434f9cf20fa6a1e015d",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-manju-kowai/releases/download/pages-20261226-d0563be0/pages-app-4.0.133-3c8ff477.zip"
+    }
   }
 ]
