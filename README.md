@@ -37,7 +37,7 @@ pnpm previous-pages:publish
 
 ### 紙芝居ランタイムの固定
 
-再生用とブロック台本用は App 4.0.133 の公式 JS を個別に参照します。配布 SB3 の `turboWarpPlus.extensions` には版付き URL と SHA-256 を記録します。ポーズ参加も App の機能を使うため、専用の拡張は同梱しません。オフライン用の Web 版は、同じ JS をパッケージ化します。
+再生用とブロック台本用は App 4.0.133 の公式 JS を個別に参照します。配布 SB3 の `turboWarpPlus.extensions` には版付き URL と SHA-256 を記録します。`manju-kowai-4.0.sb3` は、日英の字幕を含む全文書が最初からブロックで開きます。ポーズ参加も App の機能を使うため、専用の拡張は同梱しません。オフライン用の Web 版は、同じ JS をパッケージ化します。
 
 `sb3-assets.json` の旧版は絵、音、操作用ブロックの入力として維持します。アプリの版は `app-release.json` で指定し、そのコミットでビルドした App を `TURBOWARP_KAMISHIBAI_APP_ROOT` に設定します。通常のビルドで台本から両形式を作り直し、記録と照合します。配布された編集素材の再生成にはこのリポジトリの `scripts/` も必要です。
 

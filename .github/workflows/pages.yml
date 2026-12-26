@@ -35,7 +35,7 @@ jobs:
           path: .tmp/app
       - uses: pnpm/action-setup@v6
       - run: pnpm install --frozen-lockfile
-      - run: node --test scripts/thumbnail-gallery.test.ts scripts/previous-pages.test.ts scripts/latest-pages.test.ts scripts/settings-hat-layout.test.ts
+      - run: node --test scripts/thumbnail-gallery.test.ts scripts/previous-pages.test.ts scripts/latest-pages.test.ts scripts/settings-hat-layout.test.ts scripts/show-script-as-blocks.test.ts
       - working-directory: .tmp/app
         run: |
           pnpm install --frozen-lockfile

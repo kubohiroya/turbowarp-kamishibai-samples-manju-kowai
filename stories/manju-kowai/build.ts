@@ -12,6 +12,7 @@ import {projectRoot, readAppRelease} from '../../scripts/app-dependency.ts';
 import {arrangeSb3} from '../../scripts/arrange-sb3.ts';
 import {buildPackagedWeb} from '../../scripts/build-packaged-web.ts';
 import {fetchSb3Assets, readSb3Manifest} from '../../scripts/sb3-assets.ts';
+import {showScriptAsBlocks} from '../../scripts/show-script-as-blocks.ts';
 import {currentClassifier} from './source/pose/classifier-release.mjs';
 export {default as manjuMusicCredit} from './source/music-credit.json' with {type: 'json'};
 
@@ -101,6 +102,9 @@ export async function buildManjuKowai(
     }
   }
   const inputs = await buildInputs();
+  // Open the distributed story as blocks. The Web player is built from the plain YAML view, which
+  // starts without reading the blocks back.
+  const openedAsBlocks = arrangeSb3(await showScriptAsBlocks(inputs[0]!, appRoot));
 
   const publicSourceFiles = [
     'manju-kowai.k4.yml', 'common-effects.k4.yml',
@@ -175,7 +179,8 @@ export async function buildManjuKowai(
         }
       }
       const arranged = arrangeSb3(sb3);
-      const record = {path: project.path, size: arranged.length, sha256: createHash('sha256').update(arranged).digest('hex')};
+      const distributed = key === 'output' ? openedAsBlocks : arranged;
+      const record = {path: project.path, size: distributed.length, sha256: createHash('sha256').update(distributed).digest('hex')};
       if (previewDirectory || writeLock) {
         lock[key] = record;
       } else {
@@ -245,6 +250,7 @@ export async function buildManjuKowai(
     if (previewDirectory || writeLock) lock[format.web] = record;
     else assert.deepEqual(record, lock[format.web]);
   }
+  await writeFile(path.join(outputDirectory, lock.output.path), openedAsBlocks);
   const outputs = formats.flatMap(({project, web}) => [lock[project], lock[web]]);
   if (previewDirectory || writeLock) provenance.outputs = outputs;
   else assert.deepEqual(outputs, provenance.outputs);
