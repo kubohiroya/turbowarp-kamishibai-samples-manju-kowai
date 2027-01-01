@@ -1,0 +1,5 @@
+# Generated from story-text.json by prepare.mjs.
+assets:
+  ManjuTheme:
+    kind: sound
+    file: assets/music/theme.mp3

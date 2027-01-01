@@ -1,0 +1,107 @@
+# Generated from story-text.json by prepare.mjs.
+kamishibai: "4.0"
+localization:
+  default: ja
+  tracks:
+    ja: tracks/ja.k4.yml
+    en: tracks/en.k4.yml
+titleScreen:
+  title: まんじゅうこわい
+  credits:
+    - title: One Croquette Riddim
+      author: irieweb537
+      source: https://pixabay.com/music/reggae-one-croquette-riddim-127848/
+      license: Pixabay Content License
+      licenseUrl: https://pixabay.com/service/license-summary/
+ending:
+  card:
+    title: おしまい
+    seconds: 3.2
+    backgroundColor: "#262321"
+    textColor: "#fff2dd"
+  returnToTitle: true
+controls:
+  keymaps:
+    production:
+      Space: navigation.nextAction
+      ArrowRight: navigation.nextAction
+recognition:
+  camera: optional
+  sequence:
+    confidenceThreshold: 0.6
+    fullConfidenceHoldSeconds: 1
+    requireTopMatch: true
+    timeoutSeconds: 45
+  navigation:
+    allowSkip: true
+  preview:
+    mirroring: mirrored
+    position: full-stage
+    opacity: 0.2
+    overlay:
+      visible: true
+      minimumConfidence: 0.3
+      boneStyle:
+        color: "#72ffe3"
+  feedback:
+    mode: presenter
+    style: stage-overlay
+    dimOthers:
+      actors:
+        - Kichi
+        - Hachi
+        - Kuma
+        - Matsu
+      brightness: -50
+    theme:
+      background: "#271b15f5"
+      text: "#fff4e4"
+      secondaryText: "#ead7bf"
+      border: "#b39778"
+      waiting: "#ffd582"
+      matching: "#a8efbe"
+      inactive: "#b99e82"
+      button: "#7a4a2b"
+    classes:
+      - pose: Kichi
+        label: 吉
+      - pose: Hachi
+        label: 八
+      - pose: Kuma
+        label: 熊
+      - pose: Matsu
+        label: 松
+      - pose: Other
+        label: ？
+    guides:
+      Kichi:
+        image: PoseGuideKichi
+      Hachi:
+        image: PoseGuideHachi
+      Kuma:
+        image: PoseGuideKuma
+      Matsu:
+        image: PoseGuideMatsu
+cover:
+  backdrop: Cover
+variables:
+  captionMode: Bottom
+  captionLayout: Bottom
+include:
+  - assets-backdrops.k4.yml
+  - assets-costumes-1.k4.yml
+  - assets-costumes-2.k4.yml
+  - assets-images.k4.yml
+  - assets-sounds.k4.yml
+  - assets-recognition-models.k4.yml
+  - actors.k4.yml
+  - styles.k4.yml
+  - common-effects.k4.yml
+  - scene-settings.k4.yml
+  - scene-opening.k4.yml
+  - scene-gathering.k4.yml
+  - scene-frights.k4.yml
+  - scene-confession.k4.yml
+  - scene-prank.k4.yml
+  - scene-discovery.k4.yml
+  - scene-tea.k4.yml

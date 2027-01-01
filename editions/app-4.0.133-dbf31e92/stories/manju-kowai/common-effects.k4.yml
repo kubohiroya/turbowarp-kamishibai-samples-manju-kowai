@@ -1,0 +1,41 @@
+# Generated from story-text.json by prepare.mjs.
+macros:
+  finishInlineCaption:
+    params:
+      seconds: number
+    actions:
+      - narration:
+          text: ⁠
+          seconds: { param: seconds }
+          styles:
+            - InlineCaptionAdvance
+          waitFor: advance
+      - Caption.hide: {}
+  swayWallShadow:
+    params:
+      x: number
+      y: number
+    actions:
+      - WallShadows.setTransparency: 0
+      - WallShadows.animate:
+          to:
+            x: { param: x }
+            y: { param: y }
+            transparency: 22
+          seconds: 3.2
+          easing: easeInOut
+          repeat: 20
+          alternate: true
+          background: true
+  showTransitionOverlay:
+    params:
+      skin: string
+      initialTransparency: number
+    actions:
+      - TransitionOverlay.setTransparency: { param: initialTransparency }
+      - TransitionOverlay.show:
+          skin: { param: skin }
+          x: 0
+          y: 0
+          scale: 100
+      - TransitionOverlay.setLayer: front

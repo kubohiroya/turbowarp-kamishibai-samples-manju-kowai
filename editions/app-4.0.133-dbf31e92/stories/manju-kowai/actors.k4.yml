@@ -1,0 +1,36 @@
+# Generated from story-text.json by prepare.mjs.
+actors:
+  Caption: CaptionBlank
+  Voice: VoiceBlank
+  TransitionOverlay: FadeBlack
+  ImagineBackdrop: ImagineGradient
+  ImagineFigure: ImagineSnake1
+  MenuGenre: MenuGenreBlank
+  MenuTitle: MenuTitleBlank
+  MenuHint: MenuHintBlank
+  ModeBottom: ModeBottomSkin
+  MenuBottom: MenuBottomBlank
+  ModeBubble: ModeBubbleSkin
+  MenuBubble: MenuBubbleBlank
+  ModeLeft: ModeLeftSkin
+  MenuLeft: MenuLeftBlank
+  ModeIntertitle: ModeIntertitleSkin
+  MenuIntertitle: MenuIntertitleBlank
+  ModeHidden: ModeHiddenSkin
+  MenuHidden: MenuHiddenBlank
+  Hachi: HachiGathering
+  Kichi: KichiGathering
+  Kuma: KumaGathering
+  Matsu: MatsuGathering
+  Sandal: SandalGathering
+  HeldSandal: HeldSandalGathering
+  WallShadows: WallShadowsFrights
+  Andon: AndonFrights
+  Pillow: PillowPrank
+  Quilt: QuiltPrank
+  BunTray: BunTrayPrank
+  FoldedQuilt: FoldedQuiltDiscovery
+  Door: DoorDiscovery
+  BittenBun: BittenBunDiscovery
+  EmptyTray: EmptyTrayDiscovery
+  Tea: TeaTea

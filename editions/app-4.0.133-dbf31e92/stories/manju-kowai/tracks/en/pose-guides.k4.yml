@@ -1,0 +1,24 @@
+# Generated from story-text.json by prepare.mjs.
+poseGuides:
+  Kichi:
+    label: Kichi
+    title: Copy Kichi’s pose
+    hint: Wave one hand to shoo the snake away.
+    imageAlt: "Example pose: Kichi shooing away a snake"
+  Hachi:
+    label: Hachi
+    title: Copy Hachi’s pose
+    hint: Touch your neck with one hand. Sweep the other over your head.
+    imageAlt: "Example pose: Hachi brushing away a spider"
+  Kuma:
+    label: Kuma
+    title: Copy Kuma’s pose
+    hint: Hunch your shoulders and cover your belly button with both hands.
+    imageAlt: "Example pose: Kuma hiding his belly button from the thunder god"
+  Matsu:
+    label: Matsu
+    title: Copy Matsu’s pose
+    hint: Crouch down and hide your mouth behind your sleeve.
+    imageAlt: "Example pose: Matsu cowering at the sight of manju"
+  Other:
+    label: "?"
