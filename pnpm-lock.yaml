@@ -201,6 +201,9 @@ importers:
       '@kubohiroya/turbowarp-kamishibai-site-navigation':
         specifier: ^0.4.0
         version: 0.4.0
+      '@kubohiroya/turbowarp-kamishibai-work-tools':
+        specifier: 0.1.0
+        version: 0.1.0
       '@kubohiroya/turbowarp-sb3-save-format':
         specifier: 0.8.6
         version: 0.8.6
@@ -337,6 +340,11 @@ packages:
   '@kubohiroya/turbowarp-kamishibai-site-navigation@0.4.0':
     resolution: {integrity: sha512-ATrksLsKzxPAUUs/T6oYAK3Mqqg4TH3XlhH288fK09jpMhsvseOScrd9xslhfF9eYjTLJ5xmBN6sB02c7LWNmg==}
     engines: {node: '>=24'}
+
+  '@kubohiroya/turbowarp-kamishibai-work-tools@0.1.0':
+    resolution: {integrity: sha512-wQjDr3zjhe1Fa3es2fJ81YI3xN+soTaiyWVFDk+9BvHkXc9eEHyn6fq+Ii8zwFG+laTvVgHRlv7kIrwpF3TmFw==}
+    engines: {node: '>=24'}
+    hasBin: true
 
   '@kubohiroya/turbowarp-plus-editor-test@0.6.4':
     resolution: {integrity: sha512-i6rkgbIcYG1s0sktgPoD7fBZHZivQcSvG0+p13hmrqsnC+qNAkSo/0gnBvknBymboHZRJRTP4YpygOPq4ngEHw==}
@@ -1227,6 +1235,8 @@ snapshots:
       - '@kubohiroya/turbowarp-runtime-expression'
 
   '@kubohiroya/turbowarp-kamishibai-site-navigation@0.4.0': {}
+
+  '@kubohiroya/turbowarp-kamishibai-work-tools@0.1.0': {}
 
   '@kubohiroya/turbowarp-plus-editor-test@0.6.4': {}
 
