@@ -8,10 +8,10 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {strFromU8, unzipSync, zipSync} from 'fflate';
 
-import {projectRoot, readAppRelease} from '../../scripts/app-dependency.ts';
+import {projectRoot, readAppRelease, vendoredExtensionsDirectory, work} from '../../scripts/app-dependency.ts';
 import {arrangeSb3} from '../../scripts/arrange-sb3.ts';
-import {buildPackagedWeb} from '../../scripts/build-packaged-web.ts';
-import {fetchSb3Assets, readSb3Manifest} from '../../scripts/sb3-assets.ts';
+import {buildPackagedWeb} from '@kubohiroya/turbowarp-kamishibai-work-tools/build-packaged-web';
+import {fetchSb3Assets, readSb3Manifest} from '@kubohiroya/turbowarp-kamishibai-work-tools/sb3-assets';
 import {showScriptAsBlocks} from '../../scripts/show-script-as-blocks.ts';
 import {currentClassifier} from './source/pose/classifier-release.mjs';
 export {default as manjuMusicCredit} from './source/music-credit.json' with {type: 'json'};
@@ -78,7 +78,7 @@ export async function buildManjuKowai(
     {project: 'blocks', web: 'blocksWeb', outputDirectory: 'web-blocks-4.0'},
   ] as const;
 
-  if (fetchAssets && !previewDirectory) await fetchSb3Assets({});
+  if (fetchAssets && !previewDirectory) await fetchSb3Assets({work});
 
   // Reuse artwork, controls and audio from the verified work.
   async function buildInputs() {
@@ -86,7 +86,7 @@ export async function buildManjuKowai(
     try {
       if (!previewDirectory) {
         const input = path.join(storyDirectory, lock.output.path);
-        const source = (await readSb3Manifest()).files.find(file =>
+        const source = (await readSb3Manifest(work)).files.find(file =>
           file.path === 'stories/manju-kowai/' + lock.output.path);
         assert(source, 'Missing source work in sb3-assets.json');
         assert.equal(createHash('sha256').update(await readFile(input)).digest('hex'), source.sha256);
@@ -214,6 +214,7 @@ export async function buildManjuKowai(
   const pose = provenance.poseParticipation;
   for (const format of formats) {
     const web = await buildPackagedWeb({
+      vendoredExtensionsDirectory,
       runtimeSource: (format.project === 'blocks' ? authoring : playback).source,
       inputSb3Path: path.join(outputDirectory, lock[format.project].path),
       outputSampleDirectory: outputDirectory,
