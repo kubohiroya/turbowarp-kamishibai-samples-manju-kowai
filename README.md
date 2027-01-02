@@ -8,7 +8,7 @@ TurboWarp 紙芝居の作品ソース、ビルド、GitHub Pages の公開設定
 
 - [作品の公開ページ](https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/)
 - [移行元の Samples コミット](https://github.com/kubohiroya/turbowarp-kamishibai-samples/tree/d316974f90b6bb3e57e20b83cbf6abada5b0597c)
-- [App 4.0.143 の公開版](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.143)
+- [App 4.0.144 の公開版](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.144)
 
 版をまたいで変わらない固定 URL として `/latest/` も公開します。`/latest/` は現行版の配布用フォルダーで、`/latest/manju-kowai-4.0.sb3` と、その生成記録（lock・manifest）、記録が指す Web 版を同じ相対パスで置きます。`/latest/` を開くと作品ページへ移ります。ビルドは、生成記録の版とハッシュが `/latest/` の SB3 と Web 版に一致しないと失敗します。
 
@@ -39,7 +39,7 @@ pnpm previous-pages:record
 
 ### 紙芝居ランタイムの固定
 
-再生用とブロック台本用は App 4.0.143 の公式 JS を個別に参照します。配布 SB3 の `turboWarpPlus.extensions` には版付き URL と SHA-256 を記録します。`manju-kowai-4.0.sb3` は、日英の字幕を含む全文書が最初からブロックで開きます。ポーズ参加も App の機能を使うため、専用の拡張は同梱しません。オフライン用の Web 版は、同じ JS をパッケージ化します。
+再生用とブロック台本用は App 4.0.144 の公式 JS を個別に参照します。配布 SB3 の `turboWarpPlus.extensions` には版付き URL と SHA-256 を記録します。`manju-kowai-4.0.sb3` は、日英の字幕を含む全文書が最初からブロックで開きます。ポーズ参加も App の機能を使うため、専用の拡張は同梱しません。オフライン用の Web 版は、同じ JS をパッケージ化します。
 
 `sb3-assets.json` の旧版は絵、音、操作用ブロックの入力として維持します。アプリの版は `app-release.json` で指定し、そのコミットでビルドした App を `TURBOWARP_KAMISHIBAI_APP_ROOT` に設定します。通常のビルドで台本から両形式を作り直し、記録と照合します。配布された編集素材の再生成にはこのリポジトリの `scripts/` も必要です。
 
@@ -50,7 +50,7 @@ pnpm previous-pages:record
 `turbowarp-plus-packages` の作業ディレクトリで次のコマンドを実行すると、対象と配布物を確認できます。変更を適用する場合だけ `--apply` を付けます。
 
 ```sh
-npm run pin:kamishibai -- turbowarp-kamishibai-samples-manju-kowai --repos-dir ~/Dev --version 4.0.143
+npm run pin:kamishibai -- turbowarp-kamishibai-samples-manju-kowai --repos-dir ~/Dev --version 4.0.144
 ```
 
 `app-release.json` は公開済みの App、`runtime-assets.json` はその版の公式 JS の URL と SHA-256 を記録します。再生成時は対象版の素材を使います。App の新規公開だけで作品の固定記録は更新されません。

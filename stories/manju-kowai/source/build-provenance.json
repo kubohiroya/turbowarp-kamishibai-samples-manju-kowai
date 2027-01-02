@@ -1,31 +1,31 @@
 {
   "dsl": "4.0",
   "app": {
-    "version": "4.0.143",
-    "tag": "v4.0.143",
-    "commit": "bb67225879daa01d783ddb30448c128e13c05c8c",
-    "sourceIdentity": "sha256:77b6bb449e3c961e8949d49be30283b456be0abebd07d9f710174ad5e6b48165",
-    "releaseUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.143",
-    "publishedAt": "2027-01-01T23:43:08Z",
+    "version": "4.0.144",
+    "tag": "v4.0.144",
+    "commit": "495b475caf0863f8cc37b2e6e0a8ef75efee9422",
+    "sourceIdentity": "sha256:57146e99f1e0f2d5de8a75760f9adc027604f52261872cafc1b18c67f05c8efc",
+    "releaseUrl": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.144",
+    "publishedAt": "2027-01-02T08:38:40Z",
     "baseSb3": {
-      "filename": "kamishibai-4.0.143.sb3",
-      "sha256": "1435819dd938da76e7a52641e861fad3e430f9a09a07aec6dc2817e3e16682f5",
-      "size": 1829711,
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.143/kamishibai-4.0.143.sb3"
+      "filename": "kamishibai-4.0.144.sb3",
+      "sha256": "8a4537d2197aa614550a4085b3a4d917537df32ef896abf0fc877ffb5188a972",
+      "size": 1834064,
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.144/kamishibai-4.0.144.sb3"
     },
-    "metadataSource": "https://raw.githubusercontent.com/kubohiroya/turbowarp-kamishibai-app/bb67225879daa01d783ddb30448c128e13c05c8c/release-metadata/4.0.143.json",
+    "metadataSource": "https://raw.githubusercontent.com/kubohiroya/turbowarp-kamishibai-app/495b475caf0863f8cc37b2e6e0a8ef75efee9422/release-metadata/4.0.144.json",
     "playbackRuntime": {
       "profile": "playback",
-      "size": 3774345,
-      "sha256": "591b3e7ec2dc13d3e03c84af02284a326690eb2782d9eb9a6603b9dd136d7c7a",
-      "url": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.143/dist/builder/generated/dsl4-playback-runtime-extension.js",
+      "size": 3782262,
+      "sha256": "36dbbaa1ff020681dde16c1fa5bceadc1a5df68bc4b961d2c887cfc1245a8c88",
+      "url": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.144/dist/builder/generated/dsl4-playback-runtime-extension.js",
       "actionMacrosEnabled": true
     },
     "blockAuthoringRuntime": {
       "profile": "narrative",
-      "size": 4375717,
-      "sha256": "7f2700f7587c37ebbf3201be34391271351f649ea5fe2b38dee3c98cccb51b40",
-      "url": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.143/dist/builder/generated/dsl4-narrative-authoring-runtime-extension.js",
+      "size": 4383664,
+      "sha256": "bb7d46196964f6cf9d2d8b686cfada41b4aaf81d949aa2a3501e72224c966e6c",
+      "url": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.144/dist/builder/generated/dsl4-narrative-authoring-runtime-extension.js",
       "actionMacrosEnabled": true
     }
   },
@@ -33,22 +33,22 @@
     {
       "path": "manju-kowai-4.0.sb3",
       "size": 30967587,
-      "sha256": "9c8e73df3e4f3139ce5d1bf0f7eba033f05711a6f48704372ec209688c662a21"
+      "sha256": "3321dbc64290a66bfc6a84ef210092ab2d7cdb4dc81b60089a9905bc8186dba3"
     },
     {
       "path": "web-4.0/index.html",
-      "size": 45343014,
-      "sha256": "69d9416ca3357795c50c10f278aec37fb19cc995c497786b6d5ae73fc48f1343"
+      "size": 45353570,
+      "sha256": "8974218f33cd0f2777152c61a9cd218d718bf7e97e101e3b2f425b27fad7c837"
     },
     {
       "path": "manju-kowai-blocks-4.0.sb3",
-      "size": 30967598,
-      "sha256": "f8dc8d288b554762bbc555a9889649b91243f8bfec65c756e5a14f700fced2a0"
+      "size": 30967596,
+      "sha256": "96c500fe26952df3a59a002ba8047508ecc9897d6ce6f9d0abdcc80377e24558"
     },
     {
       "path": "web-blocks-4.0/index.html",
-      "size": 46207770,
-      "sha256": "ef852108d8ac8870d77abf257bfa1ed2625302de348a31f7cbf0b9179d7a9068"
+      "size": 46218366,
+      "sha256": "ee94b68ceee6365bf180df66d986e0cd328f8f6940e157a28bbaf1f544b64569"
     }
   ],
   "layeredArtwork": {
