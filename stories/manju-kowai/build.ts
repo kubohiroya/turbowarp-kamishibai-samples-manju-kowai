@@ -8,11 +8,10 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {strFromU8, unzipSync, zipSync} from 'fflate';
 
-import {projectRoot, readAppRelease, vendoredExtensionsDirectory, work} from '../../scripts/app-dependency.ts';
-import {arrangeSb3} from '../../scripts/arrange-sb3.ts';
+import {loadWorkSb3, projectRoot, readAppRelease, vendoredExtensionsDirectory, work} from '../../scripts/app-dependency.ts';
+import {sb3Arranger} from '../../scripts/arrange-sb3.ts';
 import {buildPackagedWeb} from '@kubohiroya/turbowarp-kamishibai-work-tools/build-packaged-web';
 import {fetchSb3Assets, readSb3Manifest} from '@kubohiroya/turbowarp-kamishibai-work-tools/sb3-assets';
-import {showScriptAsBlocks} from '../../scripts/show-script-as-blocks.ts';
 import {currentClassifier} from './source/pose/classifier-release.mjs';
 export {default as manjuMusicCredit} from './source/music-credit.json' with {type: 'json'};
 
@@ -104,7 +103,9 @@ export async function buildManjuKowai(
   const inputs = await buildInputs();
   // Open the distributed story as blocks. The Web player is built from the plain YAML view, which
   // starts without reading the blocks back.
-  const openedAsBlocks = arrangeSb3(await showScriptAsBlocks(inputs[0]!, appRoot));
+  const {showScriptAsBlocks} = await loadWorkSb3(appRoot);
+  const arrangeSb3 = await sb3Arranger(appRoot);
+  const openedAsBlocks = arrangeSb3(await showScriptAsBlocks(inputs[0]!));
 
   const publicSourceFiles = [
     'manju-kowai.k4.yml', 'common-effects.k4.yml',
