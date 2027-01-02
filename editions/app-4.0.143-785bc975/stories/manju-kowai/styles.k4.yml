@@ -1,0 +1,252 @@
+# Generated from story-text.json by prepare.mjs.
+textStyles:
+  menuTitle:
+    background: "#00000000"
+    color: "#FFF2DD"
+    font: sans-serif
+    size: 134
+    align: center
+  menuHint:
+    background: "#00000000"
+    color: "#DBBA94"
+    font: sans-serif
+    size: 77
+    align: center
+  menuOption:
+    background: "#00000000"
+    color: "#FFF2DD"
+    font: sans-serif
+    size: 95
+    align: center
+  menuDefault:
+    background: "#00000000"
+    color: "#2C1C15"
+    font: sans-serif
+    size: 95
+    align: center
+  narration:
+    background: "#4A4A4A"
+    color: "#FFF1D8"
+    font: sans-serif
+    size: 115
+    align: center
+  dialogue:
+    background: "#251B17"
+    color: "#FFFBF3"
+    font: sans-serif
+    size: 115
+    align: center
+  side:
+    background: "#00000000"
+    color: "#FFF2DD"
+    font: sans-serif
+    size: 100
+    align: center
+  bubble:
+    color: "#251B17"
+    font: sans-serif
+    size: 95
+    align: center
+  intertitle:
+    background: "#00000000"
+    color: "#FFF1D8"
+    font: serif
+    size: 135
+    align: center
+  captionAdvanceBlank:
+    background: "#00000000"
+    color: "#00000000"
+    font: sans-serif
+    size: 50
+  credits:
+    background: "#00000000"
+    color: "#FFF1D8"
+    font: sans-serif
+    size: 108
+    align: center
+bubbleStyles:
+  NarrationAtTop:
+    placement: HEADER_LIKE
+    visualStyle: NO_BUBBLE
+    textStyle: narration
+  InlineCaptionAdvance:
+    placement: CENTER
+    visualStyle: NO_BUBBLE
+    textStyle: captionAdvanceBlank
+  Dialogue:
+    textStyle: bubble
+    textLocale: ja
+    reveal:
+      unit: CHARACTER
+      layout: RESERVED
+      intervalSeconds: 0.035
+  gatheringKichi:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 14
+    tailLength: 19
+    maxWidth: 263
+    offset:
+      - 0
+      - 5
+  gatheringHachi:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 7
+    tailLength: 18
+    maxWidth: 263
+    offset:
+      - 0
+      - 5
+  frightsKichi:
+    styles:
+      - Dialogue
+    placement: 12
+    distance: 25
+    tailLength: 48
+    maxWidth: 263
+    offset:
+      - 46
+      - 5
+  frightsHachi:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 18
+    tailLength: 27
+    maxWidth: 263
+    offset:
+      - 0
+      - 5
+  frightsKuma:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 23
+    tailLength: 40
+    maxWidth: 263
+    offset:
+      - 0
+      - 5
+  frightsMatsu:
+    styles:
+      - Dialogue
+    placement: 348
+    distance: 17
+    tailLength: 27
+    maxWidth: 263
+    offset:
+      - -75
+      - 5
+  confessionKichi:
+    styles:
+      - Dialogue
+    placement: 12
+    distance: 28
+    tailLength: 53
+    maxWidth: 263
+    offset:
+      - 4
+      - 5
+  confessionKuma:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 46
+    tailLength: 54
+    maxWidth: 263
+    offset:
+      - 0
+      - 5
+  confessionMatsu:
+    styles:
+      - Dialogue
+    placement: 348
+    distance: 7
+    tailLength: 18
+    maxWidth: 263
+    offset:
+      - -68
+      - 5
+  prankHachi:
+    styles:
+      - Dialogue
+    placement: 12
+    distance: 7
+    tailLength: 18
+    maxWidth: 263
+    offset:
+      - 20
+      - 5
+  prankKuma:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 20
+    tailLength: 35
+    maxWidth: 263
+    offset:
+      - 0
+      - 5
+  prankKichi:
+    styles:
+      - Dialogue
+    placement: 348
+    distance: 23
+    tailLength: 41
+    maxWidth: 263
+    offset:
+      - -32
+      - 5
+  discoveryMatsu:
+    styles:
+      - Dialogue
+    placement: 348
+    distance: 7
+    tailLength: 18
+    maxWidth: 263
+    offset:
+      - -6
+      - 5
+  discoveryKichi:
+    styles:
+      - Dialogue
+    placement: 348
+    distance: 25
+    tailLength: 47
+    maxWidth: 263
+    offset:
+      - 16
+      - 5
+  discoveryHachi:
+    styles:
+      - Dialogue
+    placement: 12
+    distance: 14
+    tailLength: 18
+    maxWidth: 263
+    offset:
+      - 19
+      - 5
+  discoveryKuma:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 22
+    tailLength: 39
+    maxWidth: 263
+    offset:
+      - 0
+      - 5
+  teaMatsu:
+    styles:
+      - Dialogue
+    placement: 0
+    distance: 8
+    tailLength: 18
+    maxWidth: 263
+    offset:
+      - 0
+      - 5

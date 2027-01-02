@@ -1,0 +1,9 @@
+# Generated from story-text.json by prepare.mjs.
+assets:
+  PoseClassifier:
+    kind: recognitionModel
+    delivery: remote
+    loading: lazy
+    retention: story
+    source:
+      url: https://kubohiroya.github.io/turbowarp-kamishibai-samples-manju-kowai/models/pose-y92zZkyj2-e0c839d010a4/

@@ -1,0 +1,351 @@
+# Generated from story-text.json by prepare.mjs.
+labels:
+  settings:
+    genre: A classic rakugo tale
+    title: Subtitle style
+    hint: Click, tap or press 1–5
+    ModeBottom: Bottom subtitles
+    ModeBubble: Speech bubbles
+    ModeLeft: Left-side subtitles
+    ModeIntertitle: Silent film cards
+    ModeHidden: No subtitles
+  gathering:
+    cue2: |-
+      Dusk in Fukagawa, Edo. Work was over.
+      A cool breeze blew past the well.▼
+    cue2Side: |-
+      Dusk in
+      Fukagawa,
+      Edo. Work
+      was over.
+      A cool
+      breeze
+      blew past
+      the
+      well.▼
+    cue3: |-
+      Kichi: Come in, Matsu! It’s snug, but we can
+      squeeze in.▼
+    cue3Side: |-
+      Kichi:
+      Come in,
+      Matsu!
+      It’s
+      snug, but
+      we can
+      squeeze
+      in.▼
+    cue4: |-
+      Matsu slipped off his straw sandals
+      and squeezed in with his three friends.▼
+    cue4Side: |-
+      Matsu
+      slipped
+      off his
+      straw
+      sandals
+      and
+      squeezed
+      in with
+      his three
+      friends.▼
+    cue5: |-
+      Hachi: I pulled up the bucket, and down the
+      rope slid a snake…▼
+    cue5Side: |-
+      Hachi: I
+      pulled up
+      the
+      bucket,
+      and down
+      the rope
+      slid a
+      snake…▼
+  frights:
+    cue2: |-
+      Kichi: Stop! I hate snakes! They wriggle like
+      this…▼
+    cue2Side: |-
+      Kichi:
+      Stop! I
+      hate
+      snakes!
+      They
+      wriggle
+      like
+      this…▼
+    cue3: |-
+      Hachi: Spiders! One thread on my neck and…
+      Yikes!▼
+    cue3Side: |-
+      Hachi:
+      Spiders!
+      One
+      thread on
+      my neck
+      and…
+      Yikes!▼
+    cue4: |-
+      Kuma: T-thunder! I grab my belly button
+      before the first rumble!▼
+    cue4Side: |-
+      Kuma:
+      T-thunder!
+      I grab my
+      belly
+      button
+      before
+      the first
+      rumble!▼
+    cue5: |-
+      The lamp flickered. All three jumped.
+      Only Matsu snorted.▼
+    cue5Side: |-
+      The lamp
+      flickered.
+      All three
+      jumped.
+      Only
+      Matsu
+      snorted.▼
+    cue6: |-
+      Matsu: Funny how we’re all scared of
+      different things.▼
+    cue6Side: |-
+      Matsu:
+      Funny how
+      we’re all
+      scared of
+      different
+      things.▼
+  confession:
+    cue2: |-
+      Kichi: What scares you, Matsu?
+      Matsu: Just between us, I’m scared of…▼
+    cue2Side: |-
+      Kichi:
+      What
+      scares
+      you,
+      Matsu?
+      Matsu:
+      Just
+      between
+      us, I’m
+      scared
+      of…▼
+    cue3: "Matsu: M-m-m…▼"
+    cue3Side: |-
+      Matsu:
+      M-m-m…▼
+    cue4: "Matsu: Manju! I’m scared of manju!▼"
+    cue4Side: |-
+      Matsu:
+      Manju!
+      I’m
+      scared of
+      manju!▼
+    cue5: |-
+      Kuma: Manju? Those round buns filled with
+      sweet bean paste?▼
+    cue5Side: |-
+      Kuma:
+      Manju?
+      Those
+      round
+      buns
+      filled
+      with
+      sweet
+      bean
+      paste?▼
+    cue6: |-
+      Matsu: Don’t say “round”! Now I can see
+      them! My knees are shaking!▼
+    cue6Side: |-
+      Matsu:
+      Don’t say
+      “round”!
+      Now I can
+      see them!
+      My knees
+      are
+      shaking!▼
+    cue7: |-
+      Matsu hid his face in his sleeve,
+      got up and fled home next door.▼
+    cue7Side: |-
+      Matsu hid
+      his face
+      in his
+      sleeve,
+      got up and
+      fled home
+      next
+      door.▼
+  prank:
+    cue2: |-
+      They pooled their coins and bought
+      freshly steamed manju on the main street.▼
+    cue2Side: |-
+      They
+      pooled
+      their
+      coins and
+      bought
+      freshly
+      steamed
+      manju on
+      the main
+      street.▼
+    cue3: |-
+      Hachi: Easy with the door. Quiet feet!
+      Kuma: Hey, your stomach just growled!▼
+    cue3Side: |-
+      Hachi:
+      Easy with
+      the door.
+      Quiet
+      feet!
+      Kuma:
+      Hey, your
+      stomach
+      just
+      growled!▼
+    cue4: |-
+      Kichi slid a tray by Matsu’s pillow.
+      The pile of manju nearly toppled over.▼
+    cue4Side: |-
+      Kichi
+      slid a
+      tray by
+      Matsu’s
+      pillow.
+      The pile
+      of manju
+      nearly
+      toppled
+      over.▼
+    cue5: |-
+      Kichi: Oh, I can’t wait to see his face!
+      Kuma: Shh! He’s waking up. Listen!▼
+    cue5Side: |-
+      Kichi:
+      Oh, I
+      can’t
+      wait to
+      see his
+      face!
+      Kuma:
+      Shh! He’s
+      waking
+      up.
+      Listen!▼
+  discovery:
+    cue2: "Matsu: Oh, how scary! I’ll get rid of one.▼"
+    cue2Side: |-
+      Matsu:
+      Oh, how
+      scary!
+      I’ll get
+      rid of
+      one.▼
+    cue3: |-
+      Matsu: Munch, munch… Still scared. One
+      more… Munch, munch.▼
+    cue3Side: |-
+      Matsu:
+      Munch,
+      munch…
+      Still
+      scared.
+      One more…
+      Munch,
+      munch.▼
+    cue4: |-
+      The three peeked through a crack in the door.
+      All they saw on the tray were crumbs.▼
+    cue4Side: |-
+      The three
+      peeked
+      through a
+      crack in
+      the door.
+      All they
+      saw on the
+      tray were
+      crumbs.▼
+    cue5: |-
+      Kichi: Hey! You said they scared you!
+      Hachi: Well, he sure fooled us!▼
+    cue5Side: |-
+      Kichi:
+      Hey! You
+      said they
+      scared
+      you!
+      Hachi:
+      Well, he
+      sure
+      fooled
+      us!▼
+    cue6: |-
+      Kuma: Come on, Matsu. What are you really
+      scared of?▼
+    cue6Side: |-
+      Kuma:
+      Come on,
+      Matsu.
+      What are
+      you
+      really
+      scared
+      of?▼
+  tea:
+    cue2: |-
+      Matsu wiped the bean paste off his lips
+      and spread his hands with a worried look.▼
+    cue2Side: |-
+      Matsu
+      wiped the
+      bean
+      paste off
+      his lips
+      and
+      spread
+      his hands
+      with a
+      worried
+      look.▼
+    cue3: "Matsu: Well, let me see… Right about now…▼"
+    cue3Side: |-
+      Matsu:
+      Well, let
+      me see…
+      Right
+      about
+      now…▼
+    cue4: |-
+      Matsu: I’m scared of a cup of piping hot
+      tea.▼
+    cue4Side: |-
+      Matsu:
+      I’m
+      scared of
+      a cup of
+      piping
+      hot tea.▼
+    cue5: |-
+      Laughter rang through the row house.
+      A wisp of steam rose from the teacup.▼
+    cue5Side: |-
+      Laughter
+      rang
+      through
+      the row
+      house. A
+      wisp of
+      steam
+      rose from
+      the
+      teacup.▼
